@@ -243,3 +243,8 @@ __marimo__/
 *.mitcad.tmp
 *.mitcad~
 *.autosave.mitcad
+
+# Simulation outputs, generated assets, and local CAD data
+simulation/data/
+simulation/runs/
+simulation/assets/

@@ -1,0 +1,74 @@
+# Tunable Food Physics Presets (grounded in docs/food_physics_research.md)
+# Edit values here (or override via CLI flags) to immediately see behavior changes.
+#
+# Key parameters to tweak:
+#   cohesion_jkr      : Inter-particle JKR surface energy (J/m^2, real grain scale).
+#                       0.0 = dry rolling beans; 0.25-0.45 = cooked black beans in aquafaba;
+#                       0.6-1.0 = cooked jasmine rice; 1.2-2.2 = very sticky short-grain rice.
+#   spoon_adhesion    : Particle-to-stainless-steel adhesion (J/m^2). Higher = clings to spoon.
+#   break_dist_mm     : Bridge stretch distance (mm) before cohesive bond snaps (2.0 - 5.0 mm).
+#   cohesion_damping  : Normal velocity damping on active cohesive bonds (N*s/m).
+#   friction_slide    : Sliding friction mu_s (0.3 - 0.95).
+#   friction_roll     : Rolling resistance mu_r (0.02 - 0.35).
+#   solref_damping    : Contact damping ratio (>1.0 = overdamped / soft inelastic, no bounce).
+
+presets:
+  dry_beans:
+    description: "Dry, non-sticky black beans (cascades freely like marbles)"
+    semi_axes_mm: [6.2, 4.6, 3.8]
+    real_radius_mm: 4.1
+    mass_g: 0.60
+    rgba_range: [0.06, 0.13]
+    cohesion_jkr: 0.0
+    spoon_adhesion: 0.0
+    break_dist_mm: 2.0
+    cohesion_damping: 0.0
+    friction_slide: 0.35
+    friction_roll: 0.03
+    solref_timeconst: 0.008
+    solref_damping: 0.9
+
+  cooked_black_beans:
+    description: "Cooked, drained black beans with aquafaba film (soft, damped, noticeable clumping)"
+    semi_axes_mm: [6.2, 4.6, 3.8]
+    real_radius_mm: 4.1
+    mass_g: 0.60
+    rgba_range: [0.05, 0.11]
+    cohesion_jkr: 0.45
+    spoon_adhesion: 0.18
+    break_dist_mm: 3.5
+    cohesion_damping: 0.04
+    friction_slide: 0.58
+    friction_roll: 0.14
+    solref_timeconst: 0.012
+    solref_damping: 1.5
+
+  sticky_black_beans:
+    description: "Thick starchy/reduced-aquafaba black beans (heavy clumping, sticks in clusters)"
+    semi_axes_mm: [6.2, 4.6, 3.8]
+    real_radius_mm: 4.1
+    mass_g: 0.60
+    rgba_range: [0.04, 0.09]
+    cohesion_jkr: 0.95
+    spoon_adhesion: 0.38
+    break_dist_mm: 4.5
+    cohesion_damping: 0.07
+    friction_slide: 0.72
+    friction_roll: 0.22
+    solref_timeconst: 0.014
+    solref_damping: 1.7
+
+  cooked_jasmine_rice:
+    description: "Hot cooked jasmine/white rice (moderately sticky clumps, clings to spoon)"
+    semi_axes_mm: [5.5, 3.2, 2.8]
+    real_radius_mm: 2.3
+    mass_g: 0.35
+    rgba_range: [0.88, 0.96]
+    cohesion_jkr: 0.65
+    spoon_adhesion: 0.40
+    break_dist_mm: 4.0
+    cohesion_damping: 0.06
+    friction_slide: 0.75
+    friction_roll: 0.25
+    solref_timeconst: 0.014
+    solref_damping: 1.6
