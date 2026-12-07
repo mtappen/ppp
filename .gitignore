@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS
+.DS_Store
+
+# SolidCraft lock, backup, and temp files
+.~*.lock
+*.sc.bak
+*.solidcraft.bak
+*.sc.tmp
+*.sc~
+*.json.bak
+
+# MitCad local state, cache, lock, and backup files
+# (Keep .mitcad/project.json and .mitcad/brep/ tracked for v3 projects)
+.mitcad/local/
+.mitcad/cache/
+*.mitcad.lock
+.~*.mitcad.lock
+*.mitcad.bak
+*.mitcad.tmp
+*.mitcad~
+*.autosave.mitcad
