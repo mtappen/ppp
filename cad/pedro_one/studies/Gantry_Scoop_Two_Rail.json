@@ -1,0 +1,4232 @@
+{
+  "format": "solidcraft/78",
+  "name": "Gantry_Scoop_Friction_Gantry",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "Worktable",
+      "suppressed": false,
+      "body_names": [
+        "Worktable"
+      ],
+      "requested_body_names": [
+        "Worktable"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [-240.0, -540.0, 75.0],
+      "length": "520",
+      "width": "1000",
+      "height": "20",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "Post_FL",
+      "suppressed": false,
+      "body_names": [
+        "Post_FL"
+      ],
+      "requested_body_names": [
+        "Post_FL"
+      ],
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "type": "box",
+      "corner": [-240.0, -540.0, 0.0],
+      "length": "40",
+      "width": "40",
+      "height": "684",
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Post_FR",
+      "suppressed": false,
+      "body_names": [
+        "Post_FR"
+      ],
+      "requested_body_names": [
+        "Post_FR"
+      ],
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "type": "box",
+      "corner": [240.0, -540.0, 0.0],
+      "length": "40",
+      "width": "40",
+      "height": "684",
+      "operation": "new_body"
+    },
+    {
+      "id": 4,
+      "name": "Post_BL",
+      "suppressed": false,
+      "body_names": [
+        "Post_BL"
+      ],
+      "requested_body_names": [
+        "Post_BL"
+      ],
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "type": "box",
+      "corner": [-240.0, 420.0, 0.0],
+      "length": "40",
+      "width": "40",
+      "height": "684",
+      "operation": "new_body"
+    },
+    {
+      "id": 5,
+      "name": "Post_BR",
+      "suppressed": false,
+      "body_names": [
+        "Post_BR"
+      ],
+      "requested_body_names": [
+        "Post_BR"
+      ],
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "type": "box",
+      "corner": [240.0, 420.0, 0.0],
+      "length": "40",
+      "width": "40",
+      "height": "684",
+      "operation": "new_body"
+    },
+    {
+      "id": 6,
+      "name": "X_Rail_Front",
+      "suppressed": false,
+      "body_names": [
+        "X_Rail_Front"
+      ],
+      "requested_body_names": [
+        "X_Rail_Front"
+      ],
+      "param_names": [
+        "d16",
+        "d17",
+        "d18"
+      ],
+      "type": "box",
+      "corner": [-240.0, -540.0, 644.0],
+      "length": "520",
+      "width": "40",
+      "height": "40",
+      "operation": "new_body"
+    },
+    {
+      "id": 7,
+      "name": "X_Rail_Back",
+      "suppressed": false,
+      "body_names": [
+        "X_Rail_Back"
+      ],
+      "requested_body_names": [
+        "X_Rail_Back"
+      ],
+      "param_names": [
+        "d19",
+        "d20",
+        "d21"
+      ],
+      "type": "box",
+      "corner": [-240.0, 420.0, 644.0],
+      "length": "520",
+      "width": "40",
+      "height": "40",
+      "operation": "new_body"
+    },
+    {
+      "id": 8,
+      "name": "HotelPanBody",
+      "suppressed": false,
+      "body_names": [
+        "Quarter_Hotel_Pan"
+      ],
+      "requested_body_names": [
+        "Quarter_Hotel_Pan"
+      ],
+      "param_names": [
+        "d22",
+        "d23",
+        "d24"
+      ],
+      "type": "box",
+      "corner": [-81.0, -515.0, 95.0],
+      "length": "162",
+      "width": "265",
+      "height": "65",
+      "operation": "new_body"
+    },
+    {
+      "id": 9,
+      "name": "HotelPanShell",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "face_names": [
+        "F8:+z"
+      ],
+      "type": "shell",
+      "faces": [
+        [0.0, -382.5, 160.0]
+      ],
+      "thickness": "3",
+      "body": "Quarter_Hotel_Pan"
+    },
+    {
+      "id": 10,
+      "name": "HotelPanLipOuter",
+      "suppressed": false,
+      "param_names": [
+        "d26",
+        "d27",
+        "d28"
+      ],
+      "participants": [
+        "Quarter_Hotel_Pan"
+      ],
+      "type": "box",
+      "corner": [-91.0, -525.0, 157.0],
+      "length": "182",
+      "width": "285",
+      "height": "3",
+      "operation": "join"
+    },
+    {
+      "id": 11,
+      "name": "HotelPanLipCut",
+      "suppressed": false,
+      "param_names": [
+        "d29",
+        "d30",
+        "d31"
+      ],
+      "participants": [
+        "Quarter_Hotel_Pan"
+      ],
+      "type": "box",
+      "corner": [-78.0, -512.0, 155.0],
+      "length": "156",
+      "width": "259",
+      "height": "10",
+      "operation": "cut"
+    },
+    {
+      "id": 12,
+      "name": "TableBowlBody",
+      "suppressed": false,
+      "body_names": [
+        "Table_Bowl"
+      ],
+      "requested_body_names": [
+        "Table_Bowl"
+      ],
+      "param_names": [
+        "d32",
+        "d33"
+      ],
+      "type": "cylinder",
+      "base": [0.0, -115.0, 95.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "100",
+      "height": "75",
+      "operation": "new_body"
+    },
+    {
+      "id": 13,
+      "name": "TableBowlShell",
+      "suppressed": false,
+      "param_names": [
+        "d34"
+      ],
+      "face_names": [
+        "F12:top"
+      ],
+      "type": "shell",
+      "faces": [
+        [0.0, -115.0, 170.0]
+      ],
+      "thickness": "5",
+      "body": "Table_Bowl"
+    },
+    {
+      "id": 14,
+      "name": "BridgeRailL",
+      "suppressed": false,
+      "body_names": [
+        "Gantry_X_Bridge"
+      ],
+      "requested_body_names": [
+        "Gantry_X_Bridge"
+      ],
+      "param_names": [
+        "d35",
+        "d36",
+        "d37"
+      ],
+      "type": "box",
+      "corner": [-100.0, -540.0, 720.0],
+      "length": "20",
+      "width": "1000",
+      "height": "20",
+      "operation": "new_body"
+    },
+    {
+      "id": 15,
+      "name": "BridgeRailR",
+      "suppressed": false,
+      "param_names": [
+        "d38",
+        "d39",
+        "d40"
+      ],
+      "participants": [
+        "Gantry_X_Bridge"
+      ],
+      "type": "box",
+      "corner": [80.0, -540.0, 720.0],
+      "length": "20",
+      "width": "1000",
+      "height": "20",
+      "operation": "join"
+    },
+    {
+      "id": 16,
+      "name": "EndTruckFrontTie",
+      "suppressed": false,
+      "param_names": [
+        "d41",
+        "d42",
+        "d43"
+      ],
+      "participants": [
+        "Gantry_X_Bridge"
+      ],
+      "type": "box",
+      "corner": [-105.0, -540.0, 710.0],
+      "length": "210",
+      "width": "40",
+      "height": "12",
+      "operation": "join"
+    },
+    {
+      "id": 17,
+      "name": "EndTruckBackTie",
+      "suppressed": false,
+      "param_names": [
+        "d44",
+        "d45",
+        "d46"
+      ],
+      "participants": [
+        "Gantry_X_Bridge"
+      ],
+      "type": "box",
+      "corner": [-105.0, 420.0, 710.0],
+      "length": "210",
+      "width": "40",
+      "height": "12",
+      "operation": "join"
+    },
+    {
+      "id": 18,
+      "name": "FrontTruckCheekOut",
+      "suppressed": false,
+      "param_names": [
+        "d47",
+        "d48",
+        "d49"
+      ],
+      "participants": [
+        "Gantry_X_Bridge"
+      ],
+      "type": "box",
+      "corner": [-95.0, -540.0, 694.0],
+      "length": "190",
+      "width": "8",
+      "height": "18",
+      "operation": "join"
+    },
+    {
+      "id": 19,
+      "name": "FrontTruckCheekIn",
+      "suppressed": false,
+      "param_names": [
+        "d50",
+        "d51",
+        "d52"
+      ],
+      "participants": [
+        "Gantry_X_Bridge"
+      ],
+      "type": "box",
+      "corner": [-95.0, -508.0, 694.0],
+      "length": "190",
+      "width": "8",
+      "height": "18",
+      "operation": "join"
+    },
+    {
+      "id": 20,
+      "name": "BackTruckCheekIn",
+      "suppressed": false,
+      "param_names": [
+        "d53",
+        "d54",
+        "d55"
+      ],
+      "participants": [
+        "Gantry_X_Bridge"
+      ],
+      "type": "box",
+      "corner": [-95.0, 420.0, 694.0],
+      "length": "190",
+      "width": "8",
+      "height": "18",
+      "operation": "join"
+    },
+    {
+      "id": 21,
+      "name": "BackTruckCheekOut",
+      "suppressed": false,
+      "param_names": [
+        "d56",
+        "d57",
+        "d58"
+      ],
+      "participants": [
+        "Gantry_X_Bridge"
+      ],
+      "type": "box",
+      "corner": [-95.0, 452.0, 694.0],
+      "length": "190",
+      "width": "8",
+      "height": "18",
+      "operation": "join"
+    },
+    {
+      "id": 22,
+      "name": "XWheelFL",
+      "suppressed": false,
+      "body_names": [
+        "X_Wheel_FL"
+      ],
+      "requested_body_names": [
+        "X_Wheel_FL"
+      ],
+      "param_names": [
+        "d59",
+        "d60"
+      ],
+      "type": "cylinder",
+      "base": [-70.0, -528.0, 702.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 23,
+      "name": "XWheelFR",
+      "suppressed": false,
+      "body_names": [
+        "X_Wheel_FR"
+      ],
+      "requested_body_names": [
+        "X_Wheel_FR"
+      ],
+      "param_names": [
+        "d61",
+        "d62"
+      ],
+      "type": "cylinder",
+      "base": [70.0, -528.0, 702.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 24,
+      "name": "XWheelBL",
+      "suppressed": false,
+      "body_names": [
+        "X_Wheel_BL"
+      ],
+      "requested_body_names": [
+        "X_Wheel_BL"
+      ],
+      "param_names": [
+        "d63",
+        "d64"
+      ],
+      "type": "cylinder",
+      "base": [-70.0, 432.0, 702.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 25,
+      "name": "XWheelBR",
+      "suppressed": false,
+      "body_names": [
+        "X_Wheel_BR"
+      ],
+      "requested_body_names": [
+        "X_Wheel_BR"
+      ],
+      "param_names": [
+        "d65",
+        "d66"
+      ],
+      "type": "cylinder",
+      "base": [70.0, 432.0, 702.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 26,
+      "name": "XMotorFront",
+      "suppressed": false,
+      "body_names": [
+        "X_Motor_Front"
+      ],
+      "requested_body_names": [
+        "X_Motor_Front"
+      ],
+      "param_names": [
+        "d67",
+        "d68",
+        "d69"
+      ],
+      "type": "box",
+      "corner": [-91.15, -596.0, 680.85],
+      "length": "42.3",
+      "width": "56",
+      "height": "42.3",
+      "operation": "new_body"
+    },
+    {
+      "id": 27,
+      "name": "XMotorBack",
+      "suppressed": false,
+      "body_names": [
+        "X_Motor_Back"
+      ],
+      "requested_body_names": [
+        "X_Motor_Back"
+      ],
+      "param_names": [
+        "d70",
+        "d71",
+        "d72"
+      ],
+      "type": "box",
+      "corner": [-91.15, 460.0, 680.85],
+      "length": "42.3",
+      "width": "56",
+      "height": "42.3",
+      "operation": "new_body"
+    },
+    {
+      "id": 28,
+      "name": "XIdlerEncoder",
+      "suppressed": false,
+      "body_names": [
+        "X_Idler_Encoder"
+      ],
+      "requested_body_names": [
+        "X_Idler_Encoder"
+      ],
+      "param_names": [
+        "d73",
+        "d74"
+      ],
+      "type": "cylinder",
+      "base": [70.0, 460.0, 702.0],
+      "axis": [0.0, 1.0, 0.0],
+      "radius": "12",
+      "height": "8",
+      "operation": "new_body"
+    },
+    {
+      "id": 29,
+      "name": "XGuideB1",
+      "suppressed": false,
+      "body_names": [
+        "X_Guide_B1"
+      ],
+      "requested_body_names": [
+        "X_Guide_B1"
+      ],
+      "param_names": [
+        "d75",
+        "d76"
+      ],
+      "type": "cylinder",
+      "base": [-70.0, 412.0, 660.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "8",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 30,
+      "name": "XGuideB2",
+      "suppressed": false,
+      "body_names": [
+        "X_Guide_B2"
+      ],
+      "requested_body_names": [
+        "X_Guide_B2"
+      ],
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "type": "cylinder",
+      "base": [70.0, 412.0, 660.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "8",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 31,
+      "name": "XGuideB3",
+      "suppressed": false,
+      "body_names": [
+        "X_Guide_B3"
+      ],
+      "requested_body_names": [
+        "X_Guide_B3"
+      ],
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "type": "cylinder",
+      "base": [-70.0, 468.0, 660.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "8",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 32,
+      "name": "XGuideB4",
+      "suppressed": false,
+      "body_names": [
+        "X_Guide_B4"
+      ],
+      "requested_body_names": [
+        "X_Guide_B4"
+      ],
+      "param_names": [
+        "d81",
+        "d82"
+      ],
+      "type": "cylinder",
+      "base": [70.0, 468.0, 660.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "8",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 33,
+      "name": "YCarriageTray",
+      "suppressed": false,
+      "body_names": [
+        "Gantry_Y_Carriage"
+      ],
+      "requested_body_names": [
+        "Gantry_Y_Carriage"
+      ],
+      "param_names": [
+        "d83",
+        "d84",
+        "d85"
+      ],
+      "type": "box",
+      "corner": [-74.0, -75.0, 710.0],
+      "length": "148",
+      "width": "150",
+      "height": "25",
+      "operation": "new_body"
+    },
+    {
+      "id": 34,
+      "name": "YCarriageFrontTower",
+      "suppressed": false,
+      "param_names": [
+        "d86",
+        "d87",
+        "d88"
+      ],
+      "participants": [
+        "Gantry_Y_Carriage"
+      ],
+      "type": "box",
+      "corner": [-74.0, -68.0, 733.0],
+      "length": "148",
+      "width": "16",
+      "height": "35",
+      "operation": "join"
+    },
+    {
+      "id": 35,
+      "name": "YCarriageRearTower",
+      "suppressed": false,
+      "param_names": [
+        "d89",
+        "d90",
+        "d91"
+      ],
+      "participants": [
+        "Gantry_Y_Carriage"
+      ],
+      "type": "box",
+      "corner": [-74.0, 52.0, 733.0],
+      "length": "148",
+      "width": "16",
+      "height": "35",
+      "operation": "join"
+    },
+    {
+      "id": 36,
+      "name": "ShoulderClevisL",
+      "suppressed": false,
+      "param_names": [
+        "d92",
+        "d93",
+        "d94"
+      ],
+      "participants": [
+        "Gantry_Y_Carriage"
+      ],
+      "type": "box",
+      "corner": [-32.0, -25.0, 605.0],
+      "length": "14",
+      "width": "50",
+      "height": "107",
+      "operation": "join"
+    },
+    {
+      "id": 37,
+      "name": "ShoulderClevisR",
+      "suppressed": false,
+      "param_names": [
+        "d95",
+        "d96",
+        "d97"
+      ],
+      "participants": [
+        "Gantry_Y_Carriage"
+      ],
+      "type": "box",
+      "corner": [18.0, -25.0, 605.0],
+      "length": "14",
+      "width": "50",
+      "height": "107",
+      "operation": "join"
+    },
+    {
+      "id": 38,
+      "name": "YWheelFL",
+      "suppressed": false,
+      "body_names": [
+        "Y_Wheel_FL"
+      ],
+      "requested_body_names": [
+        "Y_Wheel_FL"
+      ],
+      "param_names": [
+        "d98",
+        "d99"
+      ],
+      "type": "cylinder",
+      "base": [-98.0, -60.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 39,
+      "name": "YWheelFR",
+      "suppressed": false,
+      "body_names": [
+        "Y_Wheel_FR"
+      ],
+      "requested_body_names": [
+        "Y_Wheel_FR"
+      ],
+      "param_names": [
+        "d100",
+        "d101"
+      ],
+      "type": "cylinder",
+      "base": [82.0, -60.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 40,
+      "name": "YWheelBL",
+      "suppressed": false,
+      "body_names": [
+        "Y_Wheel_BL"
+      ],
+      "requested_body_names": [
+        "Y_Wheel_BL"
+      ],
+      "param_names": [
+        "d102",
+        "d103"
+      ],
+      "type": "cylinder",
+      "base": [-98.0, 60.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 41,
+      "name": "YWheelBR",
+      "suppressed": false,
+      "body_names": [
+        "Y_Wheel_BR"
+      ],
+      "requested_body_names": [
+        "Y_Wheel_BR"
+      ],
+      "param_names": [
+        "d104",
+        "d105"
+      ],
+      "type": "cylinder",
+      "base": [82.0, 60.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "18",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 42,
+      "name": "YDriveAxle",
+      "suppressed": false,
+      "body_names": [
+        "Y_Drive_Axle"
+      ],
+      "requested_body_names": [
+        "Y_Drive_Axle"
+      ],
+      "param_names": [
+        "d106",
+        "d107"
+      ],
+      "type": "cylinder",
+      "base": [-104.0, -60.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "4",
+      "height": "208",
+      "operation": "new_body"
+    },
+    {
+      "id": 43,
+      "name": "YDriveMotor",
+      "suppressed": false,
+      "body_names": [
+        "Y_Drive_Motor"
+      ],
+      "requested_body_names": [
+        "Y_Drive_Motor"
+      ],
+      "param_names": [
+        "d108",
+        "d109",
+        "d110"
+      ],
+      "type": "box",
+      "corner": [-34.0, -51.15, 736.85],
+      "length": "56",
+      "width": "42.3",
+      "height": "42.3",
+      "operation": "new_body"
+    },
+    {
+      "id": 44,
+      "name": "YDrivePinion",
+      "suppressed": false,
+      "body_names": [
+        "Y_Drive_Pinion"
+      ],
+      "requested_body_names": [
+        "Y_Drive_Pinion"
+      ],
+      "param_names": [
+        "d111",
+        "d112"
+      ],
+      "type": "cylinder",
+      "base": [24.0, -30.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "10",
+      "height": "8",
+      "operation": "new_body"
+    },
+    {
+      "id": 45,
+      "name": "YDriveGear",
+      "suppressed": false,
+      "body_names": [
+        "Y_Drive_Gear"
+      ],
+      "requested_body_names": [
+        "Y_Drive_Gear"
+      ],
+      "param_names": [
+        "d113",
+        "d114"
+      ],
+      "type": "cylinder",
+      "base": [24.0, -60.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "20",
+      "height": "8",
+      "operation": "new_body"
+    },
+    {
+      "id": 46,
+      "name": "YIdlerEncoder",
+      "suppressed": false,
+      "body_names": [
+        "Y_Idler_Encoder"
+      ],
+      "requested_body_names": [
+        "Y_Idler_Encoder"
+      ],
+      "param_names": [
+        "d115",
+        "d116"
+      ],
+      "type": "cylinder",
+      "base": [98.0, 60.0, 758.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "12",
+      "height": "8",
+      "operation": "new_body"
+    },
+    {
+      "id": 47,
+      "name": "YGuideL1",
+      "suppressed": false,
+      "body_names": [
+        "Y_Guide_L1"
+      ],
+      "requested_body_names": [
+        "Y_Guide_L1"
+      ],
+      "param_names": [
+        "d117",
+        "d118"
+      ],
+      "type": "cylinder",
+      "base": [-74.0, -60.0, 725.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "6",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 48,
+      "name": "YGuideL2",
+      "suppressed": false,
+      "body_names": [
+        "Y_Guide_L2"
+      ],
+      "requested_body_names": [
+        "Y_Guide_L2"
+      ],
+      "param_names": [
+        "d119",
+        "d120"
+      ],
+      "type": "cylinder",
+      "base": [-74.0, 60.0, 725.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "6",
+      "height": "10",
+      "operation": "new_body"
+    },
+    {
+      "id": 49,
+      "name": "ShoulderBullGear",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_Bull_Gear"
+      ],
+      "requested_body_names": [
+        "Shoulder_Bull_Gear"
+      ],
+      "param_names": [
+        "d121",
+        "d122"
+      ],
+      "type": "cylinder",
+      "base": [-15.0, 0.0, 630.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "54",
+      "height": "30",
+      "operation": "new_body"
+    },
+    {
+      "id": 50,
+      "name": "ShoulderDrum",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_Yoke"
+      ],
+      "requested_body_names": [
+        "Shoulder_Yoke"
+      ],
+      "param_names": [
+        "d123",
+        "d124"
+      ],
+      "type": "cylinder",
+      "base": [-56.0, 0.0, 630.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "22",
+      "height": "112",
+      "operation": "new_body"
+    },
+    {
+      "id": 51,
+      "name": "ShoulderNeck",
+      "suppressed": false,
+      "param_names": [
+        "d125",
+        "d126"
+      ],
+      "participants": [
+        "Shoulder_Yoke"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 570.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "20",
+      "height": "60",
+      "operation": "join"
+    },
+    {
+      "id": 52,
+      "name": "ShoulderStage2Pinion",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_Stage2_Pinion"
+      ],
+      "requested_body_names": [
+        "Shoulder_Stage2_Pinion"
+      ],
+      "param_names": [
+        "d127",
+        "d128"
+      ],
+      "type": "cylinder",
+      "base": [-15.0, 72.0, 630.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "18",
+      "height": "30",
+      "operation": "new_body"
+    },
+    {
+      "id": 53,
+      "name": "ShoulderStage1Driven",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_Stage1_Driven"
+      ],
+      "requested_body_names": [
+        "Shoulder_Stage1_Driven"
+      ],
+      "param_names": [
+        "d129",
+        "d130"
+      ],
+      "type": "cylinder",
+      "base": [19.0, 72.0, 630.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "54",
+      "height": "18",
+      "operation": "new_body"
+    },
+    {
+      "id": 54,
+      "name": "ShoulderStage1Pinion",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_Stage1_Pinion"
+      ],
+      "requested_body_names": [
+        "Shoulder_Stage1_Pinion"
+      ],
+      "param_names": [
+        "d131",
+        "d132"
+      ],
+      "type": "cylinder",
+      "base": [19.0, 144.0, 630.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "18",
+      "height": "18",
+      "operation": "new_body"
+    },
+    {
+      "id": 55,
+      "name": "ShoulderCBPlateRSketch",
+      "suppressed": false,
+      "param_names": [
+        "d133"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "62"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 600.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [144.0, 600.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [144.0, 660.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 660.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [144.0, 630.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 630.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [72.0, 630.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 6,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 56,
+      "name": "ShoulderCBPlateR",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_CB_Plate_R"
+      ],
+      "requested_body_names": [
+        "Shoulder_CB_Plate_R"
+      ],
+      "param_names": [
+        "d134"
+      ],
+      "type": "extrude",
+      "sketch": 55,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "8",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 57,
+      "name": "ShoulderCBPlateLSketch",
+      "suppressed": false,
+      "param_names": [
+        "d135"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "YZ"
+        },
+        "distance": "-70"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [0.0, 600.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [144.0, 600.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [144.0, 660.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [0.0, 660.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [144.0, 630.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, 630.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [72.0, 630.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 6,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 58,
+      "name": "ShoulderCBPlateL",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_CB_Plate_L"
+      ],
+      "requested_body_names": [
+        "Shoulder_CB_Plate_L"
+      ],
+      "param_names": [
+        "d136"
+      ],
+      "type": "extrude",
+      "sketch": 57,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "8",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 59,
+      "name": "ShoulderMotorR",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_Motor_R"
+      ],
+      "requested_body_names": [
+        "Shoulder_Motor_R"
+      ],
+      "param_names": [
+        "d137",
+        "d138",
+        "d139"
+      ],
+      "type": "box",
+      "corner": [70.0, 122.85, 608.85],
+      "length": "60",
+      "width": "42.3",
+      "height": "42.3",
+      "operation": "new_body"
+    },
+    {
+      "id": 60,
+      "name": "ShoulderMotorL",
+      "suppressed": false,
+      "body_names": [
+        "Shoulder_Motor_L"
+      ],
+      "requested_body_names": [
+        "Shoulder_Motor_L"
+      ],
+      "param_names": [
+        "d140",
+        "d141",
+        "d142"
+      ],
+      "type": "box",
+      "corner": [-130.0, 122.85, 608.85],
+      "length": "60",
+      "width": "42.3",
+      "height": "42.3",
+      "operation": "new_body"
+    },
+    {
+      "id": 61,
+      "name": "ArmTwistCollar",
+      "suppressed": false,
+      "body_names": [
+        "Arm_Tube"
+      ],
+      "requested_body_names": [
+        "Arm_Tube"
+      ],
+      "param_names": [
+        "d143",
+        "d144"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 554.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "22",
+      "height": "16",
+      "operation": "new_body"
+    },
+    {
+      "id": 62,
+      "name": "ArmMainTube",
+      "suppressed": false,
+      "param_names": [
+        "d145",
+        "d146"
+      ],
+      "participants": [
+        "Arm_Tube"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 270.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "16",
+      "height": "290",
+      "operation": "join"
+    },
+    {
+      "id": 63,
+      "name": "WristUFrameTop",
+      "suppressed": false,
+      "param_names": [
+        "d147",
+        "d148",
+        "d149"
+      ],
+      "participants": [
+        "Arm_Tube"
+      ],
+      "type": "box",
+      "corner": [-42.0, -22.0, 258.0],
+      "length": "84",
+      "width": "44",
+      "height": "12",
+      "operation": "join"
+    },
+    {
+      "id": 64,
+      "name": "WristUFrameLeft",
+      "suppressed": false,
+      "param_names": [
+        "d150",
+        "d151",
+        "d152"
+      ],
+      "participants": [
+        "Arm_Tube"
+      ],
+      "type": "box",
+      "corner": [-42.0, -22.0, 210.0],
+      "length": "10",
+      "width": "44",
+      "height": "50",
+      "operation": "join"
+    },
+    {
+      "id": 65,
+      "name": "WristUFrameRight",
+      "suppressed": false,
+      "param_names": [
+        "d153",
+        "d154",
+        "d155"
+      ],
+      "participants": [
+        "Arm_Tube"
+      ],
+      "type": "box",
+      "corner": [32.0, -22.0, 210.0],
+      "length": "10",
+      "width": "44",
+      "height": "50",
+      "operation": "join"
+    },
+    {
+      "id": 66,
+      "name": "DiffMotorL",
+      "suppressed": false,
+      "body_names": [
+        "Diff_Motor_L"
+      ],
+      "requested_body_names": [
+        "Diff_Motor_L"
+      ],
+      "param_names": [
+        "d156",
+        "d157"
+      ],
+      "type": "cylinder",
+      "base": [-74.0, 0.0, 230.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "16",
+      "height": "32",
+      "operation": "new_body"
+    },
+    {
+      "id": 67,
+      "name": "DiffMotorR",
+      "suppressed": false,
+      "body_names": [
+        "Diff_Motor_R"
+      ],
+      "requested_body_names": [
+        "Diff_Motor_R"
+      ],
+      "param_names": [
+        "d158",
+        "d159"
+      ],
+      "type": "cylinder",
+      "base": [42.0, 0.0, 230.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "16",
+      "height": "32",
+      "operation": "new_body"
+    },
+    {
+      "id": 68,
+      "name": "DiffBevelL",
+      "suppressed": false,
+      "body_names": [
+        "Diff_Bevel_L"
+      ],
+      "requested_body_names": [
+        "Diff_Bevel_L"
+      ],
+      "param_names": [
+        "d160",
+        "d161"
+      ],
+      "type": "cylinder",
+      "base": [-32.0, 0.0, 230.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "14",
+      "height": "8",
+      "operation": "new_body"
+    },
+    {
+      "id": 69,
+      "name": "DiffBevelR",
+      "suppressed": false,
+      "body_names": [
+        "Diff_Bevel_R"
+      ],
+      "requested_body_names": [
+        "Diff_Bevel_R"
+      ],
+      "param_names": [
+        "d162",
+        "d163"
+      ],
+      "type": "cylinder",
+      "base": [24.0, 0.0, 230.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "14",
+      "height": "8",
+      "operation": "new_body"
+    },
+    {
+      "id": 70,
+      "name": "WristCarrierCrossbar",
+      "suppressed": false,
+      "body_names": [
+        "Wrist_Diff_Carrier"
+      ],
+      "requested_body_names": [
+        "Wrist_Diff_Carrier"
+      ],
+      "param_names": [
+        "d164",
+        "d165"
+      ],
+      "type": "cylinder",
+      "base": [-22.0, 0.0, 230.0],
+      "axis": [1.0, 0.0, 0.0],
+      "radius": "13",
+      "height": "44",
+      "operation": "new_body"
+    },
+    {
+      "id": 71,
+      "name": "WristCarrierStem",
+      "suppressed": false,
+      "param_names": [
+        "d166",
+        "d167"
+      ],
+      "participants": [
+        "Wrist_Diff_Carrier"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 195.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "15",
+      "height": "35",
+      "operation": "join"
+    },
+    {
+      "id": 72,
+      "name": "ClawCoupler",
+      "suppressed": false,
+      "body_names": [
+        "Claw_Base"
+      ],
+      "requested_body_names": [
+        "Claw_Base"
+      ],
+      "param_names": [
+        "d168",
+        "d169"
+      ],
+      "type": "cylinder",
+      "base": [0.0, 0.0, 183.0],
+      "axis": [0.0, 0.0, 1.0],
+      "radius": "16",
+      "height": "12",
+      "operation": "new_body"
+    },
+    {
+      "id": 73,
+      "name": "ClawPalmBar",
+      "suppressed": false,
+      "param_names": [
+        "d170",
+        "d171",
+        "d172"
+      ],
+      "participants": [
+        "Claw_Base"
+      ],
+      "type": "box",
+      "corner": [-38.0, -14.0, 165.0],
+      "length": "76",
+      "width": "28",
+      "height": "20",
+      "operation": "join"
+    },
+    {
+      "id": 74,
+      "name": "ClawJawLeft",
+      "suppressed": false,
+      "body_names": [
+        "Claw_Jaw_Left"
+      ],
+      "requested_body_names": [
+        "Claw_Jaw_Left"
+      ],
+      "param_names": [
+        "d173",
+        "d174",
+        "d175"
+      ],
+      "type": "box",
+      "corner": [-16.0, -14.0, 125.0],
+      "length": "10",
+      "width": "28",
+      "height": "40",
+      "operation": "new_body"
+    },
+    {
+      "id": 75,
+      "name": "ClawJawRight",
+      "suppressed": false,
+      "body_names": [
+        "Claw_Jaw_Right"
+      ],
+      "requested_body_names": [
+        "Claw_Jaw_Right"
+      ],
+      "param_names": [
+        "d176",
+        "d177",
+        "d178"
+      ],
+      "type": "box",
+      "corner": [6.0, -14.0, 125.0],
+      "length": "10",
+      "width": "28",
+      "height": "40",
+      "operation": "new_body"
+    },
+    {
+      "id": 76,
+      "name": "SpoonHexSketch",
+      "suppressed": false,
+      "param_names": [
+        "d179"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XZ"
+        },
+        "distance": "-25"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [-3.464101615137753, -134.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [-6.928203230275509, -140.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-3.4641016151377575, -146.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [3.46410161513775, -146.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [6.928203230275509, -140.0],
+            "fixed": false
+          },
+          {
+            "id": "p6",
+            "pos": [3.4641016151377526, -134.0],
+            "fixed": false
+          },
+          {
+            "id": "c1.center",
+            "pos": [0.0, -140.0],
+            "fixed": false
+          },
+          {
+            "id": "c2.center",
+            "pos": [0.0, -140.0],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "c1",
+            "type": "circle",
+            "c": 7,
+            "r": 6.0,
+            "construction": true
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "c": 8,
+            "r": 6.928203230275509,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "equal",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "equal",
+            "a": 1,
+            "b": 2
+          },
+          {
+            "id": "k3",
+            "type": "equal",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "equal",
+            "a": 3,
+            "b": 4
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 4,
+            "b": 5
+          },
+          {
+            "id": "k6",
+            "type": "concentric",
+            "a": 6,
+            "b": 7
+          },
+          {
+            "id": "k7",
+            "type": "point_on_curve",
+            "p": 1,
+            "c": 7
+          },
+          {
+            "id": "k8",
+            "type": "point_on_curve",
+            "p": 2,
+            "c": 7
+          },
+          {
+            "id": "k9",
+            "type": "point_on_curve",
+            "p": 3,
+            "c": 7
+          },
+          {
+            "id": "k10",
+            "type": "point_on_curve",
+            "p": 4,
+            "c": 7
+          },
+          {
+            "id": "k11",
+            "type": "point_on_curve",
+            "p": 5,
+            "c": 7
+          },
+          {
+            "id": "k12",
+            "type": "point_on_curve",
+            "p": 6,
+            "c": 7
+          },
+          {
+            "id": "k13",
+            "type": "tangent",
+            "a": 0,
+            "b": 6
+          }
+        ],
+        "counters": {
+          "c": 2,
+          "k": 13,
+          "l": 6,
+          "p": 6
+        }
+      }
+    },
+    {
+      "id": 77,
+      "name": "SpoonHexShaft",
+      "suppressed": false,
+      "body_names": [
+        "Spoon_Hex_Shaft"
+      ],
+      "requested_body_names": [
+        "Spoon_Hex_Shaft"
+      ],
+      "param_names": [
+        "d180"
+      ],
+      "type": "extrude",
+      "sketch": 76,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "60",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 78,
+      "name": "SpoonHandle",
+      "suppressed": false,
+      "body_names": [
+        "Serving_Spoon"
+      ],
+      "requested_body_names": [
+        "Serving_Spoon"
+      ],
+      "param_names": [
+        "d181",
+        "d182",
+        "d183"
+      ],
+      "type": "box",
+      "corner": [-7.0, -155.0, 137.0],
+      "length": "14",
+      "width": "130",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 79,
+      "name": "SpoonBowlOuterSketch",
+      "suppressed": false,
+      "param_names": [
+        "d184"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "128"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [27.0, -198.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [27.0, -167.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-27.0, -167.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [-27.0, -198.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, -167.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, -198.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -182.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 6,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 80,
+      "name": "SpoonBowlOuter",
+      "suppressed": false,
+      "param_names": [
+        "d185"
+      ],
+      "type": "extrude",
+      "sketch": 79,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "14",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "join",
+      "targets": [
+        "Serving_Spoon"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "SpoonBowlInnerSketch",
+      "suppressed": false,
+      "param_names": [
+        "d186"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "131"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [0.0, 0.0],
+            "fixed": true
+          },
+          {
+            "id": "p1",
+            "pos": [24.0, -198.0],
+            "fixed": false
+          },
+          {
+            "id": "p2",
+            "pos": [24.0, -167.0],
+            "fixed": false
+          },
+          {
+            "id": "p3",
+            "pos": [-24.0, -167.0],
+            "fixed": false
+          },
+          {
+            "id": "p4",
+            "pos": [-24.0, -198.0],
+            "fixed": false
+          },
+          {
+            "id": "a1.center",
+            "pos": [0.0, -167.0],
+            "fixed": false
+          },
+          {
+            "id": "a2.center",
+            "pos": [0.0, -198.0],
+            "fixed": false
+          },
+          {
+            "id": "p5",
+            "pos": [0.0, -182.5],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "a1",
+            "type": "arc",
+            "c": 5,
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false
+          },
+          {
+            "id": "a2",
+            "type": "arc",
+            "c": 6,
+            "a": 4,
+            "b": 1,
+            "construction": false
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 6,
+            "b": 5,
+            "construction": true
+          }
+        ],
+        "constraints": [
+          {
+            "id": "k1",
+            "type": "tangent",
+            "a": 0,
+            "b": 1
+          },
+          {
+            "id": "k2",
+            "type": "tangent",
+            "a": 2,
+            "b": 1
+          },
+          {
+            "id": "k3",
+            "type": "tangent",
+            "a": 0,
+            "b": 3
+          },
+          {
+            "id": "k4",
+            "type": "tangent",
+            "a": 2,
+            "b": 3
+          },
+          {
+            "id": "k5",
+            "type": "equal",
+            "a": 3,
+            "b": 1
+          },
+          {
+            "id": "k6",
+            "type": "midpoint",
+            "p": 7,
+            "l": 4
+          }
+        ],
+        "counters": {
+          "a": 2,
+          "k": 6,
+          "l": 3,
+          "p": 5
+        }
+      }
+    },
+    {
+      "id": 82,
+      "name": "SpoonBowlInnerCut",
+      "suppressed": false,
+      "param_names": [
+        "d187"
+      ],
+      "type": "extrude",
+      "sketch": 81,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "15",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "cut",
+      "targets": [
+        "Serving_Spoon"
+      ]
+    },
+    {
+      "id": 83,
+      "name": "SpoonBowlBottomFillet",
+      "suppressed": false,
+      "param_names": [
+        "d188"
+      ],
+      "edge_refs": [
+        {
+          "dir": [0.0, 0.0, 0.0],
+          "min": [-27.0, -225.0, 127.99999999999997],
+          "max": [27.0, -25.0, 142.00000000000003]
+        }
+      ],
+      "edge_names": [
+        "F80:side:a2|F80:start"
+      ],
+      "type": "fillet",
+      "edges": [
+        [0.0, -225.0, 128.0]
+      ],
+      "radius": "8",
+      "body": "Serving_Spoon",
+      "turn": "auto"
+    },
+    {
+      "id": 86,
+      "name": "BodyTransfer1",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "Worktable"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 87,
+      "name": "BodyTransfer2",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "Post_FL"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 88,
+      "name": "BodyTransfer3",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "Post_FR"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 89,
+      "name": "BodyTransfer4",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "Post_BL"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 90,
+      "name": "BodyTransfer5",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "Post_BR"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 91,
+      "name": "BodyTransfer6",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Rail_Front"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 92,
+      "name": "BodyTransfer7",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Rail_Back"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 93,
+      "name": "BodyTransfer8",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "Quarter_Hotel_Pan"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 94,
+      "name": "BodyTransfer9",
+      "suppressed": false,
+      "component": 84,
+      "type": "body_transfer",
+      "bodies": [
+        "Table_Bowl"
+      ],
+      "from": 0,
+      "to": 84,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 97,
+      "name": "BodyTransfer10",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "Gantry_X_Bridge"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 98,
+      "name": "BodyTransfer11",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Wheel_FL"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 99,
+      "name": "BodyTransfer12",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Wheel_FR"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 100,
+      "name": "BodyTransfer13",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Wheel_BL"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 101,
+      "name": "BodyTransfer14",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Wheel_BR"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 102,
+      "name": "BodyTransfer15",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Motor_Front"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 103,
+      "name": "BodyTransfer16",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Motor_Back"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 104,
+      "name": "BodyTransfer17",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Idler_Encoder"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 105,
+      "name": "BodyTransfer18",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Guide_B1"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 106,
+      "name": "BodyTransfer19",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Guide_B2"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 107,
+      "name": "BodyTransfer20",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Guide_B3"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 108,
+      "name": "BodyTransfer21",
+      "suppressed": false,
+      "component": 95,
+      "type": "body_transfer",
+      "bodies": [
+        "X_Guide_B4"
+      ],
+      "from": 0,
+      "to": 95,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 111,
+      "name": "BodyTransfer22",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Gantry_Y_Carriage"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 112,
+      "name": "BodyTransfer23",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Wheel_FL"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 113,
+      "name": "BodyTransfer24",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Wheel_FR"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 114,
+      "name": "BodyTransfer25",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Wheel_BL"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 115,
+      "name": "BodyTransfer26",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Wheel_BR"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 116,
+      "name": "BodyTransfer27",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Drive_Axle"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 117,
+      "name": "BodyTransfer28",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Drive_Motor"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 118,
+      "name": "BodyTransfer29",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Drive_Pinion"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 119,
+      "name": "BodyTransfer30",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Drive_Gear"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 120,
+      "name": "BodyTransfer31",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Idler_Encoder"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 121,
+      "name": "BodyTransfer32",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Guide_L1"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 122,
+      "name": "BodyTransfer33",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Y_Guide_L2"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 123,
+      "name": "BodyTransfer34",
+      "suppressed": false,
+      "component": 109,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_Bull_Gear"
+      ],
+      "from": 0,
+      "to": 109,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 126,
+      "name": "BodyTransfer35",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_Yoke"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 127,
+      "name": "BodyTransfer36",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_Stage2_Pinion"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 128,
+      "name": "BodyTransfer37",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_Stage1_Driven"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 129,
+      "name": "BodyTransfer38",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_Stage1_Pinion"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 130,
+      "name": "BodyTransfer39",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_CB_Plate_R"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 131,
+      "name": "BodyTransfer40",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_CB_Plate_L"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 132,
+      "name": "BodyTransfer41",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_Motor_R"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 133,
+      "name": "BodyTransfer42",
+      "suppressed": false,
+      "component": 124,
+      "type": "body_transfer",
+      "bodies": [
+        "Shoulder_Motor_L"
+      ],
+      "from": 0,
+      "to": 124,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 136,
+      "name": "BodyTransfer43",
+      "suppressed": false,
+      "component": 134,
+      "type": "body_transfer",
+      "bodies": [
+        "Arm_Tube"
+      ],
+      "from": 0,
+      "to": 134,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 137,
+      "name": "BodyTransfer44",
+      "suppressed": false,
+      "component": 134,
+      "type": "body_transfer",
+      "bodies": [
+        "Diff_Motor_L"
+      ],
+      "from": 0,
+      "to": 134,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 138,
+      "name": "BodyTransfer45",
+      "suppressed": false,
+      "component": 134,
+      "type": "body_transfer",
+      "bodies": [
+        "Diff_Motor_R"
+      ],
+      "from": 0,
+      "to": 134,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 139,
+      "name": "BodyTransfer46",
+      "suppressed": false,
+      "component": 134,
+      "type": "body_transfer",
+      "bodies": [
+        "Diff_Bevel_L"
+      ],
+      "from": 0,
+      "to": 134,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 140,
+      "name": "BodyTransfer47",
+      "suppressed": false,
+      "component": 134,
+      "type": "body_transfer",
+      "bodies": [
+        "Diff_Bevel_R"
+      ],
+      "from": 0,
+      "to": 134,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 143,
+      "name": "BodyTransfer48",
+      "suppressed": false,
+      "component": 141,
+      "type": "body_transfer",
+      "bodies": [
+        "Wrist_Diff_Carrier"
+      ],
+      "from": 0,
+      "to": 141,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 146,
+      "name": "BodyTransfer49",
+      "suppressed": false,
+      "component": 144,
+      "type": "body_transfer",
+      "bodies": [
+        "Claw_Base"
+      ],
+      "from": 0,
+      "to": 144,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 149,
+      "name": "BodyTransfer50",
+      "suppressed": false,
+      "component": 147,
+      "type": "body_transfer",
+      "bodies": [
+        "Claw_Jaw_Left"
+      ],
+      "from": 0,
+      "to": 147,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 152,
+      "name": "BodyTransfer51",
+      "suppressed": false,
+      "component": 150,
+      "type": "body_transfer",
+      "bodies": [
+        "Claw_Jaw_Right"
+      ],
+      "from": 0,
+      "to": 150,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 155,
+      "name": "BodyTransfer52",
+      "suppressed": false,
+      "component": 153,
+      "type": "body_transfer",
+      "bodies": [
+        "Serving_Spoon"
+      ],
+      "from": 0,
+      "to": 153,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "id": 156,
+      "name": "BodyTransfer53",
+      "suppressed": false,
+      "component": 153,
+      "type": "body_transfer",
+      "bodies": [
+        "Spoon_Hex_Shaft"
+      ],
+      "from": 0,
+      "to": 153,
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "next_id": 167,
+  "components": [
+    {
+      "id": 84,
+      "identification_color_index": 0,
+      "name": "Base_Frame",
+      "parent": 0
+    },
+    {
+      "id": 95,
+      "identification_color_index": 1,
+      "name": "Gantry_X_Stage",
+      "parent": 0
+    },
+    {
+      "id": 109,
+      "identification_color_index": 2,
+      "name": "Gantry_Y_Stage",
+      "parent": 0
+    },
+    {
+      "id": 124,
+      "identification_color_index": 3,
+      "name": "Shoulder_Link",
+      "parent": 0
+    },
+    {
+      "id": 134,
+      "identification_color_index": 4,
+      "name": "Arm_Twist_Link",
+      "parent": 0
+    },
+    {
+      "id": 141,
+      "identification_color_index": 5,
+      "name": "Wrist_Pitch_Link",
+      "parent": 0
+    },
+    {
+      "id": 144,
+      "identification_color_index": 6,
+      "name": "Claw_Roll_Link",
+      "parent": 0
+    },
+    {
+      "id": 147,
+      "identification_color_index": 7,
+      "name": "Claw_Jaw_L",
+      "parent": 0
+    },
+    {
+      "id": 150,
+      "identification_color_index": 8,
+      "name": "Claw_Jaw_R",
+      "parent": 0
+    },
+    {
+      "id": 153,
+      "identification_color_index": 9,
+      "name": "Spoon_Assembly",
+      "parent": 0
+    }
+  ],
+  "next_component_color_index": 10,
+  "occurrences": [
+    {
+      "id": 85,
+      "component": 84,
+      "parent": 0,
+      "name": "Base_Frame:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": true
+    },
+    {
+      "id": 96,
+      "component": 95,
+      "parent": 0,
+      "name": "Gantry_X_Stage:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 110,
+      "component": 109,
+      "parent": 0,
+      "name": "Gantry_Y_Stage:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 125,
+      "component": 124,
+      "parent": 0,
+      "name": "Shoulder_Link:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 135,
+      "component": 134,
+      "parent": 0,
+      "name": "Arm_Twist_Link:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 142,
+      "component": 141,
+      "parent": 0,
+      "name": "Wrist_Pitch_Link:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 145,
+      "component": 144,
+      "parent": 0,
+      "name": "Claw_Roll_Link:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 148,
+      "component": 147,
+      "parent": 0,
+      "name": "Claw_Jaw_L:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 151,
+      "component": 150,
+      "parent": 0,
+      "name": "Claw_Jaw_R:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 154,
+      "component": 153,
+      "parent": 0,
+      "name": "Spoon_Assembly:1",
+      "transform": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      "grounded": false
+    }
+  ],
+  "assembly": {
+    "joints": [
+      {
+        "id": 157,
+        "name": "Gantry_X",
+        "kind": "slider",
+        "a": {
+          "occurrence": 85,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 720.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 96,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 720.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 158,
+        "name": "Gantry_Y",
+        "kind": "slider",
+        "a": {
+          "occurrence": 96,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 720.0],
+            "z": [0.0, 1.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 110,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 720.0],
+            "z": [0.0, 1.0, 0.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 159,
+        "name": "Shoulder_Pitch",
+        "kind": "revolute",
+        "a": {
+          "occurrence": 110,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 630.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 125,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 630.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 160,
+        "name": "Arm_Twist",
+        "kind": "revolute",
+        "a": {
+          "occurrence": 125,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 570.0],
+            "z": [0.0, 0.0, 1.0]
+          }
+        },
+        "b": {
+          "occurrence": 135,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 570.0],
+            "z": [0.0, 0.0, 1.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 161,
+        "name": "Wrist_Pitch",
+        "kind": "revolute",
+        "a": {
+          "occurrence": 135,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 230.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 142,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 230.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 162,
+        "name": "Wrist_Roll",
+        "kind": "revolute",
+        "a": {
+          "occurrence": 142,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 195.0],
+            "z": [0.0, 0.0, 1.0]
+          }
+        },
+        "b": {
+          "occurrence": 145,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 195.0],
+            "z": [0.0, 0.0, 1.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 163,
+        "name": "Claw_Open_L",
+        "kind": "slider",
+        "a": {
+          "occurrence": 145,
+          "snap": {
+            "type": "point",
+            "point": [-11.0, 0.0, 165.0],
+            "z": [-1.0, 0.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 148,
+          "snap": {
+            "type": "point",
+            "point": [-11.0, 0.0, 165.0],
+            "z": [-1.0, 0.0, 0.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 164,
+        "name": "Claw_Open_R",
+        "kind": "slider",
+        "a": {
+          "occurrence": 145,
+          "snap": {
+            "type": "point",
+            "point": [11.0, 0.0, 165.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "b": {
+          "occurrence": 151,
+          "snap": {
+            "type": "point",
+            "point": [11.0, 0.0, 165.0],
+            "z": [1.0, 0.0, 0.0]
+          }
+        },
+        "values": [0.0],
+        "limits": [
+          null
+        ],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      },
+      {
+        "id": 165,
+        "name": "Spoon_Grasp",
+        "kind": "rigid",
+        "a": {
+          "occurrence": 145,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 140.0],
+            "z": [0.0, 0.0, 1.0]
+          }
+        },
+        "b": {
+          "occurrence": 154,
+          "snap": {
+            "type": "point",
+            "point": [0.0, 0.0, 140.0],
+            "z": [0.0, 0.0, 1.0]
+          }
+        },
+        "values": [],
+        "limits": [],
+        "flip": true,
+        "offset": 0.0,
+        "offset_xy": [0.0, 0.0],
+        "angle": 0.0
+      }
+    ],
+    "links": [
+      {
+        "a": 163,
+        "ia": 0,
+        "b": 164,
+        "ib": 0,
+        "ratio": 1.0,
+        "offset": 0.0
+      }
+    ],
+    "studies": [
+      {
+        "id": 166,
+        "name": "Scoop_and_Dump",
+        "steps": 84,
+        "keys": [
+          {
+            "joint": 157,
+            "index": 0,
+            "points": [
+              [0.0, 0.0],
+              [10.0, 89.7],
+              [20.0, 89.7],
+              [26.0, 63.6],
+              [32.0, 0.0],
+              [38.0, 0.0],
+              [46.0, 0.0],
+              [56.0, 0.0],
+              [61.0, 73.7],
+              [66.0, 86.9],
+              [71.0, 73.7],
+              [76.0, 0.0],
+              [84.0, 0.0]
+            ]
+          },
+          {
+            "joint": 158,
+            "index": 0,
+            "points": [
+              [0.0, 21.6],
+              [10.0, -9.9],
+              [20.0, -213.7],
+              [26.0, -57.0],
+              [32.0, -46.7],
+              [38.0, -36.7],
+              [46.0, 21.6],
+              [56.0, 289.1],
+              [61.0, 302.1],
+              [66.0, 210.3],
+              [71.0, 302.1],
+              [76.0, 289.1],
+              [84.0, 21.6]
+            ]
+          },
+          {
+            "joint": 159,
+            "index": 0,
+            "points": [
+              [0.0, -0.5864306286700948],
+              [10.0, -0.5305800926062761],
+              [20.0, 0.0],
+              [26.0, -0.45553093477052004],
+              [32.0, -0.5096361415823443],
+              [38.0, -0.5096361415823443],
+              [46.0, -0.5864306286700948],
+              [56.0, -0.5864306286700948],
+              [61.0, -0.6876597252857658],
+              [66.0, -0.36477381366681483],
+              [71.0, -0.6876597252857658],
+              [76.0, -0.5864306286700948],
+              [84.0, -0.5864306286700948]
+            ]
+          },
+          {
+            "joint": 160,
+            "index": 0,
+            "points": [
+              [0.0, 0.0],
+              [10.0, 1.5044738152191122],
+              [20.0, 1.541125729510993],
+              [26.0, 0.9459684545809267],
+              [32.0, 0.0],
+              [38.0, 0.0],
+              [46.0, 0.0],
+              [56.0, 0.0],
+              [61.0, 1.0524335389525807],
+              [66.0, 1.726130630222392],
+              [71.0, 1.0524335389525807],
+              [76.0, 0.0],
+              [84.0, 0.0]
+            ]
+          },
+          {
+            "joint": 161,
+            "index": 0,
+            "points": [
+              [0.0, 0.5864306286700948],
+              [10.0, 1.514945790731078],
+              [20.0, 1.488765851951163],
+              [26.0, 1.0576695267085636],
+              [32.0, 0.8587019919812102],
+              [38.0, 0.8587019919812102],
+              [46.0, 0.5864306286700948],
+              [56.0, 0.5864306286700948],
+              [61.0, 1.2304571226560024],
+              [66.0, 1.7819811662862104],
+              [71.0, 1.2304571226560024],
+              [76.0, 0.5864306286700948],
+              [84.0, 0.5864306286700948]
+            ]
+          },
+          {
+            "joint": 162,
+            "index": 0,
+            "points": [
+              [0.0, 0.0],
+              [10.0, -0.7068583470577035],
+              [20.0, -1.2199851471440364],
+              [26.0, -0.598647933434055],
+              [32.0, 0.0],
+              [38.0, 0.0],
+              [46.0, 0.0],
+              [56.0, 0.0],
+              [61.0, -0.5288347633542818],
+              [66.0, -0.9267698328089891],
+              [71.0, -0.5288347633542818],
+              [76.0, 0.0],
+              [84.0, 0.0]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "appearances": {
+    "bodies": {
+      "Arm_Tube": {
+        "name": "Custom",
+        "color": [249, 115, 22],
+        "opacity": 1.0
+      },
+      "Claw_Base": {
+        "name": "Custom",
+        "color": [239, 68, 68],
+        "opacity": 1.0
+      },
+      "Claw_Jaw_Left": {
+        "name": "Custom",
+        "color": [251, 113, 133],
+        "opacity": 1.0
+      },
+      "Claw_Jaw_Right": {
+        "name": "Custom",
+        "color": [251, 113, 133],
+        "opacity": 1.0
+      },
+      "Diff_Bevel_L": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Diff_Bevel_R": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Diff_Motor_L": {
+        "name": "Custom",
+        "color": [30, 41, 59],
+        "opacity": 1.0
+      },
+      "Diff_Motor_R": {
+        "name": "Custom",
+        "color": [30, 41, 59],
+        "opacity": 1.0
+      },
+      "Gantry_X_Bridge": {
+        "name": "Custom",
+        "color": [37, 99, 235],
+        "opacity": 1.0
+      },
+      "Gantry_Y_Carriage": {
+        "name": "Custom",
+        "color": [56, 189, 248],
+        "opacity": 1.0
+      },
+      "Post_BL": {
+        "name": "Custom",
+        "color": [71, 85, 105],
+        "opacity": 1.0
+      },
+      "Post_BR": {
+        "name": "Custom",
+        "color": [71, 85, 105],
+        "opacity": 1.0
+      },
+      "Post_FL": {
+        "name": "Custom",
+        "color": [71, 85, 105],
+        "opacity": 1.0
+      },
+      "Post_FR": {
+        "name": "Custom",
+        "color": [71, 85, 105],
+        "opacity": 1.0
+      },
+      "Quarter_Hotel_Pan": {
+        "name": "Custom",
+        "color": [148, 163, 184],
+        "opacity": 1.0
+      },
+      "Serving_Spoon": {
+        "name": "Custom",
+        "color": [226, 232, 240],
+        "opacity": 1.0
+      },
+      "Shoulder_Bull_Gear": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Shoulder_CB_Plate_L": {
+        "name": "Custom",
+        "color": [124, 58, 237],
+        "opacity": 1.0
+      },
+      "Shoulder_CB_Plate_R": {
+        "name": "Custom",
+        "color": [124, 58, 237],
+        "opacity": 1.0
+      },
+      "Shoulder_Motor_L": {
+        "name": "Custom",
+        "color": [30, 41, 59],
+        "opacity": 1.0
+      },
+      "Shoulder_Motor_R": {
+        "name": "Custom",
+        "color": [30, 41, 59],
+        "opacity": 1.0
+      },
+      "Shoulder_Stage1_Driven": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Shoulder_Stage1_Pinion": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Shoulder_Stage2_Pinion": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Shoulder_Yoke": {
+        "name": "Custom",
+        "color": [124, 58, 237],
+        "opacity": 1.0
+      },
+      "Spoon_Hex_Shaft": {
+        "name": "Custom",
+        "color": [250, 204, 21],
+        "opacity": 1.0
+      },
+      "Table_Bowl": {
+        "name": "Custom",
+        "color": [20, 184, 166],
+        "opacity": 1.0
+      },
+      "Worktable": {
+        "name": "Custom",
+        "color": [214, 195, 165],
+        "opacity": 1.0
+      },
+      "Wrist_Diff_Carrier": {
+        "name": "Custom",
+        "color": [16, 185, 129],
+        "opacity": 1.0
+      },
+      "X_Guide_B1": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      },
+      "X_Guide_B2": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      },
+      "X_Guide_B3": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      },
+      "X_Guide_B4": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      },
+      "X_Idler_Encoder": {
+        "name": "Custom",
+        "color": [6, 182, 212],
+        "opacity": 1.0
+      },
+      "X_Motor_Back": {
+        "name": "Custom",
+        "color": [30, 41, 59],
+        "opacity": 1.0
+      },
+      "X_Motor_Front": {
+        "name": "Custom",
+        "color": [30, 41, 59],
+        "opacity": 1.0
+      },
+      "X_Rail_Back": {
+        "name": "Custom",
+        "color": [71, 85, 105],
+        "opacity": 1.0
+      },
+      "X_Rail_Front": {
+        "name": "Custom",
+        "color": [71, 85, 105],
+        "opacity": 1.0
+      },
+      "X_Wheel_BL": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      },
+      "X_Wheel_BR": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      },
+      "X_Wheel_FL": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      },
+      "X_Wheel_FR": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      },
+      "Y_Drive_Axle": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      },
+      "Y_Drive_Gear": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Y_Drive_Motor": {
+        "name": "Custom",
+        "color": [30, 41, 59],
+        "opacity": 1.0
+      },
+      "Y_Drive_Pinion": {
+        "name": "Custom",
+        "color": [234, 179, 8],
+        "opacity": 1.0
+      },
+      "Y_Guide_L1": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      },
+      "Y_Guide_L2": {
+        "name": "Custom",
+        "color": [203, 213, 225],
+        "opacity": 1.0
+      },
+      "Y_Idler_Encoder": {
+        "name": "Custom",
+        "color": [6, 182, 212],
+        "opacity": 1.0
+      },
+      "Y_Wheel_BL": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      },
+      "Y_Wheel_BR": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      },
+      "Y_Wheel_FL": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      },
+      "Y_Wheel_FR": {
+        "name": "Custom",
+        "color": [245, 158, 11],
+        "opacity": 1.0
+      }
+    }
+  }
+}

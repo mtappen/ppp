@@ -1,0 +1,5767 @@
+{
+  "format": "mitcad",
+  "version": 2,
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": [
+    {
+      "name": "gear_m",
+      "expression": "2 mm",
+      "unit": "mm",
+      "value": 2.0,
+      "comment": "Gear module"
+    },
+    {
+      "name": "z_pinion",
+      "expression": "18",
+      "unit": "",
+      "value": 18.0,
+      "comment": "Pinion teeth (Stage 1 & 2)",
+      "type": "integer"
+    },
+    {
+      "name": "z_gear",
+      "expression": "54",
+      "unit": "",
+      "value": 54.0,
+      "comment": "Driven/Bull gear teeth (Stage 1 & 2)",
+      "type": "integer"
+    },
+    {
+      "name": "cd",
+      "expression": "gear_m * (z_pinion + z_gear) / 2",
+      "unit": "mm",
+      "value": 72.0,
+      "comment": "Gear center distance"
+    },
+    {
+      "name": "w_s2",
+      "expression": "26 mm",
+      "unit": "mm",
+      "value": 26.0,
+      "comment": "Stage 2 bull sector & pinion face width"
+    },
+    {
+      "name": "gap_s1_s2",
+      "expression": "2 mm",
+      "unit": "mm",
+      "value": 2.0,
+      "comment": "Axial gap between Stage 1 and Stage 2 gears"
+    },
+    {
+      "name": "w_s1",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "Stage 1 gear face width"
+    },
+    {
+      "name": "gap_plate",
+      "expression": "2 mm",
+      "unit": "mm",
+      "value": 2.0,
+      "comment": "Bearing inner-race standoff clearance to side plate"
+    },
+    {
+      "name": "x_plate_in",
+      "expression": "w_s2 / 2 + gap_s1_s2 + w_s1 + gap_plate",
+      "unit": "mm",
+      "value": 31.0,
+      "comment": "Inner X plane of side plates (62 mm inner gap)"
+    },
+    {
+      "name": "t_plate",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Side plate thickness"
+    },
+    {
+      "name": "b6001_id",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "6001-2RS bearing ID (printed dead axle OD)"
+    },
+    {
+      "name": "b6001_od",
+      "expression": "28 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "6001-2RS bearing OD"
+    },
+    {
+      "name": "b6001_w",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "6001-2RS bearing width"
+    },
+    {
+      "name": "nema_w",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "NEMA 17 body width"
+    },
+    {
+      "name": "nema_len",
+      "expression": "48 mm",
+      "unit": "mm",
+      "value": 48.0,
+      "comment": "NEMA 17 body length"
+    },
+    {
+      "name": "servo42c_len",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "MKS Servo42C FOC board housing length"
+    },
+    {
+      "name": "nema_pcd",
+      "expression": "31 mm",
+      "unit": "mm",
+      "value": 31.0,
+      "comment": "NEMA 17 mounting hole spacing"
+    },
+    {
+      "name": "fit_bearing",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "Bearing press-fit diametral clearance"
+    },
+    {
+      "name": "fit_axle",
+      "expression": "0.15 mm",
+      "unit": "mm",
+      "value": 0.15,
+      "comment": "Dead axle slip-fit diametral clearance"
+    },
+    {
+      "name": "z_carriage_bot",
+      "expression": "80 mm",
+      "unit": "mm",
+      "value": 80.0,
+      "comment": "Y-carriage tray bottom Z above shoulder pivot"
+    },
+    {
+      "name": "arm_tube_od",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "Arm tube OD (6061-T6 aluminum)"
+    },
+    {
+      "name": "arm_tube_wall",
+      "expression": "1.5 mm",
+      "unit": "mm",
+      "value": 1.5,
+      "comment": "Arm tube wall thickness"
+    },
+    {
+      "name": "arm_tube_id",
+      "expression": "arm_tube_od - 2 * arm_tube_wall",
+      "unit": "mm",
+      "value": 27.0,
+      "comment": "Arm tube ID"
+    },
+    {
+      "name": "arm_wrist_z",
+      "expression": "400 mm",
+      "unit": "mm",
+      "value": 400.0,
+      "comment": "Shoulder pivot to wrist pitch axis distance"
+    },
+    {
+      "name": "dt_tight_y",
+      "expression": "21 mm",
+      "unit": "mm",
+      "value": 21.0,
+      "comment": "Tight rear dovetail channel length along Y"
+    },
+    {
+      "name": "dt_lead_y",
+      "expression": "3 mm",
+      "unit": "mm",
+      "value": 3.0,
+      "comment": "Flared rear lead-in draft length along Y"
+    },
+    {
+      "name": "d1",
+      "expression": "-w_s2 / 2",
+      "unit": "mm",
+      "value": -13.0,
+      "comment": "Plane_X_NegHalfS2 distance",
+      "owner": "F1"
+    },
+    {
+      "name": "d2",
+      "expression": "w_s2 / 2 + gap_s1_s2",
+      "unit": "mm",
+      "value": 15.0,
+      "comment": "Plane_X_S1R distance",
+      "owner": "F2"
+    },
+    {
+      "name": "d3",
+      "expression": "-(w_s2 / 2 + gap_s1_s2 + w_s1)",
+      "unit": "mm",
+      "value": -29.0,
+      "comment": "Plane_X_S1L distance",
+      "owner": "F3"
+    },
+    {
+      "name": "d4",
+      "expression": "150 mm",
+      "unit": "mm",
+      "value": 150.0,
+      "comment": "Plane_Y_RearTight distance",
+      "owner": "F5"
+    },
+    {
+      "name": "d5",
+      "expression": "150 mm + dt_tight_y",
+      "unit": "mm",
+      "value": 171.0,
+      "comment": "Plane_Y_RearLeadStart distance",
+      "owner": "F6"
+    },
+    {
+      "name": "d6",
+      "expression": "150 mm + dt_tight_y + dt_lead_y + 0.5 mm",
+      "unit": "mm",
+      "value": 174.5,
+      "comment": "Plane_Y_RearLeadEnd distance",
+      "owner": "F7"
+    },
+    {
+      "name": "d7",
+      "expression": "-23 mm",
+      "unit": "mm",
+      "value": -23.0,
+      "comment": "Plane_Y_TwistTight distance",
+      "owner": "F8"
+    },
+    {
+      "name": "d8",
+      "expression": "-26.5 mm",
+      "unit": "mm",
+      "value": -26.5,
+      "comment": "Plane_Y_TwistLeadEnd distance",
+      "owner": "F9"
+    },
+    {
+      "name": "d9",
+      "expression": "w_s2 / 2",
+      "unit": "mm",
+      "value": 13.0,
+      "comment": "Plane_X_PosHalfS2 distance",
+      "owner": "F10"
+    },
+    {
+      "name": "d10",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "BullGear54T backlash",
+      "owner": "F12"
+    },
+    {
+      "name": "d11",
+      "expression": "b6001_id + 2 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "BullGear54T diameter",
+      "owner": "F12"
+    },
+    {
+      "name": "d12",
+      "expression": "56 mm",
+      "unit": "mm",
+      "value": 56.0,
+      "comment": "BullGantryNeck length",
+      "owner": "F13"
+    },
+    {
+      "name": "d13",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "BullGantryNeck width",
+      "owner": "F13"
+    },
+    {
+      "name": "d14",
+      "expression": "-z_carriage_bot",
+      "unit": "mm",
+      "value": -80.0,
+      "comment": "BullGantryFlange x",
+      "owner": "F14"
+    },
+    {
+      "name": "d15",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "BullGantryFlange length",
+      "owner": "F14"
+    },
+    {
+      "name": "d16",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "BullGantryFlange width",
+      "owner": "F14"
+    },
+    {
+      "name": "d17",
+      "expression": "64 mm",
+      "unit": "mm",
+      "value": 64.0,
+      "comment": "BullGantryFlange height",
+      "owner": "F14"
+    },
+    {
+      "name": "d18",
+      "expression": "5.4 mm",
+      "unit": "mm",
+      "value": 5.4,
+      "comment": "FlangeHoleFR diameter",
+      "owner": "F15"
+    },
+    {
+      "name": "d19",
+      "expression": "-12 mm",
+      "unit": "mm",
+      "value": -12.0,
+      "comment": "FlangeHoleFR height",
+      "owner": "F15"
+    },
+    {
+      "name": "d20",
+      "expression": "5.4 mm",
+      "unit": "mm",
+      "value": 5.4,
+      "comment": "FlangeHoleBR diameter",
+      "owner": "F16"
+    },
+    {
+      "name": "d21",
+      "expression": "-12 mm",
+      "unit": "mm",
+      "value": -12.0,
+      "comment": "FlangeHoleBR height",
+      "owner": "F16"
+    },
+    {
+      "name": "d22",
+      "expression": "5.4 mm",
+      "unit": "mm",
+      "value": 5.4,
+      "comment": "FlangeHoleFL diameter",
+      "owner": "F17"
+    },
+    {
+      "name": "d23",
+      "expression": "-12 mm",
+      "unit": "mm",
+      "value": -12.0,
+      "comment": "FlangeHoleFL height",
+      "owner": "F17"
+    },
+    {
+      "name": "d24",
+      "expression": "5.4 mm",
+      "unit": "mm",
+      "value": 5.4,
+      "comment": "FlangeHoleBL diameter",
+      "owner": "F18"
+    },
+    {
+      "name": "d25",
+      "expression": "-12 mm",
+      "unit": "mm",
+      "value": -12.0,
+      "comment": "FlangeHoleBL height",
+      "owner": "F18"
+    },
+    {
+      "name": "d26",
+      "expression": "b6001_od + fit_bearing",
+      "unit": "mm",
+      "value": 28.2,
+      "comment": "BullBearingSeatL diameter",
+      "owner": "F19"
+    },
+    {
+      "name": "d27",
+      "expression": "b6001_od + fit_bearing",
+      "unit": "mm",
+      "value": 28.2,
+      "comment": "BullBearingSeatR diameter",
+      "owner": "F20"
+    },
+    {
+      "name": "d28",
+      "expression": "-b6001_w",
+      "unit": "mm",
+      "value": -8.0,
+      "comment": "BullBearingSeatR height",
+      "owner": "F20"
+    },
+    {
+      "name": "d29",
+      "expression": "124 mm",
+      "unit": "mm",
+      "value": 124.0,
+      "comment": "BullTrimNegY length",
+      "owner": "F21"
+    },
+    {
+      "name": "d30",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "BullTrimNegY width",
+      "owner": "F21"
+    },
+    {
+      "name": "d31",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "BullTrimBot length",
+      "owner": "F22"
+    },
+    {
+      "name": "d32",
+      "expression": "32 mm",
+      "unit": "mm",
+      "value": 32.0,
+      "comment": "BullTrimBot width",
+      "owner": "F22"
+    },
+    {
+      "name": "d33",
+      "expression": "31 mm",
+      "unit": "mm",
+      "value": 31.0,
+      "comment": "BullTrimTopRear length",
+      "owner": "F23"
+    },
+    {
+      "name": "d34",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "BullTrimTopRear width",
+      "owner": "F23"
+    },
+    {
+      "name": "d35",
+      "expression": "-b6001_w",
+      "unit": "mm",
+      "value": -8.0,
+      "comment": "BearingPivotROuter height",
+      "owner": "F25"
+    },
+    {
+      "name": "d36",
+      "expression": "w_s2 + 2 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "BearingPivotBores height",
+      "owner": "F26"
+    },
+    {
+      "name": "d37",
+      "expression": "w_s2 / 2 + gap_s1_s2 + w_s1",
+      "unit": "mm",
+      "value": 29.0,
+      "comment": "Plane_X_S1REnd distance",
+      "owner": "F27"
+    },
+    {
+      "name": "d38",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "LayshaftStage2Pinion18T backlash",
+      "owner": "F28"
+    },
+    {
+      "name": "d39",
+      "expression": "b6001_id + 2 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "LayshaftStage2Pinion18T diameter",
+      "owner": "F28"
+    },
+    {
+      "name": "d40",
+      "expression": "90 deg",
+      "unit": "deg",
+      "value": 1.5707963267948966,
+      "comment": "LayshaftStage2Pinion18T angle",
+      "owner": "F28"
+    },
+    {
+      "name": "d41",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "Stage1DrivenL54T backlash",
+      "owner": "F29"
+    },
+    {
+      "name": "d42",
+      "expression": "22 mm",
+      "unit": "mm",
+      "value": 22.0,
+      "comment": "Stage1DrivenL54T diameter",
+      "owner": "F29"
+    },
+    {
+      "name": "d43",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "LayshaftSpacerR diameter",
+      "owner": "F30"
+    },
+    {
+      "name": "d44",
+      "expression": "gap_s1_s2 + 1 mm",
+      "unit": "mm",
+      "value": 3.0,
+      "comment": "LayshaftSpacerR height",
+      "owner": "F30"
+    },
+    {
+      "name": "d45",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "Stage1DrivenR54T backlash",
+      "owner": "F31"
+    },
+    {
+      "name": "d46",
+      "expression": "b6001_id + 2 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "Stage1DrivenR54T diameter",
+      "owner": "F31"
+    },
+    {
+      "name": "d47",
+      "expression": "26 mm",
+      "unit": "mm",
+      "value": 26.0,
+      "comment": "LayshaftSplineStub diameter",
+      "owner": "F32"
+    },
+    {
+      "name": "d48",
+      "expression": "-(gap_s1_s2 + w_s1 - b6001_w)",
+      "unit": "mm",
+      "value": -8.0,
+      "comment": "LayshaftSplineStub height",
+      "owner": "F32"
+    },
+    {
+      "name": "d49",
+      "expression": "b6001_id + 2 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "LayshaftCenterBore diameter",
+      "owner": "F33"
+    },
+    {
+      "name": "d50",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "LayshaftCenterBore height",
+      "owner": "F33"
+    },
+    {
+      "name": "d51",
+      "expression": "b6001_od + fit_bearing",
+      "unit": "mm",
+      "value": 28.2,
+      "comment": "LayshaftBearingSeatR diameter",
+      "owner": "F34"
+    },
+    {
+      "name": "d52",
+      "expression": "-b6001_w",
+      "unit": "mm",
+      "value": -8.0,
+      "comment": "LayshaftBearingSeatR height",
+      "owner": "F34"
+    },
+    {
+      "name": "d53",
+      "expression": "b6001_od + fit_bearing",
+      "unit": "mm",
+      "value": 28.2,
+      "comment": "LayshaftBearingSeatL diameter",
+      "owner": "F35"
+    },
+    {
+      "name": "d54",
+      "expression": "-b6001_w",
+      "unit": "mm",
+      "value": -8.0,
+      "comment": "BearingLayshaftROuter height",
+      "owner": "F37"
+    },
+    {
+      "name": "d55",
+      "expression": "62 mm",
+      "unit": "mm",
+      "value": 62.0,
+      "comment": "BearingLayshaftBores height",
+      "owner": "F38"
+    },
+    {
+      "name": "d56",
+      "expression": "2 mm",
+      "unit": "mm",
+      "value": 2.0,
+      "comment": "LayshaftSplineExt module",
+      "owner": "F39"
+    },
+    {
+      "name": "d57",
+      "expression": "12",
+      "unit": "",
+      "value": 12.0,
+      "comment": "LayshaftSplineExt teeth",
+      "owner": "F39"
+    },
+    {
+      "name": "d58",
+      "expression": "6 mm",
+      "unit": "mm",
+      "value": 6.0,
+      "comment": "LayshaftSplineExt length",
+      "owner": "F39"
+    },
+    {
+      "name": "d59",
+      "expression": "x_plate_in + t_plate",
+      "unit": "mm",
+      "value": 39.0,
+      "comment": "Plane_X_PlateOut distance",
+      "owner": "F41"
+    },
+    {
+      "name": "d60",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "PivotStandoffR diameter",
+      "owner": "F45"
+    },
+    {
+      "name": "d61",
+      "expression": "-gap_plate",
+      "unit": "mm",
+      "value": -2.0,
+      "comment": "PivotStandoffR height",
+      "owner": "F45"
+    },
+    {
+      "name": "d62",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "LayshaftStandoffR diameter",
+      "owner": "F46"
+    },
+    {
+      "name": "d63",
+      "expression": "-gap_plate",
+      "unit": "mm",
+      "value": -2.0,
+      "comment": "LayshaftStandoffR height",
+      "owner": "F46"
+    },
+    {
+      "name": "d64",
+      "expression": "52 mm",
+      "unit": "mm",
+      "value": 52.0,
+      "comment": "ArmMountBossR length",
+      "owner": "F47"
+    },
+    {
+      "name": "d65",
+      "expression": "52 mm",
+      "unit": "mm",
+      "value": 52.0,
+      "comment": "ArmMountBossR width",
+      "owner": "F47"
+    },
+    {
+      "name": "d66",
+      "expression": "t_plate + 4 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "ArmMountBossR height",
+      "owner": "F47"
+    },
+    {
+      "name": "d67",
+      "expression": "b6001_id + fit_axle",
+      "unit": "mm",
+      "value": 12.15,
+      "comment": "PivotAxleBoreR diameter",
+      "owner": "F48"
+    },
+    {
+      "name": "d68",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "PivotAxleBoreR height",
+      "owner": "F48"
+    },
+    {
+      "name": "d69",
+      "expression": "b6001_id + fit_axle",
+      "unit": "mm",
+      "value": 12.15,
+      "comment": "LayshaftAxleBoreR diameter",
+      "owner": "F49"
+    },
+    {
+      "name": "d70",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "LayshaftAxleBoreR height",
+      "owner": "F49"
+    },
+    {
+      "name": "d71",
+      "expression": "2 * cd - 21.4 mm",
+      "unit": "mm",
+      "value": 122.6,
+      "comment": "NemaPocketR y",
+      "owner": "F50"
+    },
+    {
+      "name": "d72",
+      "expression": "42.8 mm",
+      "unit": "mm",
+      "value": 42.8,
+      "comment": "NemaPocketR length",
+      "owner": "F50"
+    },
+    {
+      "name": "d73",
+      "expression": "42.8 mm",
+      "unit": "mm",
+      "value": 42.8,
+      "comment": "NemaPocketR width",
+      "owner": "F50"
+    },
+    {
+      "name": "d74",
+      "expression": "-2 mm",
+      "unit": "mm",
+      "value": -2.0,
+      "comment": "NemaPocketR height",
+      "owner": "F50"
+    },
+    {
+      "name": "d75",
+      "expression": "t_plate + 2 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "NemaSlotsRCut distance",
+      "owner": "F51"
+    },
+    {
+      "name": "d80",
+      "expression": "43 mm",
+      "unit": "mm",
+      "value": 43.0,
+      "comment": "TwistSlotsTightCutR distance",
+      "owner": "F62"
+    },
+    {
+      "name": "d76",
+      "expression": "38 mm",
+      "unit": "mm",
+      "value": 38.0,
+      "comment": "Plane_Z_PlateTop distance",
+      "owner": "F65"
+    },
+    {
+      "name": "d77",
+      "expression": "-38 mm",
+      "unit": "mm",
+      "value": -38.0,
+      "comment": "Plane_Z_PlateBotRear distance",
+      "owner": "F66"
+    },
+    {
+      "name": "d78",
+      "expression": "-104 mm",
+      "unit": "mm",
+      "value": -104.0,
+      "comment": "Plane_Z_PlateBotArm distance",
+      "owner": "F67"
+    },
+    {
+      "name": "d79",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "value": 3.2,
+      "comment": "RearTopLockHoleR diameter",
+      "owner": "F68"
+    },
+    {
+      "name": "d81",
+      "expression": "-12 mm",
+      "unit": "mm",
+      "value": -12.0,
+      "comment": "RearTopLockHoleR height",
+      "owner": "F68"
+    },
+    {
+      "name": "d82",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "value": 3.2,
+      "comment": "RearBotLockHoleR diameter",
+      "owner": "F69"
+    },
+    {
+      "name": "d83",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "RearBotLockHoleR height",
+      "owner": "F69"
+    },
+    {
+      "name": "d84",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "value": 3.2,
+      "comment": "TwistBotLockHoleR diameter",
+      "owner": "F70"
+    },
+    {
+      "name": "d85",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "TwistBotLockHoleR height",
+      "owner": "F70"
+    },
+    {
+      "name": "d86",
+      "expression": "166 mm",
+      "unit": "mm",
+      "value": 166.0,
+      "comment": "Plane_Y_CapWeb distance",
+      "owner": "F72"
+    },
+    {
+      "name": "d87",
+      "expression": "-26 mm",
+      "unit": "mm",
+      "value": -26.0,
+      "comment": "Plane_Y_TwistFront distance",
+      "owner": "F73"
+    },
+    {
+      "name": "d88",
+      "expression": "-x_plate_in",
+      "unit": "mm",
+      "value": -31.0,
+      "comment": "RearCapWebBox x",
+      "owner": "F74"
+    },
+    {
+      "name": "d89",
+      "expression": "2 * x_plate_in",
+      "unit": "mm",
+      "value": 62.0,
+      "comment": "RearCapWebBox length",
+      "owner": "F74"
+    },
+    {
+      "name": "d90",
+      "expression": "69.5 mm",
+      "unit": "mm",
+      "value": 69.5,
+      "comment": "RearCapWebBox width",
+      "owner": "F74"
+    },
+    {
+      "name": "d91",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "RearCapWebBox height",
+      "owner": "F74"
+    },
+    {
+      "name": "d92",
+      "expression": "-x_plate_in",
+      "unit": "mm",
+      "value": -31.0,
+      "comment": "TwistBlockCoreBox x",
+      "owner": "F75"
+    },
+    {
+      "name": "d93",
+      "expression": "2 * x_plate_in",
+      "unit": "mm",
+      "value": 62.0,
+      "comment": "TwistBlockCoreBox length",
+      "owner": "F75"
+    },
+    {
+      "name": "d94",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "TwistBlockCoreBox width",
+      "owner": "F75"
+    },
+    {
+      "name": "d95",
+      "expression": "46 mm",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "TwistBlockCoreBox height",
+      "owner": "F75"
+    },
+    {
+      "name": "d96",
+      "expression": "dt_tight_y + dt_lead_y",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "RearCapRailsExtrude distance",
+      "owner": "F78"
+    },
+    {
+      "name": "d97",
+      "expression": "42 mm",
+      "unit": "mm",
+      "value": 42.0,
+      "comment": "RearCapWebWindowCut length",
+      "owner": "F79"
+    },
+    {
+      "name": "d98",
+      "expression": "28 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "RearCapWebWindowCut width",
+      "owner": "F79"
+    },
+    {
+      "name": "d99",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "RearCapWebWindowCut height",
+      "owner": "F79"
+    },
+    {
+      "name": "d100",
+      "expression": "2.5 mm",
+      "unit": "mm",
+      "value": 2.5,
+      "comment": "CapTapTR diameter",
+      "owner": "F80"
+    },
+    {
+      "name": "d101",
+      "expression": "-12 mm",
+      "unit": "mm",
+      "value": -12.0,
+      "comment": "CapTapTR height",
+      "owner": "F80"
+    },
+    {
+      "name": "d102",
+      "expression": "2.5 mm",
+      "unit": "mm",
+      "value": 2.5,
+      "comment": "CapTapTL diameter",
+      "owner": "F81"
+    },
+    {
+      "name": "d103",
+      "expression": "-12 mm",
+      "unit": "mm",
+      "value": -12.0,
+      "comment": "CapTapTL height",
+      "owner": "F81"
+    },
+    {
+      "name": "d104",
+      "expression": "2.5 mm",
+      "unit": "mm",
+      "value": 2.5,
+      "comment": "CapTapBR diameter",
+      "owner": "F82"
+    },
+    {
+      "name": "d105",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "CapTapBR height",
+      "owner": "F82"
+    },
+    {
+      "name": "d106",
+      "expression": "2.5 mm",
+      "unit": "mm",
+      "value": 2.5,
+      "comment": "CapTapBL diameter",
+      "owner": "F83"
+    },
+    {
+      "name": "d107",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "CapTapBL height",
+      "owner": "F83"
+    },
+    {
+      "name": "d108",
+      "expression": "46 mm",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "TwistTenonsExtrude distance",
+      "owner": "F84"
+    },
+    {
+      "name": "d109",
+      "expression": "2.5 mm",
+      "unit": "mm",
+      "value": 2.5,
+      "comment": "TwistTapR diameter",
+      "owner": "F85"
+    },
+    {
+      "name": "d110",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "TwistTapR height",
+      "owner": "F85"
+    },
+    {
+      "name": "d111",
+      "expression": "2.5 mm",
+      "unit": "mm",
+      "value": 2.5,
+      "comment": "TwistTapL diameter",
+      "owner": "F86"
+    },
+    {
+      "name": "d112",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "TwistTapL height",
+      "owner": "F86"
+    },
+    {
+      "name": "d113",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "MotorPinionR18T backlash",
+      "owner": "F87"
+    },
+    {
+      "name": "d114",
+      "expression": "5.2 mm",
+      "unit": "mm",
+      "value": 5.2,
+      "comment": "MotorPinionR18T diameter",
+      "owner": "F87"
+    },
+    {
+      "name": "d115",
+      "expression": "90 deg",
+      "unit": "deg",
+      "value": 1.5707963267948966,
+      "comment": "MotorPinionR18T angle",
+      "owner": "F87"
+    },
+    {
+      "name": "d116",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "MotorPinionL18T backlash",
+      "owner": "F88"
+    },
+    {
+      "name": "d117",
+      "expression": "5.2 mm",
+      "unit": "mm",
+      "value": 5.2,
+      "comment": "MotorPinionL18T diameter",
+      "owner": "F88"
+    },
+    {
+      "name": "d118",
+      "expression": "90 deg",
+      "unit": "deg",
+      "value": 1.5707963267948966,
+      "comment": "MotorPinionL18T angle",
+      "owner": "F88"
+    },
+    {
+      "name": "d119",
+      "expression": "x_plate_in + t_plate - 2 mm",
+      "unit": "mm",
+      "value": 37.0,
+      "comment": "Plane_X_MotorR distance",
+      "owner": "F89"
+    },
+    {
+      "name": "d120",
+      "expression": "x_plate_in + t_plate - 2 mm + nema_len",
+      "unit": "mm",
+      "value": 85.0,
+      "comment": "Plane_X_ServoR distance",
+      "owner": "F90"
+    },
+    {
+      "name": "d121",
+      "expression": "-nema_w / 2",
+      "unit": "mm",
+      "value": -21.15,
+      "comment": "Nema17RBody x",
+      "owner": "F91"
+    },
+    {
+      "name": "d122",
+      "expression": "2 * cd - nema_w / 2",
+      "unit": "mm",
+      "value": 122.85,
+      "comment": "Nema17RBody y",
+      "owner": "F91"
+    },
+    {
+      "name": "d123",
+      "expression": "-nema_w / 2",
+      "unit": "mm",
+      "value": -21.15,
+      "comment": "Servo42CRBody x",
+      "owner": "F92"
+    },
+    {
+      "name": "d124",
+      "expression": "2 * cd - nema_w / 2",
+      "unit": "mm",
+      "value": 122.85,
+      "comment": "Servo42CRBody y",
+      "owner": "F92"
+    },
+    {
+      "name": "d125",
+      "expression": "2 * (x_plate_in + t_plate)",
+      "unit": "mm",
+      "value": 78.0,
+      "comment": "DeadAxlePivotBody height",
+      "owner": "F93"
+    },
+    {
+      "name": "d126",
+      "expression": "2 * (x_plate_in + t_plate)",
+      "unit": "mm",
+      "value": 78.0,
+      "comment": "DeadAxleLayshaftBody height",
+      "owner": "F94"
+    },
+    {
+      "name": "d127",
+      "expression": "-(w_s2 / 2 + gap_s1_s2)",
+      "unit": "mm",
+      "value": -15.0,
+      "comment": "Plane_X_S1LIn distance",
+      "owner": "F95"
+    },
+    {
+      "name": "d128",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "PinionRClampHub y",
+      "owner": "F96"
+    },
+    {
+      "name": "d129",
+      "expression": "22 mm",
+      "unit": "mm",
+      "value": 22.0,
+      "comment": "PinionRClampHub diameter",
+      "owner": "F96"
+    },
+    {
+      "name": "d130",
+      "expression": "-8.5 mm",
+      "unit": "mm",
+      "value": -8.5,
+      "comment": "PinionRClampHub height",
+      "owner": "F96"
+    },
+    {
+      "name": "d131",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "PinionRBore y",
+      "owner": "F97"
+    },
+    {
+      "name": "d132",
+      "expression": "5.2 mm",
+      "unit": "mm",
+      "value": 5.2,
+      "comment": "PinionRBore diameter",
+      "owner": "F97"
+    },
+    {
+      "name": "d133",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "PinionRBore height",
+      "owner": "F97"
+    },
+    {
+      "name": "d134",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "PinionRSetScrew y",
+      "owner": "F98"
+    },
+    {
+      "name": "d135",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "value": 3.2,
+      "comment": "PinionRSetScrew diameter",
+      "owner": "F98"
+    },
+    {
+      "name": "d136",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "PinionRSetScrew height",
+      "owner": "F98"
+    },
+    {
+      "name": "d137",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "PinionLClampHub y",
+      "owner": "F99"
+    },
+    {
+      "name": "d138",
+      "expression": "22 mm",
+      "unit": "mm",
+      "value": 22.0,
+      "comment": "PinionLClampHub diameter",
+      "owner": "F99"
+    },
+    {
+      "name": "d139",
+      "expression": "8.5 mm",
+      "unit": "mm",
+      "value": 8.5,
+      "comment": "PinionLClampHub height",
+      "owner": "F99"
+    },
+    {
+      "name": "d140",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "PinionLBore y",
+      "owner": "F100"
+    },
+    {
+      "name": "d141",
+      "expression": "5.2 mm",
+      "unit": "mm",
+      "value": 5.2,
+      "comment": "PinionLBore diameter",
+      "owner": "F100"
+    },
+    {
+      "name": "d142",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "PinionLBore height",
+      "owner": "F100"
+    },
+    {
+      "name": "d143",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "PinionLSetScrew y",
+      "owner": "F101"
+    },
+    {
+      "name": "d144",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "value": 3.2,
+      "comment": "PinionLSetScrew diameter",
+      "owner": "F101"
+    },
+    {
+      "name": "d145",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "PinionLSetScrew height",
+      "owner": "F101"
+    },
+    {
+      "name": "d146",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "Nema17RPilot y",
+      "owner": "F102"
+    },
+    {
+      "name": "d147",
+      "expression": "22 mm",
+      "unit": "mm",
+      "value": 22.0,
+      "comment": "Nema17RPilot diameter",
+      "owner": "F102"
+    },
+    {
+      "name": "d148",
+      "expression": "-2.5 mm",
+      "unit": "mm",
+      "value": -2.5,
+      "comment": "Nema17RPilot height",
+      "owner": "F102"
+    },
+    {
+      "name": "d149",
+      "expression": "2 * cd",
+      "unit": "mm",
+      "value": 144.0,
+      "comment": "Nema17RShaft y",
+      "owner": "F103"
+    },
+    {
+      "name": "d150",
+      "expression": "5 mm",
+      "unit": "mm",
+      "value": 5.0,
+      "comment": "Nema17RShaft diameter",
+      "owner": "F103"
+    },
+    {
+      "name": "d151",
+      "expression": "-30.5 mm",
+      "unit": "mm",
+      "value": -30.5,
+      "comment": "Nema17RShaft height",
+      "owner": "F103"
+    },
+    {
+      "name": "d152",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "PivotAxleSpacerR diameter",
+      "owner": "F105"
+    },
+    {
+      "name": "d153",
+      "expression": "gap_s1_s2 + w_s1",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "PivotAxleSpacerR height",
+      "owner": "F105"
+    },
+    {
+      "name": "d154",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "PivotAxleSpacerL diameter",
+      "owner": "F106"
+    },
+    {
+      "name": "d155",
+      "expression": "-(gap_s1_s2 + w_s1)",
+      "unit": "mm",
+      "value": -16.0,
+      "comment": "PivotAxleSpacerL height",
+      "owner": "F106"
+    },
+    {
+      "name": "d156",
+      "expression": "arm_tube_od + 12 mm",
+      "unit": "mm",
+      "value": 42.0,
+      "comment": "ArmClampCollarBody diameter",
+      "owner": "F107"
+    },
+    {
+      "name": "d157",
+      "expression": "-40 mm",
+      "unit": "mm",
+      "value": -40.0,
+      "comment": "ArmClampCollarBody height",
+      "owner": "F107"
+    },
+    {
+      "name": "d158",
+      "expression": "-266 mm",
+      "unit": "mm",
+      "value": -266.0,
+      "comment": "ArmTubeOuter height",
+      "owner": "F108"
+    },
+    {
+      "name": "d159",
+      "expression": "148 mm",
+      "unit": "mm",
+      "value": 148.0,
+      "comment": "GantryYCarriageRef length",
+      "owner": "F109"
+    },
+    {
+      "name": "d160",
+      "expression": "150 mm",
+      "unit": "mm",
+      "value": 150.0,
+      "comment": "GantryYCarriageRef width",
+      "owner": "F109"
+    },
+    {
+      "name": "d161",
+      "expression": "25 mm",
+      "unit": "mm",
+      "value": 25.0,
+      "comment": "GantryYCarriageRef height",
+      "owner": "F109"
+    },
+    {
+      "name": "d162",
+      "expression": "-370 mm",
+      "unit": "mm",
+      "value": -370.0,
+      "comment": "Plane_Z_WristTop distance",
+      "owner": "F110"
+    },
+    {
+      "name": "d163",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "WristReferenceBody length",
+      "owner": "F111"
+    },
+    {
+      "name": "d164",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "WristReferenceBody width",
+      "owner": "F111"
+    },
+    {
+      "name": "d165",
+      "expression": "-45 mm",
+      "unit": "mm",
+      "value": -45.0,
+      "comment": "WristReferenceBody height",
+      "owner": "F111"
+    },
+    {
+      "name": "d166",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "ArmClampEarBoss length",
+      "owner": "F112"
+    },
+    {
+      "name": "d167",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "ArmClampEarBoss width",
+      "owner": "F112"
+    },
+    {
+      "name": "d168",
+      "expression": "-40 mm",
+      "unit": "mm",
+      "value": -40.0,
+      "comment": "ArmClampEarBoss height",
+      "owner": "F112"
+    },
+    {
+      "name": "d169",
+      "expression": "arm_tube_od + 0.2 mm",
+      "unit": "mm",
+      "value": 30.2,
+      "comment": "ArmClampBore diameter",
+      "owner": "F113"
+    },
+    {
+      "name": "d170",
+      "expression": "-42 mm",
+      "unit": "mm",
+      "value": -42.0,
+      "comment": "ArmClampBore height",
+      "owner": "F113"
+    },
+    {
+      "name": "d171",
+      "expression": "2 mm",
+      "unit": "mm",
+      "value": 2.0,
+      "comment": "ArmClampSplitSlot length",
+      "owner": "F114"
+    },
+    {
+      "name": "d172",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "ArmClampSplitSlot width",
+      "owner": "F114"
+    },
+    {
+      "name": "d173",
+      "expression": "-42 mm",
+      "unit": "mm",
+      "value": -42.0,
+      "comment": "ArmClampSplitSlot height",
+      "owner": "F114"
+    },
+    {
+      "name": "d174",
+      "expression": "4.3 mm",
+      "unit": "mm",
+      "value": 4.3,
+      "comment": "ArmClampPinchTop diameter",
+      "owner": "F115"
+    },
+    {
+      "name": "d175",
+      "expression": "24 mm",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "ArmClampPinchTop height",
+      "owner": "F115"
+    },
+    {
+      "name": "d176",
+      "expression": "4.3 mm",
+      "unit": "mm",
+      "value": 4.3,
+      "comment": "ArmClampPinchBot diameter",
+      "owner": "F116"
+    },
+    {
+      "name": "d177",
+      "expression": "24 mm",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "ArmClampPinchBot height",
+      "owner": "F116"
+    },
+    {
+      "name": "d178",
+      "expression": "-268 mm",
+      "unit": "mm",
+      "value": -268.0,
+      "comment": "ArmTubeInnerBore height",
+      "owner": "F117"
+    },
+    {
+      "name": "d179",
+      "expression": "4.2 mm",
+      "unit": "mm",
+      "value": 4.2,
+      "comment": "ArmCrossPinHole diameter",
+      "owner": "F118"
+    },
+    {
+      "name": "d180",
+      "expression": "50 mm",
+      "unit": "mm",
+      "value": 50.0,
+      "comment": "ArmCrossPinHole height",
+      "owner": "F118"
+    }
+  ],
+  "components": [
+    {
+      "uid": "C1",
+      "name": "Component1"
+    }
+  ],
+  "occurrences": [
+    {
+      "uid": "O1",
+      "component": "C1",
+      "parent": "C0",
+      "number": 1
+    }
+  ],
+  "active_component": "C1",
+  "features": [
+    {
+      "uid": "F1",
+      "name": "Plane_X_NegHalfS2",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d1"
+      }
+    },
+    {
+      "uid": "F2",
+      "name": "Plane_X_S1R",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d2"
+      }
+    },
+    {
+      "uid": "F3",
+      "name": "Plane_X_S1L",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d3"
+      }
+    },
+    {
+      "uid": "F4",
+      "name": "Plane_X_PlateIn",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "x_plate_in"
+      }
+    },
+    {
+      "uid": "F5",
+      "name": "Plane_Y_RearTight",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "d4"
+      }
+    },
+    {
+      "uid": "F6",
+      "name": "Plane_Y_RearLeadStart",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "d5"
+      }
+    },
+    {
+      "uid": "F7",
+      "name": "Plane_Y_RearLeadEnd",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "d6"
+      }
+    },
+    {
+      "uid": "F8",
+      "name": "Plane_Y_TwistTight",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "d7"
+      }
+    },
+    {
+      "uid": "F9",
+      "name": "Plane_Y_TwistLeadEnd",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "d8"
+      }
+    },
+    {
+      "uid": "F10",
+      "name": "Plane_X_PosHalfS2",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d9"
+      }
+    },
+    {
+      "uid": "F11",
+      "name": "Plane_Z_FlangeTop",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "z_carriage_bot"
+      }
+    },
+    {
+      "uid": "F12",
+      "name": "BullGear54T",
+      "component": "C1",
+      "type": "gear",
+      "kind": "spur",
+      "plane": "F1",
+      "module": "gear_m",
+      "teeth": "z_gear",
+      "face_width": "w_s2",
+      "backlash": "d10",
+      "bore": {
+        "type": "plain",
+        "diameter": "d11"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F13",
+      "name": "BullGantryNeck",
+      "component": "C1",
+      "type": "box",
+      "plane": "F1",
+      "corner": [
+        -70.0,
+        -22.0
+      ],
+      "length": "d12",
+      "width": "d13",
+      "height": "w_s2",
+      "operation": "join",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F14",
+      "name": "BullGantryFlange",
+      "component": "C1",
+      "type": "box",
+      "plane": "yz",
+      "corner": [
+        "d14",
+        -30.0
+      ],
+      "length": "d15",
+      "width": "d16",
+      "height": "d17",
+      "symmetric": true,
+      "operation": "join",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F15",
+      "name": "FlangeHoleFR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F11",
+      "center": [
+        22.0,
+        20.0
+      ],
+      "diameter": "d18",
+      "height": "d19",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F16",
+      "name": "FlangeHoleBR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F11",
+      "center": [
+        22.0,
+        -20.0
+      ],
+      "diameter": "d20",
+      "height": "d21",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F17",
+      "name": "FlangeHoleFL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F11",
+      "center": [
+        -22.0,
+        20.0
+      ],
+      "diameter": "d22",
+      "height": "d23",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F18",
+      "name": "FlangeHoleBL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F11",
+      "center": [
+        -22.0,
+        -20.0
+      ],
+      "diameter": "d24",
+      "height": "d25",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F19",
+      "name": "BullBearingSeatL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F1",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d26",
+      "height": "b6001_w",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F20",
+      "name": "BullBearingSeatR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F10",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d27",
+      "height": "d28",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F21",
+      "name": "BullTrimNegY",
+      "component": "C1",
+      "type": "box",
+      "plane": "F1",
+      "corner": [
+        -62.0,
+        -62.0
+      ],
+      "length": "d29",
+      "width": "d30",
+      "height": "w_s2",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F22",
+      "name": "BullTrimBot",
+      "component": "C1",
+      "type": "box",
+      "plane": "F1",
+      "corner": [
+        22.0,
+        -22.0
+      ],
+      "length": "d31",
+      "width": "d32",
+      "height": "w_s2",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F23",
+      "name": "BullTrimTopRear",
+      "component": "C1",
+      "type": "box",
+      "plane": "F1",
+      "corner": [
+        -62.0,
+        22.0
+      ],
+      "length": "d33",
+      "width": "d34",
+      "height": "w_s2",
+      "operation": "cut",
+      "participants": [
+        "F12.b0"
+      ]
+    },
+    {
+      "uid": "F24",
+      "name": "BearingPivotLOuter",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F1",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6001_od",
+      "height": "b6001_w",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F25",
+      "name": "BearingPivotROuter",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F10",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6001_od",
+      "height": "d35",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F26",
+      "name": "BearingPivotBores",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6001_id",
+      "height": "d36",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F24.b0",
+        "F25.b0"
+      ]
+    },
+    {
+      "uid": "F27",
+      "name": "Plane_X_S1REnd",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d37"
+      }
+    },
+    {
+      "uid": "F28",
+      "name": "LayshaftStage2Pinion18T",
+      "component": "C1",
+      "type": "gear",
+      "kind": "spur",
+      "module": "gear_m",
+      "teeth": "z_pinion",
+      "face_width": "w_s2",
+      "backlash": "d38",
+      "bore": {
+        "type": "plain",
+        "diameter": "d39"
+      },
+      "mesh_with": {
+        "gear": "F12",
+        "angle": "d40"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F29",
+      "name": "Stage1DrivenL54T",
+      "component": "C1",
+      "type": "gear",
+      "kind": "spur",
+      "plane": "F3",
+      "center": [
+        0.0,
+        72.0
+      ],
+      "module": "gear_m",
+      "teeth": "z_gear",
+      "face_width": "w_s1",
+      "backlash": "d41",
+      "bore": {
+        "type": "plain",
+        "diameter": "d42"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F30",
+      "name": "LayshaftSpacerR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F10",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "d43",
+      "height": "d44",
+      "operation": "join",
+      "participants": [
+        "F28.b0"
+      ]
+    },
+    {
+      "uid": "F31",
+      "name": "Stage1DrivenR54T",
+      "component": "C1",
+      "type": "gear",
+      "kind": "spur",
+      "plane": "F2",
+      "center": [
+        0.0,
+        72.0
+      ],
+      "module": "gear_m",
+      "teeth": "z_gear",
+      "face_width": "w_s1",
+      "backlash": "d45",
+      "bore": {
+        "type": "plain",
+        "diameter": "d46"
+      },
+      "operation": "join",
+      "participants": [
+        "F28.b0"
+      ]
+    },
+    {
+      "uid": "F32",
+      "name": "LayshaftSplineStub",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F1",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "d47",
+      "height": "d48",
+      "operation": "join",
+      "participants": [
+        "F28.b0"
+      ]
+    },
+    {
+      "uid": "F33",
+      "name": "LayshaftCenterBore",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "d49",
+      "height": "d50",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F28.b0"
+      ]
+    },
+    {
+      "uid": "F34",
+      "name": "LayshaftBearingSeatR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F27",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "d51",
+      "height": "d52",
+      "operation": "cut",
+      "participants": [
+        "F28.b0"
+      ]
+    },
+    {
+      "uid": "F35",
+      "name": "LayshaftBearingSeatL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F3",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "d53",
+      "height": "b6001_w",
+      "operation": "cut",
+      "participants": [
+        "F29.b0"
+      ]
+    },
+    {
+      "uid": "F36",
+      "name": "BearingLayshaftLOuter",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F3",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "b6001_od",
+      "height": "b6001_w",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F37",
+      "name": "BearingLayshaftROuter",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F27",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "b6001_od",
+      "height": "d54",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F38",
+      "name": "BearingLayshaftBores",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "b6001_id",
+      "height": "d55",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F36.b0",
+        "F37.b0"
+      ]
+    },
+    {
+      "uid": "F39",
+      "name": "LayshaftSplineExt",
+      "component": "C1",
+      "type": "shaft_spline",
+      "body": "F28.b0",
+      "face": "F32:side0",
+      "near": [
+        -21.0,
+        72.0,
+        13.0
+      ],
+      "standard": "iso_4156",
+      "module": "d56",
+      "teeth": "d57",
+      "fit": "d",
+      "length": "d58"
+    },
+    {
+      "uid": "F40",
+      "name": "LayshaftSplineInt",
+      "component": "C1",
+      "type": "shaft_spline",
+      "body": "F29.b0",
+      "face": "F29:bore",
+      "mate": "F39"
+    },
+    {
+      "uid": "F41",
+      "name": "Plane_X_PlateOut",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d59"
+      }
+    },
+    {
+      "uid": "F42",
+      "name": "SidePlateSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F4",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            104.0,
+            -26.0
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            104.0,
+            26.0
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            38.0,
+            34.0
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            38.0,
+            174.0
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            -38.0,
+            174.0
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p9"
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            -38.0,
+            115.0
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "line",
+          "start": "p9",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            -30.0,
+            95.0
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            -30.0,
+            26.0
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "p17",
+          "type": "point",
+          "at": [
+            -26.0,
+            -26.0
+          ]
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p17"
+        },
+        {
+          "id": "c18",
+          "type": "line",
+          "start": "p17",
+          "end": "p2"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p9",
+            "p11",
+            "p13",
+            "p15",
+            "p17",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c10",
+            "c12",
+            "c14",
+            "c16",
+            "c18"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F43",
+      "name": "NemaSlotsSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F4",
+      "entities": [
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            0.0,
+            142.8
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "at": [
+            0.0,
+            145.2
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            -11.25,
+            142.8
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            -11.25,
+            145.2
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            11.25,
+            145.2
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            11.25,
+            142.8
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p8",
+          "end": "p7"
+        },
+        {
+          "id": "c2",
+          "type": "arc",
+          "center": "p6",
+          "start": "p9",
+          "end": "p8"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p10",
+          "end": "p9"
+        },
+        {
+          "id": "c4",
+          "type": "arc",
+          "center": "p5",
+          "start": "p7",
+          "end": "p10"
+        },
+        {
+          "id": "c11",
+          "type": "line",
+          "start": "p5",
+          "end": "p6",
+          "construction": true
+        },
+        {
+          "id": "p16",
+          "type": "point",
+          "at": [
+            15.5,
+            127.3
+          ]
+        },
+        {
+          "id": "p17",
+          "type": "point",
+          "at": [
+            15.5,
+            129.7
+          ]
+        },
+        {
+          "id": "p18",
+          "type": "point",
+          "at": [
+            13.8,
+            127.3
+          ]
+        },
+        {
+          "id": "p19",
+          "type": "point",
+          "at": [
+            13.8,
+            129.7
+          ]
+        },
+        {
+          "id": "p20",
+          "type": "point",
+          "at": [
+            17.2,
+            129.7
+          ]
+        },
+        {
+          "id": "p21",
+          "type": "point",
+          "at": [
+            17.2,
+            127.3
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p19",
+          "end": "p18"
+        },
+        {
+          "id": "c13",
+          "type": "arc",
+          "center": "p17",
+          "start": "p20",
+          "end": "p19"
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p21",
+          "end": "p20"
+        },
+        {
+          "id": "c15",
+          "type": "arc",
+          "center": "p16",
+          "start": "p18",
+          "end": "p21"
+        },
+        {
+          "id": "c22",
+          "type": "line",
+          "start": "p16",
+          "end": "p17",
+          "construction": true
+        },
+        {
+          "id": "p27",
+          "type": "point",
+          "at": [
+            15.5,
+            158.3
+          ]
+        },
+        {
+          "id": "p28",
+          "type": "point",
+          "at": [
+            15.5,
+            160.7
+          ]
+        },
+        {
+          "id": "p29",
+          "type": "point",
+          "at": [
+            13.8,
+            158.3
+          ]
+        },
+        {
+          "id": "p30",
+          "type": "point",
+          "at": [
+            13.8,
+            160.7
+          ]
+        },
+        {
+          "id": "p31",
+          "type": "point",
+          "at": [
+            17.2,
+            160.7
+          ]
+        },
+        {
+          "id": "p32",
+          "type": "point",
+          "at": [
+            17.2,
+            158.3
+          ]
+        },
+        {
+          "id": "c23",
+          "type": "line",
+          "start": "p30",
+          "end": "p29"
+        },
+        {
+          "id": "c24",
+          "type": "arc",
+          "center": "p28",
+          "start": "p31",
+          "end": "p30"
+        },
+        {
+          "id": "c25",
+          "type": "line",
+          "start": "p32",
+          "end": "p31"
+        },
+        {
+          "id": "c26",
+          "type": "arc",
+          "center": "p27",
+          "start": "p29",
+          "end": "p32"
+        },
+        {
+          "id": "c33",
+          "type": "line",
+          "start": "p27",
+          "end": "p28",
+          "construction": true
+        },
+        {
+          "id": "p38",
+          "type": "point",
+          "at": [
+            -15.5,
+            127.3
+          ]
+        },
+        {
+          "id": "p39",
+          "type": "point",
+          "at": [
+            -15.5,
+            129.7
+          ]
+        },
+        {
+          "id": "p40",
+          "type": "point",
+          "at": [
+            -17.2,
+            127.3
+          ]
+        },
+        {
+          "id": "p41",
+          "type": "point",
+          "at": [
+            -17.2,
+            129.7
+          ]
+        },
+        {
+          "id": "p42",
+          "type": "point",
+          "at": [
+            -13.8,
+            129.7
+          ]
+        },
+        {
+          "id": "p43",
+          "type": "point",
+          "at": [
+            -13.8,
+            127.3
+          ]
+        },
+        {
+          "id": "c34",
+          "type": "line",
+          "start": "p41",
+          "end": "p40"
+        },
+        {
+          "id": "c35",
+          "type": "arc",
+          "center": "p39",
+          "start": "p42",
+          "end": "p41"
+        },
+        {
+          "id": "c36",
+          "type": "line",
+          "start": "p43",
+          "end": "p42"
+        },
+        {
+          "id": "c37",
+          "type": "arc",
+          "center": "p38",
+          "start": "p40",
+          "end": "p43"
+        },
+        {
+          "id": "c44",
+          "type": "line",
+          "start": "p38",
+          "end": "p39",
+          "construction": true
+        },
+        {
+          "id": "p49",
+          "type": "point",
+          "at": [
+            -15.5,
+            158.3
+          ]
+        },
+        {
+          "id": "p50",
+          "type": "point",
+          "at": [
+            -15.5,
+            160.7
+          ]
+        },
+        {
+          "id": "p51",
+          "type": "point",
+          "at": [
+            -17.2,
+            158.3
+          ]
+        },
+        {
+          "id": "p52",
+          "type": "point",
+          "at": [
+            -17.2,
+            160.7
+          ]
+        },
+        {
+          "id": "p53",
+          "type": "point",
+          "at": [
+            -13.8,
+            160.7
+          ]
+        },
+        {
+          "id": "p54",
+          "type": "point",
+          "at": [
+            -13.8,
+            158.3
+          ]
+        },
+        {
+          "id": "c45",
+          "type": "line",
+          "start": "p52",
+          "end": "p51"
+        },
+        {
+          "id": "c46",
+          "type": "arc",
+          "center": "p50",
+          "start": "p53",
+          "end": "p52"
+        },
+        {
+          "id": "c47",
+          "type": "line",
+          "start": "p54",
+          "end": "p53"
+        },
+        {
+          "id": "c48",
+          "type": "arc",
+          "center": "p49",
+          "start": "p51",
+          "end": "p54"
+        },
+        {
+          "id": "c55",
+          "type": "line",
+          "start": "p49",
+          "end": "p50",
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c2"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c4"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c2"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c4"
+        },
+        {
+          "id": "k5",
+          "type": "equal",
+          "a": "c2",
+          "b": "c4"
+        },
+        {
+          "id": "k6",
+          "type": "tangent",
+          "a": "c12",
+          "b": "c13"
+        },
+        {
+          "id": "k7",
+          "type": "tangent",
+          "a": "c12",
+          "b": "c15"
+        },
+        {
+          "id": "k8",
+          "type": "tangent",
+          "a": "c14",
+          "b": "c13"
+        },
+        {
+          "id": "k9",
+          "type": "tangent",
+          "a": "c14",
+          "b": "c15"
+        },
+        {
+          "id": "k10",
+          "type": "equal",
+          "a": "c13",
+          "b": "c15"
+        },
+        {
+          "id": "k11",
+          "type": "tangent",
+          "a": "c23",
+          "b": "c24"
+        },
+        {
+          "id": "k12",
+          "type": "tangent",
+          "a": "c23",
+          "b": "c26"
+        },
+        {
+          "id": "k13",
+          "type": "tangent",
+          "a": "c25",
+          "b": "c24"
+        },
+        {
+          "id": "k14",
+          "type": "tangent",
+          "a": "c25",
+          "b": "c26"
+        },
+        {
+          "id": "k15",
+          "type": "equal",
+          "a": "c24",
+          "b": "c26"
+        },
+        {
+          "id": "k16",
+          "type": "tangent",
+          "a": "c34",
+          "b": "c35"
+        },
+        {
+          "id": "k17",
+          "type": "tangent",
+          "a": "c34",
+          "b": "c37"
+        },
+        {
+          "id": "k18",
+          "type": "tangent",
+          "a": "c36",
+          "b": "c35"
+        },
+        {
+          "id": "k19",
+          "type": "tangent",
+          "a": "c36",
+          "b": "c37"
+        },
+        {
+          "id": "k20",
+          "type": "equal",
+          "a": "c35",
+          "b": "c37"
+        },
+        {
+          "id": "k21",
+          "type": "tangent",
+          "a": "c45",
+          "b": "c46"
+        },
+        {
+          "id": "k22",
+          "type": "tangent",
+          "a": "c45",
+          "b": "c48"
+        },
+        {
+          "id": "k23",
+          "type": "tangent",
+          "a": "c47",
+          "b": "c46"
+        },
+        {
+          "id": "k24",
+          "type": "tangent",
+          "a": "c47",
+          "b": "c48"
+        },
+        {
+          "id": "k25",
+          "type": "equal",
+          "a": "c46",
+          "b": "c48"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "slot",
+          "entities": [
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "p16",
+            "p17",
+            "p18",
+            "p19",
+            "p20",
+            "p21",
+            "p27",
+            "p28",
+            "p29",
+            "p30",
+            "p31",
+            "p32",
+            "p38",
+            "p39",
+            "p40",
+            "p41",
+            "p42",
+            "p43",
+            "p49",
+            "p50",
+            "p51",
+            "p52",
+            "p53",
+            "p54",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c11",
+            "c12",
+            "c13",
+            "c14",
+            "c15",
+            "c22",
+            "c23",
+            "c24",
+            "c25",
+            "c26",
+            "c33",
+            "c34",
+            "c35",
+            "c36",
+            "c37",
+            "c44",
+            "c45",
+            "c46",
+            "c47",
+            "c48",
+            "c55"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14",
+            "k15",
+            "k16",
+            "k17",
+            "k18",
+            "k19",
+            "k20",
+            "k21",
+            "k22",
+            "k23",
+            "k24",
+            "k25"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F44",
+      "name": "SidePlateRExtrude",
+      "component": "C1",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F42",
+          "region": "r{c1[c18,c4],c4[c1,c6],c6[c4,c8],c8[c6,c10],c10[c8,c12],c12[c10,c14],c14[c12,c16],c16[c14,c18],c18[c16,c1]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "t_plate"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F45",
+      "name": "PivotStandoffR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F4",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d60",
+      "height": "d61",
+      "operation": "join",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F46",
+      "name": "LayshaftStandoffR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F4",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "d62",
+      "height": "d63",
+      "operation": "join",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F47",
+      "name": "ArmMountBossR",
+      "component": "C1",
+      "type": "box",
+      "plane": "F4",
+      "corner": [
+        52.0,
+        -26.0
+      ],
+      "length": "d64",
+      "width": "d65",
+      "height": "d66",
+      "operation": "join",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F48",
+      "name": "PivotAxleBoreR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F4",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d67",
+      "height": "d68",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F49",
+      "name": "LayshaftAxleBoreR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F4",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "d69",
+      "height": "d70",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F50",
+      "name": "NemaPocketR",
+      "component": "C1",
+      "type": "box",
+      "plane": "F41",
+      "corner": [
+        -21.4,
+        "d71"
+      ],
+      "length": "d72",
+      "width": "d73",
+      "height": "d74",
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F51",
+      "name": "NemaSlotsRCut",
+      "component": "C1",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F43",
+          "region": "r{c1[c2,c4],c2[c3,c1],c3[c4,c2],c4[c1,c3]}"
+        },
+        {
+          "sketch": "F43",
+          "region": "r{c12[c13,c15],c13[c14,c12],c14[c15,c13],c15[c12,c14]}"
+        },
+        {
+          "sketch": "F43",
+          "region": "r{c23[c24,c26],c24[c25,c23],c25[c26,c24],c26[c23,c25]}"
+        },
+        {
+          "sketch": "F43",
+          "region": "r{c34[c35,c37],c35[c36,c34],c36[c37,c35],c37[c34,c36]}"
+        },
+        {
+          "sketch": "F43",
+          "region": "r{c45[c46,c48],c46[c47,c45],c47[c48,c46],c48[c45,c47]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d75"
+      },
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F54",
+      "name": "RearSlotTightSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F5",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            30.5,
+            -24.75
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            36.0,
+            -23.25
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            36.0,
+            -34.75
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            30.5,
+            -33.25
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p2"
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            30.5,
+            24.75
+          ]
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            36.0,
+            23.25
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "line",
+          "start": "p10",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            36.0,
+            34.75
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            30.5,
+            33.25
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p10"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p10",
+            "p11",
+            "p13",
+            "p15",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c12",
+            "c14",
+            "c16"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F55",
+      "name": "RearSlotLeadStartSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F6",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            30.5,
+            -24.75
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            36.0,
+            -23.25
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            36.0,
+            -34.75
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            30.5,
+            -33.25
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p2"
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            30.5,
+            24.75
+          ]
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            36.0,
+            23.25
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "line",
+          "start": "p10",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            36.0,
+            34.75
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            30.5,
+            33.25
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p10"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p10",
+            "p11",
+            "p13",
+            "p15",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c12",
+            "c14",
+            "c16"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F56",
+      "name": "RearSlotLeadEndSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F7",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            30.5,
+            -24.45
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            36.2,
+            -22.95
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            36.2,
+            -35.05
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            30.5,
+            -33.55
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p2"
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            30.5,
+            24.45
+          ]
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            36.2,
+            22.95
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "line",
+          "start": "p10",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            36.2,
+            35.05
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            30.5,
+            33.55
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p10"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p10",
+            "p11",
+            "p13",
+            "p15",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c12",
+            "c14",
+            "c16"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F57",
+      "name": "TwistSlotTightSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F8",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            30.5,
+            65.25
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            38.0,
+            63.25
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            38.0,
+            74.75
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            30.5,
+            72.75
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p2"
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            30.5,
+            87.25
+          ]
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            38.0,
+            85.25
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "line",
+          "start": "p10",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            38.0,
+            96.75
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            30.5,
+            94.75
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p10"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p10",
+            "p11",
+            "p13",
+            "p15",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c12",
+            "c14",
+            "c16"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F58",
+      "name": "TwistSlotLeadEndSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F9",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            30.5,
+            64.95
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            38.2,
+            62.95
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            38.2,
+            75.05
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            30.5,
+            73.05
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p2"
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            30.5,
+            86.95
+          ]
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            38.2,
+            84.95
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "line",
+          "start": "p10",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            38.2,
+            97.05
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            30.5,
+            95.05
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p10"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p10",
+            "p11",
+            "p13",
+            "p15",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c12",
+            "c14",
+            "c16"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F59",
+      "name": "RearSlotsTightCutR",
+      "component": "C1",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F54",
+          "region": "r{c1[c8,c4],c4[c1,c6],c6[c4,c8],c8[c6,c1]}"
+        },
+        {
+          "sketch": "F54",
+          "region": "r{c9[c16,c12],c12[c9,c14],c14[c12,c16],c16[c14,c9]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "dt_tight_y"
+      },
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F60",
+      "name": "RearTopLeadLoftCutR",
+      "component": "C1",
+      "type": "loft",
+      "sections": [
+        {
+          "type": "profile",
+          "sketch": "F55",
+          "region": "r{c1[c8,c4],c4[c1,c6],c6[c4,c8],c8[c6,c1]}"
+        },
+        {
+          "type": "profile",
+          "sketch": "F56",
+          "region": "r{c1[c8,c4],c4[c1,c6],c6[c4,c8],c8[c6,c1]}"
+        }
+      ],
+      "ruled": true,
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ],
+      "tangent_edges": "merge"
+    },
+    {
+      "uid": "F61",
+      "name": "RearBotLeadLoftCutR",
+      "component": "C1",
+      "type": "loft",
+      "sections": [
+        {
+          "type": "profile",
+          "sketch": "F55",
+          "region": "r{c9[c16,c12],c12[c9,c14],c14[c12,c16],c16[c14,c9]}"
+        },
+        {
+          "type": "profile",
+          "sketch": "F56",
+          "region": "r{c9[c16,c12],c12[c9,c14],c14[c12,c16],c16[c14,c9]}"
+        }
+      ],
+      "ruled": true,
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ],
+      "tangent_edges": "merge"
+    },
+    {
+      "uid": "F62",
+      "name": "TwistSlotsTightCutR",
+      "component": "C1",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F57",
+          "region": "r{c1[c8,c4],c4[c1,c6],c6[c4,c8],c8[c6,c1]}"
+        },
+        {
+          "sketch": "F57",
+          "region": "r{c9[c16,c12],c12[c9,c14],c14[c12,c16],c16[c14,c9]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d80"
+      },
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F63",
+      "name": "TwistUpperLeadLoftCutR",
+      "component": "C1",
+      "type": "loft",
+      "sections": [
+        {
+          "type": "profile",
+          "sketch": "F57",
+          "region": "r{c1[c8,c4],c4[c1,c6],c6[c4,c8],c8[c6,c1]}"
+        },
+        {
+          "type": "profile",
+          "sketch": "F58",
+          "region": "r{c1[c8,c4],c4[c1,c6],c6[c4,c8],c8[c6,c1]}"
+        }
+      ],
+      "ruled": true,
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ],
+      "tangent_edges": "merge"
+    },
+    {
+      "uid": "F64",
+      "name": "TwistLowerLeadLoftCutR",
+      "component": "C1",
+      "type": "loft",
+      "sections": [
+        {
+          "type": "profile",
+          "sketch": "F57",
+          "region": "r{c9[c16,c12],c12[c9,c14],c14[c12,c16],c16[c14,c9]}"
+        },
+        {
+          "type": "profile",
+          "sketch": "F58",
+          "region": "r{c9[c16,c12],c12[c9,c14],c14[c12,c16],c16[c14,c9]}"
+        }
+      ],
+      "ruled": true,
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ],
+      "tangent_edges": "merge"
+    },
+    {
+      "uid": "F65",
+      "name": "Plane_Z_PlateTop",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "d76"
+      }
+    },
+    {
+      "uid": "F66",
+      "name": "Plane_Z_PlateBotRear",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "d77"
+      }
+    },
+    {
+      "uid": "F67",
+      "name": "Plane_Z_PlateBotArm",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "d78"
+      }
+    },
+    {
+      "uid": "F68",
+      "name": "RearTopLockHoleR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F65",
+      "center": [
+        33.5,
+        160.0
+      ],
+      "diameter": "d79",
+      "height": "d81",
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F69",
+      "name": "RearBotLockHoleR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F66",
+      "center": [
+        33.5,
+        160.0
+      ],
+      "diameter": "d82",
+      "height": "d83",
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F70",
+      "name": "TwistBotLockHoleR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F67",
+      "center": [
+        34.5,
+        -8.0
+      ],
+      "diameter": "d84",
+      "height": "d85",
+      "operation": "cut",
+      "participants": [
+        "F44.b0"
+      ]
+    },
+    {
+      "uid": "F71",
+      "name": "SidePlateLMirror",
+      "component": "C1",
+      "type": "mirror",
+      "objects": {
+        "type": "bodies",
+        "bodies": [
+          "F44.b0"
+        ]
+      },
+      "plane": "yz"
+    },
+    {
+      "uid": "F72",
+      "name": "Plane_Y_CapWeb",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "d86"
+      }
+    },
+    {
+      "uid": "F73",
+      "name": "Plane_Y_TwistFront",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "d87"
+      }
+    },
+    {
+      "uid": "F74",
+      "name": "RearCapWebBox",
+      "component": "C1",
+      "type": "box",
+      "plane": "F72",
+      "corner": [
+        "d88",
+        -34.75
+      ],
+      "length": "d89",
+      "width": "d90",
+      "height": "d91",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F75",
+      "name": "TwistBlockCoreBox",
+      "component": "C1",
+      "type": "box",
+      "plane": "F73",
+      "corner": [
+        "d92",
+        60.0
+      ],
+      "length": "d93",
+      "width": "d94",
+      "height": "d95",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F76",
+      "name": "RearCapRailsSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F5",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            -31.0,
+            -24.83
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            -35.7,
+            -23.33
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            -35.7,
+            -34.67
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            -31.0,
+            -33.17
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            -31.0,
+            -34.75
+          ]
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p9"
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            31.0,
+            -34.75
+          ]
+        },
+        {
+          "id": "c10",
+          "type": "line",
+          "start": "p9",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            31.0,
+            -33.17
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            35.7,
+            -34.67
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "p17",
+          "type": "point",
+          "at": [
+            35.7,
+            -23.33
+          ]
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p17"
+        },
+        {
+          "id": "p19",
+          "type": "point",
+          "at": [
+            31.0,
+            -24.83
+          ]
+        },
+        {
+          "id": "c18",
+          "type": "line",
+          "start": "p17",
+          "end": "p19"
+        },
+        {
+          "id": "p21",
+          "type": "point",
+          "at": [
+            31.0,
+            -23.25
+          ]
+        },
+        {
+          "id": "c20",
+          "type": "line",
+          "start": "p19",
+          "end": "p21"
+        },
+        {
+          "id": "p23",
+          "type": "point",
+          "at": [
+            -31.0,
+            -23.25
+          ]
+        },
+        {
+          "id": "c22",
+          "type": "line",
+          "start": "p21",
+          "end": "p23"
+        },
+        {
+          "id": "c24",
+          "type": "line",
+          "start": "p23",
+          "end": "p2"
+        },
+        {
+          "id": "p26",
+          "type": "point",
+          "at": [
+            -31.0,
+            24.83
+          ]
+        },
+        {
+          "id": "p27",
+          "type": "point",
+          "at": [
+            -35.7,
+            23.33
+          ]
+        },
+        {
+          "id": "c25",
+          "type": "line",
+          "start": "p26",
+          "end": "p27"
+        },
+        {
+          "id": "p29",
+          "type": "point",
+          "at": [
+            -35.7,
+            34.67
+          ]
+        },
+        {
+          "id": "c28",
+          "type": "line",
+          "start": "p27",
+          "end": "p29"
+        },
+        {
+          "id": "p31",
+          "type": "point",
+          "at": [
+            -31.0,
+            33.17
+          ]
+        },
+        {
+          "id": "c30",
+          "type": "line",
+          "start": "p29",
+          "end": "p31"
+        },
+        {
+          "id": "p33",
+          "type": "point",
+          "at": [
+            -31.0,
+            34.75
+          ]
+        },
+        {
+          "id": "c32",
+          "type": "line",
+          "start": "p31",
+          "end": "p33"
+        },
+        {
+          "id": "p35",
+          "type": "point",
+          "at": [
+            31.0,
+            34.75
+          ]
+        },
+        {
+          "id": "c34",
+          "type": "line",
+          "start": "p33",
+          "end": "p35"
+        },
+        {
+          "id": "p37",
+          "type": "point",
+          "at": [
+            31.0,
+            33.17
+          ]
+        },
+        {
+          "id": "c36",
+          "type": "line",
+          "start": "p35",
+          "end": "p37"
+        },
+        {
+          "id": "p39",
+          "type": "point",
+          "at": [
+            35.7,
+            34.67
+          ]
+        },
+        {
+          "id": "c38",
+          "type": "line",
+          "start": "p37",
+          "end": "p39"
+        },
+        {
+          "id": "p41",
+          "type": "point",
+          "at": [
+            35.7,
+            23.33
+          ]
+        },
+        {
+          "id": "c40",
+          "type": "line",
+          "start": "p39",
+          "end": "p41"
+        },
+        {
+          "id": "p43",
+          "type": "point",
+          "at": [
+            31.0,
+            24.83
+          ]
+        },
+        {
+          "id": "c42",
+          "type": "line",
+          "start": "p41",
+          "end": "p43"
+        },
+        {
+          "id": "p45",
+          "type": "point",
+          "at": [
+            31.0,
+            23.25
+          ]
+        },
+        {
+          "id": "c44",
+          "type": "line",
+          "start": "p43",
+          "end": "p45"
+        },
+        {
+          "id": "p47",
+          "type": "point",
+          "at": [
+            -31.0,
+            23.25
+          ]
+        },
+        {
+          "id": "c46",
+          "type": "line",
+          "start": "p45",
+          "end": "p47"
+        },
+        {
+          "id": "c48",
+          "type": "line",
+          "start": "p47",
+          "end": "p26"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p9",
+            "p11",
+            "p13",
+            "p15",
+            "p17",
+            "p19",
+            "p21",
+            "p23",
+            "p26",
+            "p27",
+            "p29",
+            "p31",
+            "p33",
+            "p35",
+            "p37",
+            "p39",
+            "p41",
+            "p43",
+            "p45",
+            "p47",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c10",
+            "c12",
+            "c14",
+            "c16",
+            "c18",
+            "c20",
+            "c22",
+            "c24",
+            "c25",
+            "c28",
+            "c30",
+            "c32",
+            "c34",
+            "c36",
+            "c38",
+            "c40",
+            "c42",
+            "c44",
+            "c46",
+            "c48"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F77",
+      "name": "TwistTenonsSketch",
+      "component": "C1",
+      "type": "sketch",
+      "plane": "F73",
+      "entities": [
+        {
+          "id": "p2",
+          "type": "point",
+          "at": [
+            30.5,
+            65.33
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "point",
+          "at": [
+            37.8,
+            63.33
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p2",
+          "end": "p3"
+        },
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            37.8,
+            74.67
+          ]
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p3",
+          "end": "p5"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            30.5,
+            72.67
+          ]
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "id": "c8",
+          "type": "line",
+          "start": "p7",
+          "end": "p2"
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            -30.5,
+            65.33
+          ]
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            -37.8,
+            63.33
+          ]
+        },
+        {
+          "id": "c9",
+          "type": "line",
+          "start": "p10",
+          "end": "p11"
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            -37.8,
+            74.67
+          ]
+        },
+        {
+          "id": "c12",
+          "type": "line",
+          "start": "p11",
+          "end": "p13"
+        },
+        {
+          "id": "p15",
+          "type": "point",
+          "at": [
+            -30.5,
+            72.67
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "line",
+          "start": "p13",
+          "end": "p15"
+        },
+        {
+          "id": "c16",
+          "type": "line",
+          "start": "p15",
+          "end": "p10"
+        },
+        {
+          "id": "p18",
+          "type": "point",
+          "at": [
+            30.5,
+            87.33
+          ]
+        },
+        {
+          "id": "p19",
+          "type": "point",
+          "at": [
+            37.8,
+            85.33
+          ]
+        },
+        {
+          "id": "c17",
+          "type": "line",
+          "start": "p18",
+          "end": "p19"
+        },
+        {
+          "id": "p21",
+          "type": "point",
+          "at": [
+            37.8,
+            96.67
+          ]
+        },
+        {
+          "id": "c20",
+          "type": "line",
+          "start": "p19",
+          "end": "p21"
+        },
+        {
+          "id": "p23",
+          "type": "point",
+          "at": [
+            30.5,
+            94.67
+          ]
+        },
+        {
+          "id": "c22",
+          "type": "line",
+          "start": "p21",
+          "end": "p23"
+        },
+        {
+          "id": "c24",
+          "type": "line",
+          "start": "p23",
+          "end": "p18"
+        },
+        {
+          "id": "p26",
+          "type": "point",
+          "at": [
+            -30.5,
+            87.33
+          ]
+        },
+        {
+          "id": "p27",
+          "type": "point",
+          "at": [
+            -37.8,
+            85.33
+          ]
+        },
+        {
+          "id": "c25",
+          "type": "line",
+          "start": "p26",
+          "end": "p27"
+        },
+        {
+          "id": "p29",
+          "type": "point",
+          "at": [
+            -37.8,
+            96.67
+          ]
+        },
+        {
+          "id": "c28",
+          "type": "line",
+          "start": "p27",
+          "end": "p29"
+        },
+        {
+          "id": "p31",
+          "type": "point",
+          "at": [
+            -30.5,
+            94.67
+          ]
+        },
+        {
+          "id": "c30",
+          "type": "line",
+          "start": "p29",
+          "end": "p31"
+        },
+        {
+          "id": "c32",
+          "type": "line",
+          "start": "p31",
+          "end": "p26"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "add_line",
+          "entities": [
+            "p2",
+            "p3",
+            "p5",
+            "p7",
+            "p10",
+            "p11",
+            "p13",
+            "p15",
+            "p18",
+            "p19",
+            "p21",
+            "p23",
+            "p26",
+            "p27",
+            "p29",
+            "p31",
+            "c1",
+            "c4",
+            "c6",
+            "c8",
+            "c9",
+            "c12",
+            "c14",
+            "c16",
+            "c17",
+            "c20",
+            "c22",
+            "c24",
+            "c25",
+            "c28",
+            "c30",
+            "c32"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F78",
+      "name": "RearCapRailsExtrude",
+      "component": "C1",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F76",
+          "region": "r{c1[c24,c4],c4[c1,c6],c6[c4,c8],c8[c6,c10],c10[c8,c12],c12[c10,c14],c14[c12,c16],c16[c14,c18],c18[c16,c20],c20[c18,c22],c22[c20,c24],c24[c22,c1]}"
+        },
+        {
+          "sketch": "F76",
+          "region": "r{c25[c48,c28],c28[c25,c30],c30[c28,c32],c32[c30,c34],c34[c32,c36],c36[c34,c38],c38[c36,c40],c40[c38,c42],c42[c40,c44],c44[c42,c46],c46[c44,c48],c48[c46,c25]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d96"
+      },
+      "operation": "join",
+      "participants": [
+        "F74.b0"
+      ]
+    },
+    {
+      "uid": "F79",
+      "name": "RearCapWebWindowCut",
+      "component": "C1",
+      "type": "box",
+      "plane": "F72",
+      "corner": [
+        -21.0,
+        -14.0
+      ],
+      "length": "d97",
+      "width": "d98",
+      "height": "d99",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F74.b0"
+      ]
+    },
+    {
+      "uid": "F80",
+      "name": "CapTapTR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F65",
+      "center": [
+        33.5,
+        160.0
+      ],
+      "diameter": "d100",
+      "height": "d101",
+      "operation": "cut",
+      "participants": [
+        "F74.b0"
+      ]
+    },
+    {
+      "uid": "F81",
+      "name": "CapTapTL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F65",
+      "center": [
+        -33.5,
+        160.0
+      ],
+      "diameter": "d102",
+      "height": "d103",
+      "operation": "cut",
+      "participants": [
+        "F74.b0"
+      ]
+    },
+    {
+      "uid": "F82",
+      "name": "CapTapBR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F66",
+      "center": [
+        33.5,
+        160.0
+      ],
+      "diameter": "d104",
+      "height": "d105",
+      "operation": "cut",
+      "participants": [
+        "F74.b0"
+      ]
+    },
+    {
+      "uid": "F83",
+      "name": "CapTapBL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F66",
+      "center": [
+        -33.5,
+        160.0
+      ],
+      "diameter": "d106",
+      "height": "d107",
+      "operation": "cut",
+      "participants": [
+        "F74.b0"
+      ]
+    },
+    {
+      "uid": "F84",
+      "name": "TwistTenonsExtrude",
+      "component": "C1",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F77",
+          "region": "r{c1[c8,c4],c4[c1,c6],c6[c4,c8],c8[c6,c1]}"
+        },
+        {
+          "sketch": "F77",
+          "region": "r{c9[c16,c12],c12[c9,c14],c14[c12,c16],c16[c14,c9]}"
+        },
+        {
+          "sketch": "F77",
+          "region": "r{c17[c24,c20],c20[c17,c22],c22[c20,c24],c24[c22,c17]}"
+        },
+        {
+          "sketch": "F77",
+          "region": "r{c25[c32,c28],c28[c25,c30],c30[c28,c32],c32[c30,c25]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d108"
+      },
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F85",
+      "name": "TwistTapR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F67",
+      "center": [
+        34.5,
+        -8.0
+      ],
+      "diameter": "d109",
+      "height": "d110",
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F86",
+      "name": "TwistTapL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F67",
+      "center": [
+        -34.5,
+        -8.0
+      ],
+      "diameter": "d111",
+      "height": "d112",
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F87",
+      "name": "MotorPinionR18T",
+      "component": "C1",
+      "type": "gear",
+      "kind": "spur",
+      "module": "gear_m",
+      "teeth": "z_pinion",
+      "face_width": "w_s1",
+      "backlash": "d113",
+      "bore": {
+        "type": "plain",
+        "diameter": "d114"
+      },
+      "mesh_with": {
+        "gear": "F31",
+        "angle": "d115"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F88",
+      "name": "MotorPinionL18T",
+      "component": "C1",
+      "type": "gear",
+      "kind": "spur",
+      "module": "gear_m",
+      "teeth": "z_pinion",
+      "face_width": "w_s1",
+      "backlash": "d116",
+      "bore": {
+        "type": "plain",
+        "diameter": "d117"
+      },
+      "mesh_with": {
+        "gear": "F29",
+        "angle": "d118"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F89",
+      "name": "Plane_X_MotorR",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d119"
+      }
+    },
+    {
+      "uid": "F90",
+      "name": "Plane_X_ServoR",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d120"
+      }
+    },
+    {
+      "uid": "F91",
+      "name": "Nema17RBody",
+      "component": "C1",
+      "type": "box",
+      "plane": "F89",
+      "corner": [
+        "d121",
+        "d122"
+      ],
+      "length": "nema_w",
+      "width": "nema_w",
+      "height": "nema_len",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F92",
+      "name": "Servo42CRBody",
+      "component": "C1",
+      "type": "box",
+      "plane": "F90",
+      "corner": [
+        "d123",
+        "d124"
+      ],
+      "length": "nema_w",
+      "width": "nema_w",
+      "height": "servo42c_len",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F93",
+      "name": "DeadAxlePivotBody",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6001_id",
+      "height": "d125",
+      "symmetric": true,
+      "operation": "new_body"
+    },
+    {
+      "uid": "F94",
+      "name": "DeadAxleLayshaftBody",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        0.0,
+        "cd"
+      ],
+      "diameter": "b6001_id",
+      "height": "d126",
+      "symmetric": true,
+      "operation": "new_body"
+    },
+    {
+      "uid": "F95",
+      "name": "Plane_X_S1LIn",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "yz",
+        "distance": "d127"
+      }
+    },
+    {
+      "uid": "F96",
+      "name": "PinionRClampHub",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F2",
+      "center": [
+        0.0,
+        "d128"
+      ],
+      "diameter": "d129",
+      "height": "d130",
+      "operation": "join",
+      "participants": [
+        "F87.b0"
+      ]
+    },
+    {
+      "uid": "F97",
+      "name": "PinionRBore",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F2",
+      "center": [
+        0.0,
+        "d131"
+      ],
+      "diameter": "d132",
+      "height": "d133",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F87.b0"
+      ]
+    },
+    {
+      "uid": "F98",
+      "name": "PinionRSetScrew",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "xy",
+      "center": [
+        11.0,
+        "d134"
+      ],
+      "diameter": "d135",
+      "height": "d136",
+      "operation": "cut",
+      "participants": [
+        "F87.b0"
+      ]
+    },
+    {
+      "uid": "F99",
+      "name": "PinionLClampHub",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F95",
+      "center": [
+        0.0,
+        "d137"
+      ],
+      "diameter": "d138",
+      "height": "d139",
+      "operation": "join",
+      "participants": [
+        "F88.b0"
+      ]
+    },
+    {
+      "uid": "F100",
+      "name": "PinionLBore",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F95",
+      "center": [
+        0.0,
+        "d140"
+      ],
+      "diameter": "d141",
+      "height": "d142",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F88.b0"
+      ]
+    },
+    {
+      "uid": "F101",
+      "name": "PinionLSetScrew",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "xy",
+      "center": [
+        -11.0,
+        "d143"
+      ],
+      "diameter": "d144",
+      "height": "d145",
+      "operation": "cut",
+      "participants": [
+        "F88.b0"
+      ]
+    },
+    {
+      "uid": "F102",
+      "name": "Nema17RPilot",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F89",
+      "center": [
+        0.0,
+        "d146"
+      ],
+      "diameter": "d147",
+      "height": "d148",
+      "operation": "join",
+      "participants": [
+        "F91.b0"
+      ]
+    },
+    {
+      "uid": "F103",
+      "name": "Nema17RShaft",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F89",
+      "center": [
+        0.0,
+        "d149"
+      ],
+      "diameter": "d150",
+      "height": "d151",
+      "operation": "join",
+      "participants": [
+        "F91.b0"
+      ]
+    },
+    {
+      "uid": "F104",
+      "name": "MotorsLMirror",
+      "component": "C1",
+      "type": "mirror",
+      "objects": {
+        "type": "bodies",
+        "bodies": [
+          "F91.b0",
+          "F92.b0"
+        ]
+      },
+      "plane": "yz"
+    },
+    {
+      "uid": "F105",
+      "name": "PivotAxleSpacerR",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F10",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d152",
+      "height": "d153",
+      "operation": "join",
+      "participants": [
+        "F93.b0"
+      ]
+    },
+    {
+      "uid": "F106",
+      "name": "PivotAxleSpacerL",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F1",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d154",
+      "height": "d155",
+      "operation": "join",
+      "participants": [
+        "F93.b0"
+      ]
+    },
+    {
+      "uid": "F107",
+      "name": "ArmClampCollarBody",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F67",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d156",
+      "height": "d157",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F108",
+      "name": "ArmTubeOuter",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F67",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "arm_tube_od",
+      "height": "d158",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F109",
+      "name": "GantryYCarriageRef",
+      "component": "C1",
+      "type": "box",
+      "plane": "F11",
+      "corner": [
+        -74.0,
+        -75.0
+      ],
+      "length": "d159",
+      "width": "d160",
+      "height": "d161",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F110",
+      "name": "Plane_Z_WristTop",
+      "component": "C1",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "d162"
+      }
+    },
+    {
+      "uid": "F111",
+      "name": "WristReferenceBody",
+      "component": "C1",
+      "type": "box",
+      "plane": "F110",
+      "corner": [
+        -30.0,
+        -22.0
+      ],
+      "length": "d163",
+      "width": "d164",
+      "height": "d165",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F112",
+      "name": "ArmClampEarBoss",
+      "component": "C1",
+      "type": "box",
+      "plane": "F67",
+      "corner": [
+        -10.0,
+        16.0
+      ],
+      "length": "d166",
+      "width": "d167",
+      "height": "d168",
+      "operation": "join",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F113",
+      "name": "ArmClampBore",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F67",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d169",
+      "height": "d170",
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F114",
+      "name": "ArmClampSplitSlot",
+      "component": "C1",
+      "type": "box",
+      "plane": "F67",
+      "corner": [
+        -1.0,
+        14.0
+      ],
+      "length": "d171",
+      "width": "d172",
+      "height": "d173",
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F115",
+      "name": "ArmClampPinchTop",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        114.0,
+        25.0
+      ],
+      "diameter": "d174",
+      "height": "d175",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F116",
+      "name": "ArmClampPinchBot",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        134.0,
+        25.0
+      ],
+      "diameter": "d176",
+      "height": "d177",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F117",
+      "name": "ArmTubeInnerBore",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "F67",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "arm_tube_id",
+      "height": "d178",
+      "operation": "cut",
+      "participants": [
+        "F108.b0"
+      ]
+    },
+    {
+      "uid": "F118",
+      "name": "ArmCrossPinHole",
+      "component": "C1",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        124.0,
+        0.0
+      ],
+      "diameter": "d179",
+      "height": "d180",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F107.b0",
+        "F108.b0"
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "uid": "F12.b0",
+      "name": "Bull_Gear_Mount"
+    },
+    {
+      "uid": "F24.b0",
+      "name": "Bearing_Pivot_L"
+    },
+    {
+      "uid": "F25.b0",
+      "name": "Bearing_Pivot_R"
+    },
+    {
+      "uid": "F28.b0",
+      "name": "Layshaft_Main"
+    },
+    {
+      "uid": "F29.b0",
+      "name": "Stage1_Driven_L"
+    },
+    {
+      "uid": "F36.b0",
+      "name": "Bearing_Layshaft_L"
+    },
+    {
+      "uid": "F37.b0",
+      "name": "Bearing_Layshaft_R"
+    },
+    {
+      "uid": "F44.b0",
+      "name": "Side_Plate_R"
+    },
+    {
+      "uid": "F71.b0",
+      "name": "Side_Plate_L"
+    },
+    {
+      "uid": "F74.b0",
+      "name": "Rear_Dovetail_Cap"
+    },
+    {
+      "uid": "F75.b0",
+      "name": "Twist_Motor_Block"
+    },
+    {
+      "uid": "F87.b0",
+      "name": "Motor_Pinion_R"
+    },
+    {
+      "uid": "F88.b0",
+      "name": "Motor_Pinion_L"
+    },
+    {
+      "uid": "F91.b0",
+      "name": "NEMA17_R"
+    },
+    {
+      "uid": "F92.b0",
+      "name": "Servo42C_R"
+    },
+    {
+      "uid": "F93.b0",
+      "name": "Dead_Axle_Pivot"
+    },
+    {
+      "uid": "F94.b0",
+      "name": "Dead_Axle_Layshaft"
+    },
+    {
+      "uid": "F104.b0",
+      "name": "NEMA17_L"
+    },
+    {
+      "uid": "F104.b1",
+      "name": "Servo42C_L"
+    },
+    {
+      "uid": "F107.b0",
+      "name": "Arm_Clamp_Collar"
+    },
+    {
+      "uid": "F108.b0",
+      "name": "Arm_Aluminum_Tube"
+    },
+    {
+      "uid": "F109.b0",
+      "name": "Gantry_Y_Carriage",
+      "transparent": true
+    },
+    {
+      "uid": "F111.b0",
+      "name": "Wrist_Reference",
+      "transparent": true
+    }
+  ],
+  "display": {
+    "origin": true
+  },
+  "statistics": {
+    "created": "2026-12-06T23:53:53Z",
+    "last_saved": "2026-12-06T23:53:53Z",
+    "last_saved_by": "mtappen",
+    "last_saved_with": "MitCad 0.83.0"
+  },
+  "preview": {
+    "format": "png",
+    "width": 256,
+    "height": 160,
+    "data": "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"
+  }
+}

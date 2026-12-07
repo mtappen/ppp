@@ -1,0 +1,6562 @@
+{
+  "format": "mitcad",
+  "version": 2,
+  "units": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "parameters": [
+    {
+      "name": "d1",
+      "expression": "520 mm",
+      "unit": "mm",
+      "value": 520.0,
+      "comment": "Worktable length",
+      "owner": "F1"
+    },
+    {
+      "name": "d2",
+      "expression": "1000 mm",
+      "unit": "mm",
+      "value": 1000.0,
+      "comment": "Worktable width",
+      "owner": "F1"
+    },
+    {
+      "name": "d3",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "Worktable height",
+      "owner": "F1"
+    },
+    {
+      "name": "d4",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_FL length",
+      "owner": "F2"
+    },
+    {
+      "name": "d5",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_FL width",
+      "owner": "F2"
+    },
+    {
+      "name": "d6",
+      "expression": "684 mm",
+      "unit": "mm",
+      "value": 684.0,
+      "comment": "Post_FL height",
+      "owner": "F2"
+    },
+    {
+      "name": "d7",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_FR length",
+      "owner": "F3"
+    },
+    {
+      "name": "d8",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_FR width",
+      "owner": "F3"
+    },
+    {
+      "name": "d9",
+      "expression": "684 mm",
+      "unit": "mm",
+      "value": 684.0,
+      "comment": "Post_FR height",
+      "owner": "F3"
+    },
+    {
+      "name": "d10",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_BL length",
+      "owner": "F4"
+    },
+    {
+      "name": "d11",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_BL width",
+      "owner": "F4"
+    },
+    {
+      "name": "d12",
+      "expression": "684 mm",
+      "unit": "mm",
+      "value": 684.0,
+      "comment": "Post_BL height",
+      "owner": "F4"
+    },
+    {
+      "name": "d13",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_BR length",
+      "owner": "F5"
+    },
+    {
+      "name": "d14",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Post_BR width",
+      "owner": "F5"
+    },
+    {
+      "name": "d15",
+      "expression": "684 mm",
+      "unit": "mm",
+      "value": 684.0,
+      "comment": "Post_BR height",
+      "owner": "F5"
+    },
+    {
+      "name": "d16",
+      "expression": "520 mm",
+      "unit": "mm",
+      "value": 520.0,
+      "comment": "X_Rail_Front length",
+      "owner": "F6"
+    },
+    {
+      "name": "d17",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "X_Rail_Front width",
+      "owner": "F6"
+    },
+    {
+      "name": "d18",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "X_Rail_Front height",
+      "owner": "F6"
+    },
+    {
+      "name": "d19",
+      "expression": "520 mm",
+      "unit": "mm",
+      "value": 520.0,
+      "comment": "X_Rail_Back length",
+      "owner": "F7"
+    },
+    {
+      "name": "d20",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "X_Rail_Back width",
+      "owner": "F7"
+    },
+    {
+      "name": "d21",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "X_Rail_Back height",
+      "owner": "F7"
+    },
+    {
+      "name": "d22",
+      "expression": "162 mm",
+      "unit": "mm",
+      "value": 162.0,
+      "comment": "Quarter_Hotel_Pan length",
+      "owner": "F8"
+    },
+    {
+      "name": "d23",
+      "expression": "265 mm",
+      "unit": "mm",
+      "value": 265.0,
+      "comment": "Quarter_Hotel_Pan width",
+      "owner": "F8"
+    },
+    {
+      "name": "d24",
+      "expression": "65 mm",
+      "unit": "mm",
+      "value": 65.0,
+      "comment": "Quarter_Hotel_Pan height",
+      "owner": "F8"
+    },
+    {
+      "name": "d25",
+      "expression": "182 mm",
+      "unit": "mm",
+      "value": 182.0,
+      "comment": "HotelPanLipOuter length",
+      "owner": "F9"
+    },
+    {
+      "name": "d26",
+      "expression": "285 mm",
+      "unit": "mm",
+      "value": 285.0,
+      "comment": "HotelPanLipOuter width",
+      "owner": "F9"
+    },
+    {
+      "name": "d27",
+      "expression": "3 mm",
+      "unit": "mm",
+      "value": 3.0,
+      "comment": "HotelPanLipOuter height",
+      "owner": "F9"
+    },
+    {
+      "name": "d28",
+      "expression": "156 mm",
+      "unit": "mm",
+      "value": 156.0,
+      "comment": "HotelPanCavityCut length",
+      "owner": "F10"
+    },
+    {
+      "name": "d29",
+      "expression": "259 mm",
+      "unit": "mm",
+      "value": 259.0,
+      "comment": "HotelPanCavityCut width",
+      "owner": "F10"
+    },
+    {
+      "name": "d30",
+      "expression": "65 mm",
+      "unit": "mm",
+      "value": 65.0,
+      "comment": "HotelPanCavityCut height",
+      "owner": "F10"
+    },
+    {
+      "name": "d31",
+      "expression": "200 mm",
+      "unit": "mm",
+      "value": 200.0,
+      "comment": "Table_Bowl diameter",
+      "owner": "F11"
+    },
+    {
+      "name": "d32",
+      "expression": "75 mm",
+      "unit": "mm",
+      "value": 75.0,
+      "comment": "Table_Bowl height",
+      "owner": "F11"
+    },
+    {
+      "name": "d33",
+      "expression": "190 mm",
+      "unit": "mm",
+      "value": 190.0,
+      "comment": "TableBowlCavityCut diameter",
+      "owner": "F12"
+    },
+    {
+      "name": "d34",
+      "expression": "75 mm",
+      "unit": "mm",
+      "value": 75.0,
+      "comment": "TableBowlCavityCut height",
+      "owner": "F12"
+    },
+    {
+      "name": "d35",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "Gantry_X_Bridge length",
+      "owner": "F13"
+    },
+    {
+      "name": "d36",
+      "expression": "1000 mm",
+      "unit": "mm",
+      "value": 1000.0,
+      "comment": "Gantry_X_Bridge width",
+      "owner": "F13"
+    },
+    {
+      "name": "d37",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "Gantry_X_Bridge height",
+      "owner": "F13"
+    },
+    {
+      "name": "d38",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "BridgeRailR length",
+      "owner": "F14"
+    },
+    {
+      "name": "d39",
+      "expression": "1000 mm",
+      "unit": "mm",
+      "value": 1000.0,
+      "comment": "BridgeRailR width",
+      "owner": "F14"
+    },
+    {
+      "name": "d40",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "BridgeRailR height",
+      "owner": "F14"
+    },
+    {
+      "name": "d41",
+      "expression": "210 mm",
+      "unit": "mm",
+      "value": 210.0,
+      "comment": "EndTruckFrontTie length",
+      "owner": "F15"
+    },
+    {
+      "name": "d42",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "EndTruckFrontTie width",
+      "owner": "F15"
+    },
+    {
+      "name": "d43",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "EndTruckFrontTie height",
+      "owner": "F15"
+    },
+    {
+      "name": "d44",
+      "expression": "210 mm",
+      "unit": "mm",
+      "value": 210.0,
+      "comment": "EndTruckBackTie length",
+      "owner": "F16"
+    },
+    {
+      "name": "d45",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "EndTruckBackTie width",
+      "owner": "F16"
+    },
+    {
+      "name": "d46",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "EndTruckBackTie height",
+      "owner": "F16"
+    },
+    {
+      "name": "d47",
+      "expression": "190 mm",
+      "unit": "mm",
+      "value": 190.0,
+      "comment": "FrontTruckCheekOut length",
+      "owner": "F17"
+    },
+    {
+      "name": "d48",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "FrontTruckCheekOut width",
+      "owner": "F17"
+    },
+    {
+      "name": "d49",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "FrontTruckCheekOut height",
+      "owner": "F17"
+    },
+    {
+      "name": "d50",
+      "expression": "190 mm",
+      "unit": "mm",
+      "value": 190.0,
+      "comment": "FrontTruckCheekIn length",
+      "owner": "F18"
+    },
+    {
+      "name": "d51",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "FrontTruckCheekIn width",
+      "owner": "F18"
+    },
+    {
+      "name": "d52",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "FrontTruckCheekIn height",
+      "owner": "F18"
+    },
+    {
+      "name": "d53",
+      "expression": "190 mm",
+      "unit": "mm",
+      "value": 190.0,
+      "comment": "BackTruckCheekIn length",
+      "owner": "F19"
+    },
+    {
+      "name": "d54",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "BackTruckCheekIn width",
+      "owner": "F19"
+    },
+    {
+      "name": "d55",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "BackTruckCheekIn height",
+      "owner": "F19"
+    },
+    {
+      "name": "d56",
+      "expression": "190 mm",
+      "unit": "mm",
+      "value": 190.0,
+      "comment": "BackTruckCheekOut length",
+      "owner": "F20"
+    },
+    {
+      "name": "d57",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "BackTruckCheekOut width",
+      "owner": "F20"
+    },
+    {
+      "name": "d58",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "BackTruckCheekOut height",
+      "owner": "F20"
+    },
+    {
+      "name": "d59",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "X_Wheel_FL diameter",
+      "owner": "F21"
+    },
+    {
+      "name": "d60",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Wheel_FL height",
+      "owner": "F21"
+    },
+    {
+      "name": "d61",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "X_Wheel_FR diameter",
+      "owner": "F22"
+    },
+    {
+      "name": "d62",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Wheel_FR height",
+      "owner": "F22"
+    },
+    {
+      "name": "d63",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "X_Wheel_BL diameter",
+      "owner": "F23"
+    },
+    {
+      "name": "d64",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Wheel_BL height",
+      "owner": "F23"
+    },
+    {
+      "name": "d65",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "X_Wheel_BR diameter",
+      "owner": "F24"
+    },
+    {
+      "name": "d66",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Wheel_BR height",
+      "owner": "F24"
+    },
+    {
+      "name": "d67",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "X_Motor_Front length",
+      "owner": "F25"
+    },
+    {
+      "name": "d68",
+      "expression": "56 mm",
+      "unit": "mm",
+      "value": 56.0,
+      "comment": "X_Motor_Front width",
+      "owner": "F25"
+    },
+    {
+      "name": "d69",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "X_Motor_Front height",
+      "owner": "F25"
+    },
+    {
+      "name": "d70",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "X_Motor_Back length",
+      "owner": "F26"
+    },
+    {
+      "name": "d71",
+      "expression": "56 mm",
+      "unit": "mm",
+      "value": 56.0,
+      "comment": "X_Motor_Back width",
+      "owner": "F26"
+    },
+    {
+      "name": "d72",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "X_Motor_Back height",
+      "owner": "F26"
+    },
+    {
+      "name": "d73",
+      "expression": "24 mm",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "X_Idler_Encoder diameter",
+      "owner": "F27"
+    },
+    {
+      "name": "d74",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "X_Idler_Encoder height",
+      "owner": "F27"
+    },
+    {
+      "name": "d75",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Guide_B1 diameter",
+      "owner": "F28"
+    },
+    {
+      "name": "d76",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "X_Guide_B1 height",
+      "owner": "F28"
+    },
+    {
+      "name": "d77",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Guide_B2 diameter",
+      "owner": "F29"
+    },
+    {
+      "name": "d78",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "X_Guide_B2 height",
+      "owner": "F29"
+    },
+    {
+      "name": "d79",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Guide_B3 diameter",
+      "owner": "F30"
+    },
+    {
+      "name": "d80",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "X_Guide_B3 height",
+      "owner": "F30"
+    },
+    {
+      "name": "d81",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "X_Guide_B4 diameter",
+      "owner": "F31"
+    },
+    {
+      "name": "d82",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "X_Guide_B4 height",
+      "owner": "F31"
+    },
+    {
+      "name": "d83",
+      "expression": "148 mm",
+      "unit": "mm",
+      "value": 148.0,
+      "comment": "Gantry_Y_Carriage length",
+      "owner": "F32"
+    },
+    {
+      "name": "d84",
+      "expression": "150 mm",
+      "unit": "mm",
+      "value": 150.0,
+      "comment": "Gantry_Y_Carriage width",
+      "owner": "F32"
+    },
+    {
+      "name": "d85",
+      "expression": "25 mm",
+      "unit": "mm",
+      "value": 25.0,
+      "comment": "Gantry_Y_Carriage height",
+      "owner": "F32"
+    },
+    {
+      "name": "d86",
+      "expression": "148 mm",
+      "unit": "mm",
+      "value": 148.0,
+      "comment": "YCarriageFrontTower length",
+      "owner": "F33"
+    },
+    {
+      "name": "d87",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "YCarriageFrontTower width",
+      "owner": "F33"
+    },
+    {
+      "name": "d88",
+      "expression": "35 mm",
+      "unit": "mm",
+      "value": 35.0,
+      "comment": "YCarriageFrontTower height",
+      "owner": "F33"
+    },
+    {
+      "name": "d89",
+      "expression": "148 mm",
+      "unit": "mm",
+      "value": 148.0,
+      "comment": "YCarriageRearTower length",
+      "owner": "F34"
+    },
+    {
+      "name": "d90",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "YCarriageRearTower width",
+      "owner": "F34"
+    },
+    {
+      "name": "d91",
+      "expression": "35 mm",
+      "unit": "mm",
+      "value": 35.0,
+      "comment": "YCarriageRearTower height",
+      "owner": "F34"
+    },
+    {
+      "name": "d92",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "ShoulderClevisL length",
+      "owner": "F35"
+    },
+    {
+      "name": "d93",
+      "expression": "50 mm",
+      "unit": "mm",
+      "value": 50.0,
+      "comment": "ShoulderClevisL width",
+      "owner": "F35"
+    },
+    {
+      "name": "d94",
+      "expression": "107 mm",
+      "unit": "mm",
+      "value": 107.0,
+      "comment": "ShoulderClevisL height",
+      "owner": "F35"
+    },
+    {
+      "name": "d95",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "ShoulderClevisR length",
+      "owner": "F36"
+    },
+    {
+      "name": "d96",
+      "expression": "50 mm",
+      "unit": "mm",
+      "value": 50.0,
+      "comment": "ShoulderClevisR width",
+      "owner": "F36"
+    },
+    {
+      "name": "d97",
+      "expression": "107 mm",
+      "unit": "mm",
+      "value": 107.0,
+      "comment": "ShoulderClevisR height",
+      "owner": "F36"
+    },
+    {
+      "name": "d98",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Y_Wheel_FL diameter",
+      "owner": "F37"
+    },
+    {
+      "name": "d99",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "Y_Wheel_FL height",
+      "owner": "F37"
+    },
+    {
+      "name": "d100",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Y_Wheel_FR diameter",
+      "owner": "F38"
+    },
+    {
+      "name": "d101",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "Y_Wheel_FR height",
+      "owner": "F38"
+    },
+    {
+      "name": "d102",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Y_Wheel_BL diameter",
+      "owner": "F39"
+    },
+    {
+      "name": "d103",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "Y_Wheel_BL height",
+      "owner": "F39"
+    },
+    {
+      "name": "d104",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Y_Wheel_BR diameter",
+      "owner": "F40"
+    },
+    {
+      "name": "d105",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "Y_Wheel_BR height",
+      "owner": "F40"
+    },
+    {
+      "name": "d106",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Y_Drive_Axle diameter",
+      "owner": "F41"
+    },
+    {
+      "name": "d107",
+      "expression": "208 mm",
+      "unit": "mm",
+      "value": 208.0,
+      "comment": "Y_Drive_Axle height",
+      "owner": "F41"
+    },
+    {
+      "name": "d108",
+      "expression": "56 mm",
+      "unit": "mm",
+      "value": 56.0,
+      "comment": "Y_Drive_Motor length",
+      "owner": "F42"
+    },
+    {
+      "name": "d109",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "Y_Drive_Motor width",
+      "owner": "F42"
+    },
+    {
+      "name": "d110",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "Y_Drive_Motor height",
+      "owner": "F42"
+    },
+    {
+      "name": "d111",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "Y_Drive_Pinion diameter",
+      "owner": "F43"
+    },
+    {
+      "name": "d112",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Y_Drive_Pinion height",
+      "owner": "F43"
+    },
+    {
+      "name": "d113",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Y_Drive_Gear diameter",
+      "owner": "F44"
+    },
+    {
+      "name": "d114",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Y_Drive_Gear height",
+      "owner": "F44"
+    },
+    {
+      "name": "d115",
+      "expression": "24 mm",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "Y_Idler_Encoder diameter",
+      "owner": "F45"
+    },
+    {
+      "name": "d116",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Y_Idler_Encoder height",
+      "owner": "F45"
+    },
+    {
+      "name": "d117",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "Y_Guide_L1 diameter",
+      "owner": "F46"
+    },
+    {
+      "name": "d118",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "Y_Guide_L1 height",
+      "owner": "F46"
+    },
+    {
+      "name": "d119",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "Y_Guide_L2 diameter",
+      "owner": "F47"
+    },
+    {
+      "name": "d120",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "Y_Guide_L2 height",
+      "owner": "F47"
+    },
+    {
+      "name": "d121",
+      "expression": "108 mm",
+      "unit": "mm",
+      "value": 108.0,
+      "comment": "Shoulder_Bull_Gear diameter",
+      "owner": "F48"
+    },
+    {
+      "name": "d122",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "Shoulder_Bull_Gear height",
+      "owner": "F48"
+    },
+    {
+      "name": "d123",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "Shoulder_Yoke diameter",
+      "owner": "F49"
+    },
+    {
+      "name": "d124",
+      "expression": "112 mm",
+      "unit": "mm",
+      "value": 112.0,
+      "comment": "Shoulder_Yoke height",
+      "owner": "F49"
+    },
+    {
+      "name": "d125",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "ShoulderNeck diameter",
+      "owner": "F50"
+    },
+    {
+      "name": "d126",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "ShoulderNeck height",
+      "owner": "F50"
+    },
+    {
+      "name": "d127",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Shoulder_Stage2_Pinion diameter",
+      "owner": "F51"
+    },
+    {
+      "name": "d128",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "Shoulder_Stage2_Pinion height",
+      "owner": "F51"
+    },
+    {
+      "name": "d129",
+      "expression": "108 mm",
+      "unit": "mm",
+      "value": 108.0,
+      "comment": "Shoulder_Stage1_Driven diameter",
+      "owner": "F52"
+    },
+    {
+      "name": "d130",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "Shoulder_Stage1_Driven height",
+      "owner": "F52"
+    },
+    {
+      "name": "d131",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Shoulder_Stage1_Pinion diameter",
+      "owner": "F53"
+    },
+    {
+      "name": "d132",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "Shoulder_Stage1_Pinion height",
+      "owner": "F53"
+    },
+    {
+      "name": "d133",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "Shoulder_Motor_R length",
+      "owner": "F58"
+    },
+    {
+      "name": "d134",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "Shoulder_Motor_R width",
+      "owner": "F58"
+    },
+    {
+      "name": "d135",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "Shoulder_Motor_R height",
+      "owner": "F58"
+    },
+    {
+      "name": "d136",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "Shoulder_Motor_L length",
+      "owner": "F59"
+    },
+    {
+      "name": "d137",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "Shoulder_Motor_L width",
+      "owner": "F59"
+    },
+    {
+      "name": "d138",
+      "expression": "42.3 mm",
+      "unit": "mm",
+      "value": 42.3,
+      "comment": "Shoulder_Motor_L height",
+      "owner": "F59"
+    },
+    {
+      "name": "d139",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "Arm_Tube diameter",
+      "owner": "F60"
+    },
+    {
+      "name": "d140",
+      "expression": "16 mm",
+      "unit": "mm",
+      "value": 16.0,
+      "comment": "Arm_Tube height",
+      "owner": "F60"
+    },
+    {
+      "name": "d141",
+      "expression": "32 mm",
+      "unit": "mm",
+      "value": 32.0,
+      "comment": "ArmMainTube diameter",
+      "owner": "F61"
+    },
+    {
+      "name": "d142",
+      "expression": "290 mm",
+      "unit": "mm",
+      "value": 290.0,
+      "comment": "ArmMainTube height",
+      "owner": "F61"
+    },
+    {
+      "name": "d143",
+      "expression": "84 mm",
+      "unit": "mm",
+      "value": 84.0,
+      "comment": "WristUFrameTop length",
+      "owner": "F62"
+    },
+    {
+      "name": "d144",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "WristUFrameTop width",
+      "owner": "F62"
+    },
+    {
+      "name": "d145",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "WristUFrameTop height",
+      "owner": "F62"
+    },
+    {
+      "name": "d146",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "WristUFrameLeft length",
+      "owner": "F63"
+    },
+    {
+      "name": "d147",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "WristUFrameLeft width",
+      "owner": "F63"
+    },
+    {
+      "name": "d148",
+      "expression": "50 mm",
+      "unit": "mm",
+      "value": 50.0,
+      "comment": "WristUFrameLeft height",
+      "owner": "F63"
+    },
+    {
+      "name": "d149",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "WristUFrameRight length",
+      "owner": "F64"
+    },
+    {
+      "name": "d150",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "WristUFrameRight width",
+      "owner": "F64"
+    },
+    {
+      "name": "d151",
+      "expression": "50 mm",
+      "unit": "mm",
+      "value": 50.0,
+      "comment": "WristUFrameRight height",
+      "owner": "F64"
+    },
+    {
+      "name": "d152",
+      "expression": "32 mm",
+      "unit": "mm",
+      "value": 32.0,
+      "comment": "Diff_Motor_L diameter",
+      "owner": "F65"
+    },
+    {
+      "name": "d153",
+      "expression": "32 mm",
+      "unit": "mm",
+      "value": 32.0,
+      "comment": "Diff_Motor_L height",
+      "owner": "F65"
+    },
+    {
+      "name": "d154",
+      "expression": "32 mm",
+      "unit": "mm",
+      "value": 32.0,
+      "comment": "Diff_Motor_R diameter",
+      "owner": "F66"
+    },
+    {
+      "name": "d155",
+      "expression": "32 mm",
+      "unit": "mm",
+      "value": 32.0,
+      "comment": "Diff_Motor_R height",
+      "owner": "F66"
+    },
+    {
+      "name": "d156",
+      "expression": "28 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "Diff_Bevel_L diameter",
+      "owner": "F67"
+    },
+    {
+      "name": "d157",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Diff_Bevel_L height",
+      "owner": "F67"
+    },
+    {
+      "name": "d158",
+      "expression": "28 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "Diff_Bevel_R diameter",
+      "owner": "F68"
+    },
+    {
+      "name": "d159",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Diff_Bevel_R height",
+      "owner": "F68"
+    },
+    {
+      "name": "d160",
+      "expression": "26 mm",
+      "unit": "mm",
+      "value": 26.0,
+      "comment": "Wrist_Diff_Carrier diameter",
+      "owner": "F69"
+    },
+    {
+      "name": "d161",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "Wrist_Diff_Carrier height",
+      "owner": "F69"
+    },
+    {
+      "name": "d162",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "WristCarrierStem diameter",
+      "owner": "F70"
+    },
+    {
+      "name": "d163",
+      "expression": "35 mm",
+      "unit": "mm",
+      "value": 35.0,
+      "comment": "WristCarrierStem height",
+      "owner": "F70"
+    },
+    {
+      "name": "d164",
+      "expression": "32 mm",
+      "unit": "mm",
+      "value": 32.0,
+      "comment": "Claw_Base diameter",
+      "owner": "F71"
+    },
+    {
+      "name": "d165",
+      "expression": "12 mm",
+      "unit": "mm",
+      "value": 12.0,
+      "comment": "Claw_Base height",
+      "owner": "F71"
+    },
+    {
+      "name": "d166",
+      "expression": "76 mm",
+      "unit": "mm",
+      "value": 76.0,
+      "comment": "ClawPalmBar length",
+      "owner": "F72"
+    },
+    {
+      "name": "d167",
+      "expression": "28 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "ClawPalmBar width",
+      "owner": "F72"
+    },
+    {
+      "name": "d168",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "ClawPalmBar height",
+      "owner": "F72"
+    },
+    {
+      "name": "d169",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "Claw_Jaw_Left length",
+      "owner": "F73"
+    },
+    {
+      "name": "d170",
+      "expression": "28 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "Claw_Jaw_Left width",
+      "owner": "F73"
+    },
+    {
+      "name": "d171",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Claw_Jaw_Left height",
+      "owner": "F73"
+    },
+    {
+      "name": "d172",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "Claw_Jaw_Right length",
+      "owner": "F74"
+    },
+    {
+      "name": "d173",
+      "expression": "28 mm",
+      "unit": "mm",
+      "value": 28.0,
+      "comment": "Claw_Jaw_Right width",
+      "owner": "F74"
+    },
+    {
+      "name": "d174",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Claw_Jaw_Right height",
+      "owner": "F74"
+    },
+    {
+      "name": "d175",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "Serving_Spoon length",
+      "owner": "F77"
+    },
+    {
+      "name": "d176",
+      "expression": "130 mm",
+      "unit": "mm",
+      "value": 130.0,
+      "comment": "Serving_Spoon width",
+      "owner": "F77"
+    },
+    {
+      "name": "d177",
+      "expression": "5 mm",
+      "unit": "mm",
+      "value": 5.0,
+      "comment": "Serving_Spoon height",
+      "owner": "F77"
+    },
+    {
+      "name": "d178",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Shoulder_CB_Plate_R distance",
+      "owner": "F82"
+    },
+    {
+      "name": "d179",
+      "expression": "8 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Shoulder_CB_Plate_L distance",
+      "owner": "F83"
+    },
+    {
+      "name": "d180",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "Spoon_Hex_Shaft distance",
+      "owner": "F84"
+    },
+    {
+      "name": "d181",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "SpoonBowlOuter distance",
+      "owner": "F85"
+    },
+    {
+      "name": "d182",
+      "expression": "15 mm",
+      "unit": "mm",
+      "value": 15.0,
+      "comment": "SpoonBowlInnerCut distance",
+      "owner": "F86"
+    },
+    {
+      "name": "d183",
+      "expression": "-160 mm",
+      "unit": "mm",
+      "value": -160.0,
+      "comment": "Gantry_X min",
+      "owner": "F87"
+    },
+    {
+      "name": "d184",
+      "expression": "200 mm",
+      "unit": "mm",
+      "value": 200.0,
+      "comment": "Gantry_X max",
+      "owner": "F87"
+    },
+    {
+      "name": "d185",
+      "expression": "-400 mm",
+      "unit": "mm",
+      "value": -400.0,
+      "comment": "Gantry_Y min",
+      "owner": "F88"
+    },
+    {
+      "name": "d186",
+      "expression": "320 mm",
+      "unit": "mm",
+      "value": 320.0,
+      "comment": "Gantry_Y max",
+      "owner": "F88"
+    },
+    {
+      "name": "d187",
+      "expression": "-90 deg",
+      "unit": "deg",
+      "value": -1.5707963267948966,
+      "comment": "Shoulder_Pitch min_angle",
+      "owner": "F89"
+    },
+    {
+      "name": "d188",
+      "expression": "90 deg",
+      "unit": "deg",
+      "value": 1.5707963267948966,
+      "comment": "Shoulder_Pitch max_angle",
+      "owner": "F89"
+    },
+    {
+      "name": "d189",
+      "expression": "-180 deg",
+      "unit": "deg",
+      "value": -3.141592653589793,
+      "comment": "Arm_Twist min_angle",
+      "owner": "F90"
+    },
+    {
+      "name": "d190",
+      "expression": "180 deg",
+      "unit": "deg",
+      "value": 3.141592653589793,
+      "comment": "Arm_Twist max_angle",
+      "owner": "F90"
+    },
+    {
+      "name": "d191",
+      "expression": "-105 deg",
+      "unit": "deg",
+      "value": -1.8325957145940461,
+      "comment": "Wrist_Pitch min_angle",
+      "owner": "F91"
+    },
+    {
+      "name": "d192",
+      "expression": "105 deg",
+      "unit": "deg",
+      "value": 1.8325957145940461,
+      "comment": "Wrist_Pitch max_angle",
+      "owner": "F91"
+    },
+    {
+      "name": "d193",
+      "expression": "-180 deg",
+      "unit": "deg",
+      "value": -3.141592653589793,
+      "comment": "Wrist_Roll min_angle",
+      "owner": "F92"
+    },
+    {
+      "name": "d194",
+      "expression": "180 deg",
+      "unit": "deg",
+      "value": 3.141592653589793,
+      "comment": "Wrist_Roll max_angle",
+      "owner": "F92"
+    },
+    {
+      "name": "d195",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Claw_Open_L min",
+      "owner": "F93"
+    },
+    {
+      "name": "d196",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "Claw_Open_L max",
+      "owner": "F93"
+    },
+    {
+      "name": "d197",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Claw_Open_R min",
+      "owner": "F94"
+    },
+    {
+      "name": "d198",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "Claw_Open_R max",
+      "owner": "F94"
+    },
+    {
+      "name": "d199",
+      "expression": "1",
+      "unit": "",
+      "value": 1.0,
+      "comment": "Claw_Sync ratio",
+      "owner": "F95"
+    },
+    {
+      "name": "d200",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Claw_Sync offset",
+      "owner": "F95"
+    },
+    {
+      "name": "d201",
+      "expression": "0 mm",
+      "unit": "mm",
+      "value": 0.0,
+      "comment": "Gantry_X position",
+      "owner": "F87"
+    },
+    {
+      "name": "d202",
+      "expression": "21.6 mm",
+      "unit": "mm",
+      "value": 21.6,
+      "comment": "Gantry_Y position",
+      "owner": "F88"
+    },
+    {
+      "name": "d203",
+      "expression": "-33.6 deg",
+      "unit": "deg",
+      "value": -0.5864306286700948,
+      "comment": "Shoulder_Pitch position_angle",
+      "owner": "F89"
+    },
+    {
+      "name": "d204",
+      "expression": "0 deg",
+      "unit": "deg",
+      "value": 0.0,
+      "comment": "Arm_Twist position_angle",
+      "owner": "F90"
+    },
+    {
+      "name": "d205",
+      "expression": "33.6 deg",
+      "unit": "deg",
+      "value": 0.5864306286700948,
+      "comment": "Wrist_Pitch position_angle",
+      "owner": "F91"
+    },
+    {
+      "name": "d206",
+      "expression": "0 deg",
+      "unit": "deg",
+      "value": 0.0,
+      "comment": "Wrist_Roll position_angle",
+      "owner": "F92"
+    }
+  ],
+  "components": [
+    {
+      "uid": "C2",
+      "name": "Base_Frame"
+    },
+    {
+      "uid": "C3",
+      "name": "Gantry_X_Stage"
+    },
+    {
+      "uid": "C4",
+      "name": "Gantry_Y_Stage"
+    },
+    {
+      "uid": "C5",
+      "name": "Shoulder_Link"
+    },
+    {
+      "uid": "C6",
+      "name": "Arm_Twist_Link"
+    },
+    {
+      "uid": "C7",
+      "name": "Wrist_Pitch_Link"
+    },
+    {
+      "uid": "C8",
+      "name": "Claw_Roll_Link"
+    },
+    {
+      "uid": "C9",
+      "name": "Claw_Jaw_L"
+    },
+    {
+      "uid": "C10",
+      "name": "Claw_Jaw_R"
+    },
+    {
+      "uid": "C11",
+      "name": "Spoon_Assembly"
+    }
+  ],
+  "occurrences": [
+    {
+      "uid": "O2",
+      "component": "C2",
+      "parent": "C0",
+      "number": 1,
+      "grounded": true
+    },
+    {
+      "uid": "O3",
+      "component": "C3",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O4",
+      "component": "C4",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O5",
+      "component": "C5",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O6",
+      "component": "C6",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O7",
+      "component": "C7",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O8",
+      "component": "C8",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O9",
+      "component": "C9",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O10",
+      "component": "C10",
+      "parent": "C0",
+      "number": 1
+    },
+    {
+      "uid": "O11",
+      "component": "C11",
+      "parent": "C0",
+      "number": 1
+    }
+  ],
+  "features": [
+    {
+      "uid": "F1",
+      "name": "Worktable",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -240.0,
+          -540.0,
+          75.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d1",
+      "width": "d2",
+      "height": "d3",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F2",
+      "name": "Post_FL",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -240.0,
+          -540.0,
+          0.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d4",
+      "width": "d5",
+      "height": "d6",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F3",
+      "name": "Post_FR",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          240.0,
+          -540.0,
+          0.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d7",
+      "width": "d8",
+      "height": "d9",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F4",
+      "name": "Post_BL",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -240.0,
+          420.0,
+          0.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d10",
+      "width": "d11",
+      "height": "d12",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F5",
+      "name": "Post_BR",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          240.0,
+          420.0,
+          0.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d13",
+      "width": "d14",
+      "height": "d15",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F6",
+      "name": "X_Rail_Front",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -240.0,
+          -540.0,
+          644.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d16",
+      "width": "d17",
+      "height": "d18",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F7",
+      "name": "X_Rail_Back",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -240.0,
+          420.0,
+          644.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d19",
+      "width": "d20",
+      "height": "d21",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F8",
+      "name": "Quarter_Hotel_Pan",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -81.0,
+          -515.0,
+          95.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d22",
+      "width": "d23",
+      "height": "d24",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F9",
+      "name": "HotelPanLipOuter",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -91.0,
+          -525.0,
+          157.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d25",
+      "width": "d26",
+      "height": "d27",
+      "operation": "join"
+    },
+    {
+      "uid": "F10",
+      "name": "HotelPanCavityCut",
+      "component": "C2",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -78.0,
+          -512.0,
+          98.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d28",
+      "width": "d29",
+      "height": "d30",
+      "operation": "cut"
+    },
+    {
+      "uid": "F11",
+      "name": "Table_Bowl",
+      "component": "C2",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          0.0,
+          -115.0,
+          95.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d31",
+      "height": "d32",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F12",
+      "name": "TableBowlCavityCut",
+      "component": "C2",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          0.0,
+          -115.0,
+          100.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d33",
+      "height": "d34",
+      "operation": "cut"
+    },
+    {
+      "uid": "F13",
+      "name": "Gantry_X_Bridge",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -100.0,
+          -540.0,
+          720.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d35",
+      "width": "d36",
+      "height": "d37",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F14",
+      "name": "BridgeRailR",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          80.0,
+          -540.0,
+          720.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d38",
+      "width": "d39",
+      "height": "d40",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F15",
+      "name": "EndTruckFrontTie",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -105.0,
+          -540.0,
+          710.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d41",
+      "width": "d42",
+      "height": "d43",
+      "operation": "join"
+    },
+    {
+      "uid": "F16",
+      "name": "EndTruckBackTie",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -105.0,
+          420.0,
+          710.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d44",
+      "width": "d45",
+      "height": "d46",
+      "operation": "join"
+    },
+    {
+      "uid": "F17",
+      "name": "FrontTruckCheekOut",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -95.0,
+          -540.0,
+          694.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d47",
+      "width": "d48",
+      "height": "d49",
+      "operation": "join"
+    },
+    {
+      "uid": "F18",
+      "name": "FrontTruckCheekIn",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -95.0,
+          -508.0,
+          694.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d50",
+      "width": "d51",
+      "height": "d52",
+      "operation": "join"
+    },
+    {
+      "uid": "F19",
+      "name": "BackTruckCheekIn",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -95.0,
+          420.0,
+          694.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d53",
+      "width": "d54",
+      "height": "d55",
+      "operation": "join"
+    },
+    {
+      "uid": "F20",
+      "name": "BackTruckCheekOut",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -95.0,
+          452.0,
+          694.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d56",
+      "width": "d57",
+      "height": "d58",
+      "operation": "join"
+    },
+    {
+      "uid": "F21",
+      "name": "X_Wheel_FL",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin": [
+          -70.0,
+          -528.0,
+          702.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d59",
+      "height": "d60",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F22",
+      "name": "X_Wheel_FR",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin": [
+          70.0,
+          -528.0,
+          702.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d61",
+      "height": "d62",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F23",
+      "name": "X_Wheel_BL",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin": [
+          -70.0,
+          432.0,
+          702.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d63",
+      "height": "d64",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F24",
+      "name": "X_Wheel_BR",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin": [
+          70.0,
+          432.0,
+          702.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d65",
+      "height": "d66",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F25",
+      "name": "X_Motor_Front",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -91.15,
+          -596.0,
+          680.85
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d67",
+      "width": "d68",
+      "height": "d69",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F26",
+      "name": "X_Motor_Back",
+      "component": "C3",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -91.15,
+          460.0,
+          680.85
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d70",
+      "width": "d71",
+      "height": "d72",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F27",
+      "name": "X_Idler_Encoder",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "origin": [
+          70.0,
+          460.0,
+          702.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d73",
+      "height": "d74",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F28",
+      "name": "X_Guide_B1",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -70.0,
+          412.0,
+          660.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d75",
+      "height": "d76",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F29",
+      "name": "X_Guide_B2",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          70.0,
+          412.0,
+          660.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d77",
+      "height": "d78",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F30",
+      "name": "X_Guide_B3",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -70.0,
+          468.0,
+          660.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d79",
+      "height": "d80",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F31",
+      "name": "X_Guide_B4",
+      "component": "C3",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          70.0,
+          468.0,
+          660.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d81",
+      "height": "d82",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F32",
+      "name": "Gantry_Y_Carriage",
+      "component": "C4",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -74.0,
+          -75.0,
+          710.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d83",
+      "width": "d84",
+      "height": "d85",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F33",
+      "name": "YCarriageFrontTower",
+      "component": "C4",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -74.0,
+          -68.0,
+          733.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d86",
+      "width": "d87",
+      "height": "d88",
+      "operation": "join"
+    },
+    {
+      "uid": "F34",
+      "name": "YCarriageRearTower",
+      "component": "C4",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -74.0,
+          52.0,
+          733.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d89",
+      "width": "d90",
+      "height": "d91",
+      "operation": "join"
+    },
+    {
+      "uid": "F35",
+      "name": "ShoulderClevisL",
+      "component": "C4",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -32.0,
+          -25.0,
+          605.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d92",
+      "width": "d93",
+      "height": "d94",
+      "operation": "join"
+    },
+    {
+      "uid": "F36",
+      "name": "ShoulderClevisR",
+      "component": "C4",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          18.0,
+          -25.0,
+          605.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d95",
+      "width": "d96",
+      "height": "d97",
+      "operation": "join"
+    },
+    {
+      "uid": "F37",
+      "name": "Y_Wheel_FL",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -98.0,
+          -60.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d98",
+      "height": "d99",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F38",
+      "name": "Y_Wheel_FR",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          82.0,
+          -60.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d100",
+      "height": "d101",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F39",
+      "name": "Y_Wheel_BL",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -98.0,
+          60.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d102",
+      "height": "d103",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F40",
+      "name": "Y_Wheel_BR",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          82.0,
+          60.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d104",
+      "height": "d105",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F41",
+      "name": "Y_Drive_Axle",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -104.0,
+          -60.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d106",
+      "height": "d107",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F42",
+      "name": "Y_Drive_Motor",
+      "component": "C4",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -34.0,
+          -51.15,
+          736.85
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d108",
+      "width": "d109",
+      "height": "d110",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F43",
+      "name": "Y_Drive_Pinion",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          24.0,
+          -30.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d111",
+      "height": "d112",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F44",
+      "name": "Y_Drive_Gear",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          24.0,
+          -60.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d113",
+      "height": "d114",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F45",
+      "name": "Y_Idler_Encoder",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          98.0,
+          60.0,
+          758.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d115",
+      "height": "d116",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F46",
+      "name": "Y_Guide_L1",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -74.0,
+          -60.0,
+          725.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d117",
+      "height": "d118",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F47",
+      "name": "Y_Guide_L2",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -74.0,
+          60.0,
+          725.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d119",
+      "height": "d120",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F48",
+      "name": "Shoulder_Bull_Gear",
+      "component": "C4",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -15.0,
+          0.0,
+          630.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d121",
+      "height": "d122",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F49",
+      "name": "Shoulder_Yoke",
+      "component": "C5",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -56.0,
+          0.0,
+          630.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d123",
+      "height": "d124",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F50",
+      "name": "ShoulderNeck",
+      "component": "C5",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          570.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d125",
+      "height": "d126",
+      "operation": "join"
+    },
+    {
+      "uid": "F51",
+      "name": "Shoulder_Stage2_Pinion",
+      "component": "C5",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -15.0,
+          72.0,
+          630.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d127",
+      "height": "d128",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F52",
+      "name": "Shoulder_Stage1_Driven",
+      "component": "C5",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          19.0,
+          72.0,
+          630.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d129",
+      "height": "d130",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F53",
+      "name": "Shoulder_Stage1_Pinion",
+      "component": "C5",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          19.0,
+          144.0,
+          630.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d131",
+      "height": "d132",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F54",
+      "name": "CBRPlane",
+      "component": "C5",
+      "type": "construction_plane",
+      "definition": {
+        "type": "fixed",
+        "origin": [
+          62.0,
+          0.0,
+          630.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "uid": "F55",
+      "name": "ShoulderCBPlateRSketch",
+      "component": "C5",
+      "type": "sketch",
+      "plane": "F54",
+      "entities": [
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "at": [
+            144.0,
+            0.0
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            0.0,
+            30.0
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            144.0,
+            30.0
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            144.0,
+            -30.0
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            0.0,
+            -30.0
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p8",
+          "end": "p7"
+        },
+        {
+          "id": "c2",
+          "type": "arc",
+          "center": "p6",
+          "start": "p9",
+          "end": "p8"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p10",
+          "end": "p9"
+        },
+        {
+          "id": "c4",
+          "type": "arc",
+          "center": "p5",
+          "start": "p7",
+          "end": "p10"
+        },
+        {
+          "id": "c11",
+          "type": "line",
+          "start": "p5",
+          "end": "p6",
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c2"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c4"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c2"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c4"
+        },
+        {
+          "id": "k5",
+          "type": "equal",
+          "a": "c2",
+          "b": "c4"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "slot",
+          "entities": [
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c11"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F56",
+      "name": "CBLPlane",
+      "component": "C5",
+      "type": "construction_plane",
+      "definition": {
+        "type": "fixed",
+        "origin": [
+          -70.0,
+          0.0,
+          630.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "uid": "F57",
+      "name": "ShoulderCBPlateLSketch",
+      "component": "C5",
+      "type": "sketch",
+      "plane": "F56",
+      "entities": [
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "at": [
+            144.0,
+            0.0
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            0.0,
+            30.0
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            144.0,
+            30.0
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            144.0,
+            -30.0
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            0.0,
+            -30.0
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p8",
+          "end": "p7"
+        },
+        {
+          "id": "c2",
+          "type": "arc",
+          "center": "p6",
+          "start": "p9",
+          "end": "p8"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p10",
+          "end": "p9"
+        },
+        {
+          "id": "c4",
+          "type": "arc",
+          "center": "p5",
+          "start": "p7",
+          "end": "p10"
+        },
+        {
+          "id": "c11",
+          "type": "line",
+          "start": "p5",
+          "end": "p6",
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c2"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c4"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c2"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c4"
+        },
+        {
+          "id": "k5",
+          "type": "equal",
+          "a": "c2",
+          "b": "c4"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "slot",
+          "entities": [
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c11"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F58",
+      "name": "Shoulder_Motor_R",
+      "component": "C5",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          70.0,
+          122.85,
+          608.85
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d133",
+      "width": "d134",
+      "height": "d135",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F59",
+      "name": "Shoulder_Motor_L",
+      "component": "C5",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -130.0,
+          122.85,
+          608.85
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d136",
+      "width": "d137",
+      "height": "d138",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F60",
+      "name": "Arm_Tube",
+      "component": "C6",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          554.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d139",
+      "height": "d140",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F61",
+      "name": "ArmMainTube",
+      "component": "C6",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          270.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d141",
+      "height": "d142",
+      "operation": "join"
+    },
+    {
+      "uid": "F62",
+      "name": "WristUFrameTop",
+      "component": "C6",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -42.0,
+          -22.0,
+          258.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d143",
+      "width": "d144",
+      "height": "d145",
+      "operation": "join"
+    },
+    {
+      "uid": "F63",
+      "name": "WristUFrameLeft",
+      "component": "C6",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -42.0,
+          -22.0,
+          210.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d146",
+      "width": "d147",
+      "height": "d148",
+      "operation": "join"
+    },
+    {
+      "uid": "F64",
+      "name": "WristUFrameRight",
+      "component": "C6",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          32.0,
+          -22.0,
+          210.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d149",
+      "width": "d150",
+      "height": "d151",
+      "operation": "join"
+    },
+    {
+      "uid": "F65",
+      "name": "Diff_Motor_L",
+      "component": "C6",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -74.0,
+          0.0,
+          230.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d152",
+      "height": "d153",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F66",
+      "name": "Diff_Motor_R",
+      "component": "C6",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          42.0,
+          0.0,
+          230.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d154",
+      "height": "d155",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F67",
+      "name": "Diff_Bevel_L",
+      "component": "C6",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -32.0,
+          0.0,
+          230.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d156",
+      "height": "d157",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F68",
+      "name": "Diff_Bevel_R",
+      "component": "C6",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          24.0,
+          0.0,
+          230.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d158",
+      "height": "d159",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F69",
+      "name": "Wrist_Diff_Carrier",
+      "component": "C7",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin": [
+          -22.0,
+          0.0,
+          230.0
+        ],
+        "x_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d160",
+      "height": "d161",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F70",
+      "name": "WristCarrierStem",
+      "component": "C7",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          195.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d162",
+      "height": "d163",
+      "operation": "join"
+    },
+    {
+      "uid": "F71",
+      "name": "Claw_Base",
+      "component": "C8",
+      "type": "cylinder",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          183.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d164",
+      "height": "d165",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F72",
+      "name": "ClawPalmBar",
+      "component": "C8",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -38.0,
+          -14.0,
+          165.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d166",
+      "width": "d167",
+      "height": "d168",
+      "operation": "join"
+    },
+    {
+      "uid": "F73",
+      "name": "Claw_Jaw_Left",
+      "component": "C9",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -16.0,
+          -14.0,
+          125.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d169",
+      "width": "d170",
+      "height": "d171",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F74",
+      "name": "Claw_Jaw_Right",
+      "component": "C10",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          6.0,
+          -14.0,
+          125.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d172",
+      "width": "d173",
+      "height": "d174",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F75",
+      "name": "HexPlane",
+      "component": "C11",
+      "type": "construction_plane",
+      "definition": {
+        "type": "fixed",
+        "origin": [
+          0.0,
+          -25.0,
+          140.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    },
+    {
+      "uid": "F76",
+      "name": "SpoonHexSketch",
+      "component": "C11",
+      "type": "sketch",
+      "plane": "F75",
+      "entities": [
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p7",
+          "end": "p8"
+        },
+        {
+          "id": "c2",
+          "type": "line",
+          "start": "p8",
+          "end": "p9"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p9",
+          "end": "p10"
+        },
+        {
+          "id": "c4",
+          "type": "line",
+          "start": "p10",
+          "end": "p11"
+        },
+        {
+          "id": "c5",
+          "type": "line",
+          "start": "p11",
+          "end": "p12"
+        },
+        {
+          "id": "c6",
+          "type": "line",
+          "start": "p12",
+          "end": "p7"
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            6.0,
+            -3.464101615137754
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            6.0,
+            3.464101615137754
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            4.242300954899627e-16,
+            6.928203230275509
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            -6.0,
+            3.464101615137754
+          ]
+        },
+        {
+          "id": "p11",
+          "type": "point",
+          "at": [
+            -6.000000000000001,
+            -3.464101615137753
+          ]
+        },
+        {
+          "id": "p12",
+          "type": "point",
+          "at": [
+            -1.2726902864698882e-15,
+            -6.928203230275509
+          ]
+        },
+        {
+          "id": "p13",
+          "type": "point",
+          "at": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "c14",
+          "type": "circle",
+          "center": "p13",
+          "radius": 6.0,
+          "construction": true
+        },
+        {
+          "id": "c15",
+          "type": "circle",
+          "center": "p13",
+          "radius": 6.928203230275509,
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c14"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c2",
+          "b": "c14"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c14"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c4",
+          "b": "c14"
+        },
+        {
+          "id": "k5",
+          "type": "tangent",
+          "a": "c5",
+          "b": "c14"
+        },
+        {
+          "id": "k6",
+          "type": "tangent",
+          "a": "c6",
+          "b": "c14"
+        },
+        {
+          "id": "k7",
+          "type": "coincident",
+          "point": "p7",
+          "entity": "c15"
+        },
+        {
+          "id": "k8",
+          "type": "coincident",
+          "point": "p8",
+          "entity": "c15"
+        },
+        {
+          "id": "k9",
+          "type": "coincident",
+          "point": "p9",
+          "entity": "c15"
+        },
+        {
+          "id": "k10",
+          "type": "coincident",
+          "point": "p10",
+          "entity": "c15"
+        },
+        {
+          "id": "k11",
+          "type": "coincident",
+          "point": "p11",
+          "entity": "c15"
+        },
+        {
+          "id": "k12",
+          "type": "coincident",
+          "point": "p12",
+          "entity": "c15"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "polygon",
+          "entities": [
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "p11",
+            "p12",
+            "p13",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c14",
+            "c15"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F77",
+      "name": "Serving_Spoon",
+      "component": "C11",
+      "type": "box",
+      "plane": {
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          -7.0,
+          -155.0,
+          137.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "corner": [
+        0.0,
+        0.0
+      ],
+      "length": "d175",
+      "width": "d176",
+      "height": "d177",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F78",
+      "name": "BowlOutPlane",
+      "component": "C11",
+      "type": "construction_plane",
+      "definition": {
+        "type": "fixed",
+        "origin": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uid": "F79",
+      "name": "SpoonBowlOuterSketch",
+      "component": "C11",
+      "type": "sketch",
+      "plane": "F78",
+      "entities": [
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            0.0,
+            -198.0
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "at": [
+            0.0,
+            -167.0
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            -27.0,
+            -198.0
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            -27.0,
+            -167.0
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            27.0,
+            -167.0
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            27.0,
+            -198.0
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p8",
+          "end": "p7"
+        },
+        {
+          "id": "c2",
+          "type": "arc",
+          "center": "p6",
+          "start": "p9",
+          "end": "p8"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p10",
+          "end": "p9"
+        },
+        {
+          "id": "c4",
+          "type": "arc",
+          "center": "p5",
+          "start": "p7",
+          "end": "p10"
+        },
+        {
+          "id": "c11",
+          "type": "line",
+          "start": "p5",
+          "end": "p6",
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c2"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c4"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c2"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c4"
+        },
+        {
+          "id": "k5",
+          "type": "equal",
+          "a": "c2",
+          "b": "c4"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "slot",
+          "entities": [
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c11"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F80",
+      "name": "BowlInPlane",
+      "component": "C11",
+      "type": "construction_plane",
+      "definition": {
+        "type": "fixed",
+        "origin": [
+          0.0,
+          0.0,
+          131.0
+        ],
+        "x_axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "y_axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uid": "F81",
+      "name": "SpoonBowlInnerSketch",
+      "component": "C11",
+      "type": "sketch",
+      "plane": "F80",
+      "entities": [
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            0.0,
+            -198.0
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "at": [
+            0.0,
+            -167.0
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            -24.0,
+            -198.0
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            -24.0,
+            -167.0
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            24.0,
+            -167.0
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            24.0,
+            -198.0
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p8",
+          "end": "p7"
+        },
+        {
+          "id": "c2",
+          "type": "arc",
+          "center": "p6",
+          "start": "p9",
+          "end": "p8"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p10",
+          "end": "p9"
+        },
+        {
+          "id": "c4",
+          "type": "arc",
+          "center": "p5",
+          "start": "p7",
+          "end": "p10"
+        },
+        {
+          "id": "c11",
+          "type": "line",
+          "start": "p5",
+          "end": "p6",
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c2"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c4"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c2"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c4"
+        },
+        {
+          "id": "k5",
+          "type": "equal",
+          "a": "c2",
+          "b": "c4"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "slot",
+          "entities": [
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c11"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F82",
+      "name": "Shoulder_CB_Plate_R",
+      "component": "C5",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F55",
+          "region": "r{c1[c2,c4],c2[c3,c1],c3[c4,c2],c4[c1,c3]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d178"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F83",
+      "name": "Shoulder_CB_Plate_L",
+      "component": "C5",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F57",
+          "region": "r{c1[c2,c4],c2[c3,c1],c3[c4,c2],c4[c1,c3]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d179"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F84",
+      "name": "Spoon_Hex_Shaft",
+      "component": "C11",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F76",
+          "region": "r{c1[c6,c2],c2[c1,c3],c3[c2,c4],c4[c3,c5],c5[c4,c6],c6[c5,c1]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d180"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F85",
+      "name": "SpoonBowlOuter",
+      "component": "C11",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F79",
+          "region": "r{c1[c2,c4],c2[c3,c1],c3[c4,c2],c4[c1,c3]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d181"
+      },
+      "operation": "join",
+      "participants": [
+        "F77.b0"
+      ]
+    },
+    {
+      "uid": "F86",
+      "name": "SpoonBowlInnerCut",
+      "component": "C11",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F81",
+          "region": "r{c1[c2,c4],c2[c3,c1],c3[c4,c2],c4[c1,c3]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d182"
+      },
+      "operation": "cut",
+      "participants": [
+        "F77.b0"
+      ]
+    },
+    {
+      "uid": "F87",
+      "name": "Gantry_X",
+      "type": "as_built_joint",
+      "kind": "slider",
+      "slide_axis": "x",
+      "a": "O3",
+      "b": "O2",
+      "origin": {
+        "occurrence": "O2",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            0.0,
+            0.0,
+            720.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "tx": {
+          "min": "d183",
+          "max": "d184"
+        }
+      },
+      "position": {
+        "tx": "d201"
+      }
+    },
+    {
+      "uid": "F88",
+      "name": "Gantry_Y",
+      "type": "as_built_joint",
+      "kind": "slider",
+      "slide_axis": "y",
+      "a": "O4",
+      "b": "O3",
+      "origin": {
+        "occurrence": "O3",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            0.0,
+            0.0,
+            720.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "ty": {
+          "min": "d185",
+          "max": "d186"
+        }
+      },
+      "position": {
+        "ty": "d202"
+      }
+    },
+    {
+      "uid": "F89",
+      "name": "Shoulder_Pitch",
+      "type": "as_built_joint",
+      "kind": "revolute",
+      "a": "O5",
+      "b": "O4",
+      "origin": {
+        "occurrence": "O4",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            0.0,
+            0.0,
+            630.0
+          ],
+          "z_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "x_axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "rz": {
+          "min": "d187",
+          "max": "d188"
+        }
+      },
+      "position": {
+        "rz": "d203"
+      }
+    },
+    {
+      "uid": "F90",
+      "name": "Arm_Twist",
+      "type": "as_built_joint",
+      "kind": "revolute",
+      "a": "O6",
+      "b": "O5",
+      "origin": {
+        "occurrence": "O5",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            0.0,
+            0.0,
+            570.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "rz": {
+          "min": "d189",
+          "max": "d190"
+        }
+      },
+      "position": {
+        "rz": "d204"
+      }
+    },
+    {
+      "uid": "F91",
+      "name": "Wrist_Pitch",
+      "type": "as_built_joint",
+      "kind": "revolute",
+      "a": "O7",
+      "b": "O6",
+      "origin": {
+        "occurrence": "O6",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            0.0,
+            0.0,
+            230.0
+          ],
+          "z_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "x_axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "rz": {
+          "min": "d191",
+          "max": "d192"
+        }
+      },
+      "position": {
+        "rz": "d205"
+      }
+    },
+    {
+      "uid": "F92",
+      "name": "Wrist_Roll",
+      "type": "as_built_joint",
+      "kind": "revolute",
+      "a": "O8",
+      "b": "O7",
+      "origin": {
+        "occurrence": "O7",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            0.0,
+            0.0,
+            195.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "x_axis": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "rz": {
+          "min": "d193",
+          "max": "d194"
+        }
+      },
+      "position": {
+        "rz": "d206"
+      }
+    },
+    {
+      "uid": "F93",
+      "name": "Claw_Open_L",
+      "type": "as_built_joint",
+      "kind": "slider",
+      "a": "O9",
+      "b": "O8",
+      "origin": {
+        "occurrence": "O8",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            -11.0,
+            0.0,
+            165.0
+          ],
+          "z_axis": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "x_axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "tz": {
+          "min": "d195",
+          "max": "d196"
+        }
+      }
+    },
+    {
+      "uid": "F94",
+      "name": "Claw_Open_R",
+      "type": "as_built_joint",
+      "kind": "slider",
+      "a": "O10",
+      "b": "O8",
+      "origin": {
+        "occurrence": "O8",
+        "geometry": "origin",
+        "frame_override": {
+          "origin": [
+            11.0,
+            0.0,
+            165.0
+          ],
+          "z_axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "x_axis": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "tz": {
+          "min": "d197",
+          "max": "d198"
+        }
+      }
+    },
+    {
+      "uid": "F95",
+      "name": "Claw_Sync",
+      "type": "motion_link",
+      "a": {
+        "joint": "F93",
+        "motion": "tz"
+      },
+      "b": {
+        "joint": "F94",
+        "motion": "tz"
+      },
+      "coupling": {
+        "type": "ratio",
+        "ratio": "d199"
+      },
+      "offset": "d200"
+    },
+    {
+      "uid": "F96",
+      "name": "Spoon_Grasp",
+      "type": "as_built_joint",
+      "kind": "rigid",
+      "a": "O11",
+      "b": "O8",
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "uid": "F1.b0",
+      "name": "Body1",
+      "appearance": "wood_table"
+    },
+    {
+      "uid": "F2.b0",
+      "name": "Body2",
+      "appearance": "frame_slate"
+    },
+    {
+      "uid": "F3.b0",
+      "name": "Body3",
+      "appearance": "frame_slate"
+    },
+    {
+      "uid": "F4.b0",
+      "name": "Body4",
+      "appearance": "frame_slate"
+    },
+    {
+      "uid": "F5.b0",
+      "name": "Body5",
+      "appearance": "frame_slate"
+    },
+    {
+      "uid": "F6.b0",
+      "name": "Body6",
+      "appearance": "frame_slate"
+    },
+    {
+      "uid": "F7.b0",
+      "name": "Body7",
+      "appearance": "frame_slate"
+    },
+    {
+      "uid": "F8.b0",
+      "name": "Body8",
+      "appearance": "pan_steel"
+    },
+    {
+      "uid": "F11.b0",
+      "name": "Body9",
+      "appearance": "bowl_teal"
+    },
+    {
+      "uid": "F13.b0",
+      "name": "Body10",
+      "appearance": "bridge_blue"
+    },
+    {
+      "uid": "F14.b0",
+      "name": "Body11"
+    },
+    {
+      "uid": "F21.b0",
+      "name": "Body12",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F22.b0",
+      "name": "Body13",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F23.b0",
+      "name": "Body14",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F24.b0",
+      "name": "Body15",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F25.b0",
+      "name": "Body16",
+      "appearance": "motor_dark"
+    },
+    {
+      "uid": "F26.b0",
+      "name": "Body17",
+      "appearance": "motor_dark"
+    },
+    {
+      "uid": "F27.b0",
+      "name": "Body18",
+      "appearance": "encoder_cyan"
+    },
+    {
+      "uid": "F28.b0",
+      "name": "Body19",
+      "appearance": "guide_silver"
+    },
+    {
+      "uid": "F29.b0",
+      "name": "Body20",
+      "appearance": "guide_silver"
+    },
+    {
+      "uid": "F30.b0",
+      "name": "Body21",
+      "appearance": "guide_silver"
+    },
+    {
+      "uid": "F31.b0",
+      "name": "Body22",
+      "appearance": "guide_silver"
+    },
+    {
+      "uid": "F32.b0",
+      "name": "Body23",
+      "appearance": "carriage_sky"
+    },
+    {
+      "uid": "F37.b0",
+      "name": "Body24",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F38.b0",
+      "name": "Body25",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F39.b0",
+      "name": "Body26",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F40.b0",
+      "name": "Body27",
+      "appearance": "tire_amber"
+    },
+    {
+      "uid": "F41.b0",
+      "name": "Body28",
+      "appearance": "guide_silver"
+    },
+    {
+      "uid": "F42.b0",
+      "name": "Body29",
+      "appearance": "motor_dark"
+    },
+    {
+      "uid": "F43.b0",
+      "name": "Body30",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F44.b0",
+      "name": "Body31",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F45.b0",
+      "name": "Body32",
+      "appearance": "encoder_cyan"
+    },
+    {
+      "uid": "F46.b0",
+      "name": "Body33",
+      "appearance": "guide_silver"
+    },
+    {
+      "uid": "F47.b0",
+      "name": "Body34",
+      "appearance": "guide_silver"
+    },
+    {
+      "uid": "F48.b0",
+      "name": "Body35",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F49.b0",
+      "name": "Body36",
+      "appearance": "shoulder_purple"
+    },
+    {
+      "uid": "F51.b0",
+      "name": "Body37",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F52.b0",
+      "name": "Body38",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F53.b0",
+      "name": "Body39",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F58.b0",
+      "name": "Body40",
+      "appearance": "motor_dark"
+    },
+    {
+      "uid": "F59.b0",
+      "name": "Body41",
+      "appearance": "motor_dark"
+    },
+    {
+      "uid": "F60.b0",
+      "name": "Body42",
+      "appearance": "arm_orange"
+    },
+    {
+      "uid": "F65.b0",
+      "name": "Body43",
+      "appearance": "motor_dark"
+    },
+    {
+      "uid": "F66.b0",
+      "name": "Body44",
+      "appearance": "motor_dark"
+    },
+    {
+      "uid": "F67.b0",
+      "name": "Body45",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F68.b0",
+      "name": "Body46",
+      "appearance": "gear_gold"
+    },
+    {
+      "uid": "F69.b0",
+      "name": "Body47",
+      "appearance": "wrist_green"
+    },
+    {
+      "uid": "F71.b0",
+      "name": "Body48",
+      "appearance": "claw_red"
+    },
+    {
+      "uid": "F73.b0",
+      "name": "Body49",
+      "appearance": "jaw_pink"
+    },
+    {
+      "uid": "F74.b0",
+      "name": "Body50",
+      "appearance": "jaw_pink"
+    },
+    {
+      "uid": "F77.b0",
+      "name": "Body51",
+      "appearance": "spoon_silver"
+    },
+    {
+      "uid": "F82.b0",
+      "name": "Body52",
+      "appearance": "shoulder_purple"
+    },
+    {
+      "uid": "F83.b0",
+      "name": "Body53",
+      "appearance": "shoulder_purple"
+    },
+    {
+      "uid": "F84.b0",
+      "name": "Body54",
+      "appearance": "hex_yellow"
+    }
+  ],
+  "display": {
+    "origin": true
+  },
+  "appearances": [
+    {
+      "id": "wood_table",
+      "name": "Worktable Wood",
+      "base_color": [
+        0.84,
+        0.76,
+        0.65
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "frame_slate",
+      "name": "Frame Slate",
+      "base_color": [
+        0.28,
+        0.33,
+        0.41
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "pan_steel",
+      "name": "Pan Steel",
+      "base_color": [
+        0.58,
+        0.64,
+        0.72
+      ],
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "bowl_teal",
+      "name": "Bowl Teal",
+      "base_color": [
+        0.08,
+        0.72,
+        0.65
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "bridge_blue",
+      "name": "Bridge Blue",
+      "base_color": [
+        0.15,
+        0.39,
+        0.92
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "tire_amber",
+      "name": "Urethane Tire",
+      "base_color": [
+        0.96,
+        0.62,
+        0.04
+      ],
+      "metalness": 0.0,
+      "roughness": 0.75,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "guide_silver",
+      "name": "Guide Silver",
+      "base_color": [
+        0.8,
+        0.84,
+        0.88
+      ],
+      "metalness": 0.7,
+      "roughness": 0.3,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "encoder_cyan",
+      "name": "Encoder Cyan",
+      "base_color": [
+        0.02,
+        0.71,
+        0.83
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "carriage_sky",
+      "name": "Carriage Sky",
+      "base_color": [
+        0.22,
+        0.74,
+        0.97
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "shoulder_purple",
+      "name": "Shoulder Purple",
+      "base_color": [
+        0.49,
+        0.23,
+        0.93
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "gear_gold",
+      "name": "Gear Gold",
+      "base_color": [
+        0.92,
+        0.7,
+        0.03
+      ],
+      "metalness": 0.4,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "motor_dark",
+      "name": "Motor Dark",
+      "base_color": [
+        0.12,
+        0.16,
+        0.23
+      ],
+      "metalness": 0.0,
+      "roughness": 0.6,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "arm_orange",
+      "name": "Arm Orange",
+      "base_color": [
+        0.98,
+        0.45,
+        0.09
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "wrist_green",
+      "name": "Wrist Green",
+      "base_color": [
+        0.06,
+        0.73,
+        0.51
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "claw_red",
+      "name": "Claw Red",
+      "base_color": [
+        0.94,
+        0.27,
+        0.27
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "jaw_pink",
+      "name": "Jaw Pink",
+      "base_color": [
+        0.98,
+        0.44,
+        0.52
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "spoon_silver",
+      "name": "Spoon Silver",
+      "base_color": [
+        0.89,
+        0.91,
+        0.94
+      ],
+      "metalness": 0.75,
+      "roughness": 0.25,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    },
+    {
+      "id": "hex_yellow",
+      "name": "Hex Yellow",
+      "base_color": [
+        0.98,
+        0.8,
+        0.08
+      ],
+      "metalness": 0.0,
+      "roughness": 0.5,
+      "specular": 1.0,
+      "transmission": 0.0,
+      "ior": 1.5,
+      "coat": 0.0,
+      "coat_roughness": 0.03,
+      "emission": 0.0,
+      "emission_color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "opacity": 1.0
+    }
+  ],
+  "motion_studies": [
+    {
+      "name": "Scoop_and_Dump",
+      "steps": 84,
+      "keys": [
+        {
+          "joint": "F87",
+          "motion": "tx",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              89.7
+            ],
+            [
+              20.0,
+              89.7
+            ],
+            [
+              26.0,
+              63.6
+            ],
+            [
+              29.0,
+              33.7
+            ],
+            [
+              32.0,
+              0.0
+            ],
+            [
+              38.0,
+              0.0
+            ],
+            [
+              46.0,
+              0.0
+            ],
+            [
+              56.0,
+              0.0
+            ],
+            [
+              61.0,
+              73.7
+            ],
+            [
+              66.0,
+              86.9
+            ],
+            [
+              71.0,
+              73.7
+            ],
+            [
+              76.0,
+              0.0
+            ],
+            [
+              84.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "joint": "F88",
+          "motion": "ty",
+          "points": [
+            [
+              0.0,
+              21.6
+            ],
+            [
+              10.0,
+              -9.9
+            ],
+            [
+              20.0,
+              -213.7
+            ],
+            [
+              26.0,
+              -49.1
+            ],
+            [
+              29.0,
+              -33.2
+            ],
+            [
+              32.0,
+              -39.7
+            ],
+            [
+              38.0,
+              -29.7
+            ],
+            [
+              46.0,
+              21.6
+            ],
+            [
+              56.0,
+              289.1
+            ],
+            [
+              61.0,
+              302.1
+            ],
+            [
+              66.0,
+              210.3
+            ],
+            [
+              71.0,
+              302.1
+            ],
+            [
+              76.0,
+              289.1
+            ],
+            [
+              84.0,
+              21.6
+            ]
+          ]
+        },
+        {
+          "joint": "F89",
+          "motion": "rz",
+          "points": [
+            [
+              0.0,
+              -0.5864306286700948
+            ],
+            [
+              10.0,
+              -0.5305800926062761
+            ],
+            [
+              20.0,
+              0.0
+            ],
+            [
+              26.0,
+              -0.47647488579445196
+            ],
+            [
+              29.0,
+              -0.5427973973702365
+            ],
+            [
+              32.0,
+              -0.5288347633542818
+            ],
+            [
+              38.0,
+              -0.5288347633542818
+            ],
+            [
+              46.0,
+              -0.5864306286700948
+            ],
+            [
+              56.0,
+              -0.5864306286700948
+            ],
+            [
+              61.0,
+              -0.6876597252857658
+            ],
+            [
+              66.0,
+              -0.36477381366681483
+            ],
+            [
+              71.0,
+              -0.6876597252857658
+            ],
+            [
+              76.0,
+              -0.5864306286700948
+            ],
+            [
+              84.0,
+              -0.5864306286700948
+            ]
+          ]
+        },
+        {
+          "joint": "F90",
+          "motion": "rz",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              1.5044738152191122
+            ],
+            [
+              20.0,
+              1.541125729510993
+            ],
+            [
+              26.0,
+              0.937241808320955
+            ],
+            [
+              29.0,
+              0.4799655442984406
+            ],
+            [
+              32.0,
+              0.0
+            ],
+            [
+              38.0,
+              0.0
+            ],
+            [
+              46.0,
+              0.0
+            ],
+            [
+              56.0,
+              0.0
+            ],
+            [
+              61.0,
+              1.0524335389525807
+            ],
+            [
+              66.0,
+              1.726130630222392
+            ],
+            [
+              71.0,
+              1.0524335389525807
+            ],
+            [
+              76.0,
+              0.0
+            ],
+            [
+              84.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "joint": "F91",
+          "motion": "rz",
+          "points": [
+            [
+              0.0,
+              0.5864306286700948
+            ],
+            [
+              10.0,
+              1.514945790731078
+            ],
+            [
+              20.0,
+              1.488765851951163
+            ],
+            [
+              26.0,
+              1.0716321607245183
+            ],
+            [
+              29.0,
+              0.9494591130849153
+            ],
+            [
+              32.0,
+              0.8779006137531478
+            ],
+            [
+              38.0,
+              0.8779006137531478
+            ],
+            [
+              46.0,
+              0.5864306286700948
+            ],
+            [
+              56.0,
+              0.5864306286700948
+            ],
+            [
+              61.0,
+              1.2304571226560024
+            ],
+            [
+              66.0,
+              1.7819811662862104
+            ],
+            [
+              71.0,
+              1.2304571226560024
+            ],
+            [
+              76.0,
+              0.5864306286700948
+            ],
+            [
+              84.0,
+              0.5864306286700948
+            ]
+          ]
+        },
+        {
+          "joint": "F92",
+          "motion": "rz",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              -0.7068583470577035
+            ],
+            [
+              20.0,
+              -1.2199851471440364
+            ],
+            [
+              26.0,
+              -0.5777039824101231
+            ],
+            [
+              29.0,
+              -0.2932153143350474
+            ],
+            [
+              32.0,
+              0.0
+            ],
+            [
+              38.0,
+              0.0
+            ],
+            [
+              46.0,
+              0.0
+            ],
+            [
+              56.0,
+              0.0
+            ],
+            [
+              61.0,
+              -0.5288347633542818
+            ],
+            [
+              66.0,
+              -0.9267698328089891
+            ],
+            [
+              71.0,
+              -0.5288347633542818
+            ],
+            [
+              76.0,
+              0.0
+            ],
+            [
+              84.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "contact_sets": [
+    {
+      "name": "Robot_Clearance",
+      "occurrences": [
+        "O2",
+        "O5",
+        "O6",
+        "O7",
+        "O8",
+        "O9",
+        "O10",
+        "O11"
+      ]
+    }
+  ],
+  "statistics": {
+    "created": "2026-12-07T00:07:11Z",
+    "last_saved": "2026-12-07T00:07:11Z",
+    "last_saved_by": "mtappen",
+    "last_saved_with": "MitCad 0.83.0"
+  },
+  "preview": {
+    "format": "png",
+    "width": 256,
+    "height": 166,
+    "data": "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"
+  }
+}
