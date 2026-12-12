@@ -194,6 +194,12 @@ def replay_trace(
             env.execute_scoop_stroke(**kwargs)
         elif cmd_name == "execute_shake_retry":
             env.execute_shake_retry(**kwargs)
+        elif cmd_name == "clear_camera_view":
+            env.clear_camera_view()
+        elif cmd_name == "inspect_spoon":
+            env.inspect_spoon()
+        elif cmd_name == "tare_bowl_scale":
+            env.tare_bowl_scale()
         elif cmd_name == "safe_halt":
             break
         else:

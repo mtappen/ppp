@@ -11,12 +11,15 @@ from __future__ import annotations
 import copy
 import hashlib
 import math
+import os
 import subprocess
 from collections import OrderedDict
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
+
+os.environ.setdefault("MUJOCO_GL", "egl")
 
 import mujoco
 import numpy as np
@@ -303,6 +306,439 @@ class OracleBeliefAdapter:
         )
 
 
+def _euler_xyz_matrix(rx: float, ry: float, rz: float) -> np.ndarray:
+    cx, sx = math.cos(rx), math.sin(rx)
+    cy, sy = math.cos(ry), math.sin(ry)
+    cz, sz = math.cos(rz), math.sin(rz)
+    rot_x = np.array([[1.0, 0.0, 0.0], [0.0, cx, -sx], [0.0, sx, cx]], dtype=np.float64)
+    rot_y = np.array([[cy, 0.0, sy], [0.0, 1.0, 0.0], [-sy, 0.0, cy]], dtype=np.float64)
+    rot_z = np.array([[cz, -sz, 0.0], [sz, cz, 0.0], [0.0, 0.0, 1.0]], dtype=np.float64)
+    return rot_z @ rot_y @ rot_x
+
+
+@dataclass(frozen=True)
+class DomainRandomizationConfig:
+    """Phase 2 realistic RGB-D degradation & sim-to-real domain randomization config."""
+
+    sensor_seed: int = 42
+    specular_dropout_prob: float = 0.08
+    dark_ir_dropout_prob: float = 0.12
+    depth_noise_std_m: float = 0.002
+    lighting_jitter: float = 0.15
+    extrinsic_pos_jitter_m: float = 0.005
+    extrinsic_rot_jitter_deg: float = 2.0
+    control_latency_ms: float = 40.0
+    physics_dr_scale: float = 0.15
+    enable_bowl_scale: bool = True
+    bowl_scale_noise_std_g: float = 0.3
+
+
+class RgbdBeliefAdapter:
+    """Phase 2 realistic overhead RGB-D ObservationAdapter with DR, dropouts & latency.
+
+    Renders overhead RGB and Depth via MuJoCo's native enable_depth_rendering() API,
+    unprojects depth pixels onto the 24x24 pan heightmap grid with extrinsic jitter,
+    applies stainless-steel specular/multipath & dark-pixel IR absorption depth dropouts
+    (NaN in pan_heightmap_m, False in pan_valid_mask), Gaussian depth noise, lighting
+    jitter, optional bowl-scale noise/toggle, and a deterministic latency ring buffer.
+    """
+
+    def __init__(
+        self,
+        dr_config: DomainRandomizationConfig | None = None,
+        *,
+        grid_shape: tuple[int, int] = HEIGHTMAP_SHAPE,
+        render_width: int = 320,
+        render_height: int = 240,
+        camera_name: str = "overhead_cam",
+        max_latency_buffer: int = 64,
+    ) -> None:
+        self.dr_config: DomainRandomizationConfig = (
+            dr_config if dr_config is not None else DomainRandomizationConfig()
+        )
+        self._grid_shape = grid_shape
+        self._render_width = int(render_width)
+        self._render_height = int(render_height)
+        self._camera_name = camera_name
+        self._max_latency_buffer = max(4, int(max_latency_buffer))
+
+        self._rng: np.random.Generator = np.random.default_rng(self.dr_config.sensor_seed)
+        self._cached_heightmap: np.ndarray | None = None
+        self._cached_valid_mask: np.ndarray | None = None
+        self._latency_buffer: list[tuple[float, BeliefState]] = []
+        self._extrinsic_pos_offset: np.ndarray = np.zeros(3, dtype=np.float64)
+        self._extrinsic_rot_mat: np.ndarray = np.eye(3, dtype=np.float64)
+
+        self._renderer: mujoco.Renderer | None = None
+        self._renderer_model_id: int | None = None
+
+    def reset(self) -> None:
+        self._rng = np.random.default_rng(self.dr_config.sensor_seed)
+        self._cached_heightmap = None
+        self._cached_valid_mask = None
+        self._latency_buffer.clear()
+
+        pos_j = max(0.0, float(self.dr_config.extrinsic_pos_jitter_m))
+        if pos_j > 0.0:
+            self._extrinsic_pos_offset = self._rng.uniform(-pos_j, pos_j, size=3)
+        else:
+            self._extrinsic_pos_offset = np.zeros(3, dtype=np.float64)
+
+        rot_j_rad = math.radians(max(0.0, float(self.dr_config.extrinsic_rot_jitter_deg)))
+        if rot_j_rad > 0.0:
+            rx, ry, rz = self._rng.uniform(-rot_j_rad, rot_j_rad, size=3)
+            self._extrinsic_rot_mat = _euler_xyz_matrix(float(rx), float(ry), float(rz))
+        else:
+            self._extrinsic_rot_mat = np.eye(3, dtype=np.float64)
+
+    def get_cache_state(self) -> tuple[np.ndarray | None, np.ndarray | None]:
+        hm = None if self._cached_heightmap is None else self._cached_heightmap.copy()
+        mask = None if self._cached_valid_mask is None else self._cached_valid_mask.copy()
+        return hm, mask
+
+    def set_cache_state(
+        self,
+        heightmap: np.ndarray | None,
+        valid_mask: np.ndarray | None,
+    ) -> None:
+        self._cached_heightmap = None if heightmap is None else heightmap.copy()
+        self._cached_valid_mask = None if valid_mask is None else valid_mask.copy()
+
+    def _get_renderer(self, model: mujoco.MjModel) -> mujoco.Renderer:
+        mid = id(model)
+        if self._renderer is None or self._renderer_model_id != mid:
+            if self._renderer is not None:
+                try:
+                    self._renderer.close()
+                except Exception:
+                    pass
+            # Disable offscreen MSAA so headless EGL depth readback succeeds cleanly
+            model.vis.quality.offsamples = 0
+            self._renderer = mujoco.Renderer(
+                model,
+                height=self._render_height,
+                width=self._render_width,
+            )
+            self._renderer_model_id = mid
+        return self._renderer
+
+    def render_rgbd(
+        self,
+        model: mujoco.MjModel,
+        data: mujoco.MjData,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Render (rgb_float01, depth_m) from overhead_cam via MuJoCo's depth API."""
+        renderer = self._get_renderer(model)
+        renderer.update_scene(data, camera=self._camera_name)
+        rgb_u8 = renderer.render()
+        rgb = rgb_u8.astype(np.float32) / 255.0
+
+        renderer.enable_depth_rendering()
+        try:
+            renderer.update_scene(data, camera=self._camera_name)
+            depth = renderer.render().astype(np.float64)
+        finally:
+            renderer.disable_depth_rendering()
+
+        # Check if headless EGL driver returned a degenerate all-zfar depth buffer
+        zfar = float(model.vis.map.zfar * model.stat.extent)
+        if not np.any(np.isfinite(depth) & (depth > 0.02) & (depth < zfar * 0.95)):
+            depth = self._raycast_camera_depth(model, data, depth.shape)
+
+        return rgb, depth
+
+    def _raycast_camera_depth(
+        self,
+        model: mujoco.MjModel,
+        data: mujoco.MjData,
+        shape: tuple[int, int],
+    ) -> np.ndarray:
+        """Compute metric optical-axis depth map from overhead_cam via MuJoCo's C mj_multiRay."""
+        img_h, img_w = shape
+        cam_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, self._camera_name)
+        if cam_id < 0:
+            return np.full(shape, np.inf, dtype=np.float64)
+
+        cam_pos = data.cam_xpos[cam_id].astype(np.float64)
+        cam_rot = data.cam_xmat[cam_id].reshape(3, 3).astype(np.float64)
+        fovy_rad = math.radians(float(model.cam_fovy[cam_id]))
+        fy = 0.5 * float(img_h) / max(math.tan(0.5 * fovy_rad), 1e-6)
+        fx = fy
+        cx = 0.5 * (float(img_w) - 1.0)
+        cy = 0.5 * (float(img_h) - 1.0)
+
+        # Subsample 2x2 for fast C raycast (~19k rays -> <2 ms), then upsample to (H, W)
+        stride = 2 if (img_h >= 120 and img_w >= 160) else 1
+        us = np.arange(0, img_w, stride, dtype=np.float64)
+        vs = np.arange(0, img_h, stride, dtype=np.float64)
+        uu, vv = np.meshgrid(us, vs)
+        sub_h, sub_w = uu.shape
+
+        x_c = (uu.ravel() - cx) / fx
+        y_c = (cy - vv.ravel()) / fy
+        z_c = -np.ones_like(x_c)
+        dirs_cam = np.stack((x_c, y_c, z_c), axis=1)
+        norms = np.linalg.norm(dirs_cam, axis=1, keepdims=True)
+        dirs_cam_unit = dirs_cam / np.maximum(norms, 1e-12)
+        cos_theta = -dirs_cam_unit[:, 2]  # cos(angle from optical axis -z_cam)
+        dirs_world = np.ascontiguousarray(dirs_cam_unit @ cam_rot.T, dtype=np.float64)
+
+        nray = dirs_world.shape[0]
+        geomgroup = np.array([1, 0, 0, 0, 0, 0], dtype=np.uint8)
+        geomid = np.empty(nray, dtype=np.int32)
+        dist = np.empty(nray, dtype=np.float64)
+        mujoco.mj_multiRay(
+            model,
+            data,
+            cam_pos,
+            dirs_world.ravel(),
+            geomgroup,
+            True,
+            -1,
+            geomid,
+            dist,
+            None,
+            nray,
+            5.0,
+        )
+
+        # Convert Euclidean ray distance to optical-axis z-depth
+        z_sub = np.where(dist > 0.0, dist * cos_theta, np.inf).reshape(sub_h, sub_w)
+        if stride == 1:
+            return z_sub
+        z_full = np.repeat(np.repeat(z_sub, stride, axis=0), stride, axis=1)
+        return z_full[:img_h, :img_w]
+
+    def _compute_rgbd_heightmap(
+        self,
+        model: mujoco.MjModel,
+        data: mujoco.MjData,
+        pan_grid_bounds_m: tuple[float, float, float, float],
+        pan_floor_z_m: float,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        h_rows, w_cols = self._grid_shape
+        xmin, xmax, ymin, ymax = pan_grid_bounds_m
+        dx = max(xmax - xmin, 1e-6)
+        dy = max(ymax - ymin, 1e-6)
+
+        rgb, depth = self.render_rgbd(model, data)
+
+        # Lighting / exposure jitter on RGB
+        lj = max(0.0, float(self.dr_config.lighting_jitter))
+        if lj > 0.0:
+            gain = 1.0 + float(self._rng.uniform(-lj, lj))
+            rgb = np.clip(rgb * gain, 0.0, 1.0)
+        lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+
+        cam_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, self._camera_name)
+        if cam_id < 0:
+            raise RuntimeError(f"Camera {self._camera_name!r} not found in MuJoCo model")
+
+        cam_pos = data.cam_xpos[cam_id].astype(np.float64) + self._extrinsic_pos_offset
+        cam_rot = data.cam_xmat[cam_id].reshape(3, 3).astype(np.float64) @ self._extrinsic_rot_mat
+
+        img_h, img_w = depth.shape
+        fovy_rad = math.radians(float(model.cam_fovy[cam_id]))
+        fy = 0.5 * float(img_h) / max(math.tan(0.5 * fovy_rad), 1e-6)
+        fx = fy
+        cx = 0.5 * (float(img_w) - 1.0)
+        cy = 0.5 * (float(img_h) - 1.0)
+
+        u_grid, v_grid = np.meshgrid(
+            np.arange(img_w, dtype=np.float64),
+            np.arange(img_h, dtype=np.float64),
+        )
+        valid_d = np.isfinite(depth) & (depth > 0.02) & (depth < 5.0)
+        d_flat = depth[valid_d]
+        u_flat = u_grid[valid_d]
+        v_flat = v_grid[valid_d]
+        lum_flat = lum[valid_d]
+
+        x_c = (u_flat - cx) / fx * d_flat
+        y_c = (cy - v_flat) / fy * d_flat
+        z_c = -d_flat
+        pts_cam = np.stack((x_c, y_c, z_c), axis=1)
+        pts_world = pts_cam @ cam_rot.T + cam_pos
+
+        px = pts_world[:, 0]
+        py = pts_world[:, 1]
+        pz = pts_world[:, 2]
+
+        in_pan = (
+            (px >= xmin)
+            & (px <= xmax)
+            & (py >= ymin)
+            & (py <= ymax)
+            & (pz >= pan_floor_z_m - 0.03)
+            & (pz <= pan_floor_z_m + 0.12)
+        )
+
+        hm = np.full((h_rows, w_cols), np.nan, dtype=np.float32)
+        cell_lum = np.full((h_rows, w_cols), 0.5, dtype=np.float32)
+        has_hit = np.zeros((h_rows, w_cols), dtype=np.bool_)
+
+        if np.any(in_pan):
+            px_p = px[in_pan]
+            py_p = py[in_pan]
+            pz_p = pz[in_pan]
+            lum_p = lum_flat[in_pan]
+
+            cols = np.clip(np.floor((px_p - xmin) / dx * w_cols).astype(np.int32), 0, w_cols - 1)
+            rows = np.clip(np.floor((py_p - ymin) / dy * h_rows).astype(np.int32), 0, h_rows - 1)
+            heights = np.maximum(0.0, pz_p - pan_floor_z_m)
+
+            max_h = np.full((h_rows, w_cols), -np.inf, dtype=np.float64)
+            lum_sum = np.zeros((h_rows, w_cols), dtype=np.float64)
+            counts = np.zeros((h_rows, w_cols), dtype=np.int32)
+
+            np.maximum.at(max_h, (rows, cols), heights)
+            np.add.at(lum_sum, (rows, cols), lum_p)
+            np.add.at(counts, (rows, cols), 1)
+
+            has_hit = counts > 0
+            hm[has_hit] = max_h[has_hit].astype(np.float32)
+            cell_lum[has_hit] = (lum_sum[has_hit] / counts[has_hit]).astype(np.float32)
+
+        # Gaussian depth noise on valid hits
+        noise_std = max(0.0, float(self.dr_config.depth_noise_std_m))
+        if noise_std > 0.0 and np.any(has_hit):
+            noise = self._rng.normal(0.0, noise_std, size=(h_rows, w_cols)).astype(np.float32)
+            hm[has_hit] = np.maximum(0.0, hm[has_hit] + noise[has_hit])
+
+        # Realistic stainless-steel specular/multipath depth dropout mask
+        spec_base = float(np.clip(self.dr_config.specular_dropout_prob, 0.0, 1.0))
+        border_mask = np.zeros((h_rows, w_cols), dtype=np.bool_)
+        border_mask[0, :] = True
+        border_mask[-1, :] = True
+        border_mask[:, 0] = True
+        border_mask[:, -1] = True
+        exposed_metal = has_hit & (hm < 0.004)
+        spec_prob = np.where(
+            border_mask | exposed_metal,
+            min(1.0, spec_base * 1.5),
+            spec_base * 0.5,
+        )
+        spec_drop = self._rng.random((h_rows, w_cols)) < spec_prob
+
+        # Realistic dark-albedo / black-bean IR absorption depth dropout mask
+        dark_base = float(np.clip(self.dr_config.dark_ir_dropout_prob, 0.0, 1.0))
+        dark_prob = np.where(
+            cell_lum < 0.35,
+            dark_base,
+            np.where(cell_lum < 0.55, dark_base * 0.35, 0.0),
+        )
+        dark_drop = self._rng.random((h_rows, w_cols)) < dark_prob
+
+        valid_mask = has_hit & (~spec_drop) & (~dark_drop)
+        hm[~valid_mask] = np.nan
+
+        return hm.astype(np.float32), valid_mask.astype(np.bool_)
+
+    def observe(
+        self,
+        model: mujoco.MjModel,
+        data: mujoco.MjData,
+        *,
+        pan_grid_bounds_m: tuple[float, float, float, float],
+        pan_floor_z_m: float,
+        particle_body_ids: Sequence[int],
+        particle_radius_m: float,
+        capture_arm_clear: bool,
+        pan_pose_m: tuple[float, float, float, float],
+        bowl_pose_m: tuple[float, float, float, float],
+        joint_q: tuple[float, ...],
+        joint_q_err: tuple[float, ...],
+        target_mass_g: float,
+        tolerance_g: float,
+        target_scoop_index: int,
+        multi_scoop_k: int,
+        bowl_mass_g: float | None,
+        last_scoop_delta_g: float | None,
+        stroke_index: int,
+        elapsed_s: float,
+        abort_cause: AbortCause,
+    ) -> BeliefState:
+        del particle_body_ids, particle_radius_m
+
+        if capture_arm_clear or self._cached_heightmap is None or self._cached_valid_mask is None:
+            hm, mask = self._compute_rgbd_heightmap(
+                model,
+                data,
+                pan_grid_bounds_m,
+                pan_floor_z_m,
+            )
+            self._cached_heightmap = hm.copy()
+            self._cached_valid_mask = mask.copy()
+        else:
+            hm = self._cached_heightmap.copy()
+            mask = self._cached_valid_mask.copy()
+
+        # Optional bowl load cell toggle & noise
+        if not self.dr_config.enable_bowl_scale:
+            obs_bowl_mass_g: float | None = None
+            obs_last_delta_g: float | None = None
+        else:
+            scale_std = max(0.0, float(self.dr_config.bowl_scale_noise_std_g))
+            if bowl_mass_g is not None and scale_std > 0.0:
+                obs_bowl_mass_g = float(bowl_mass_g) + float(self._rng.normal(0.0, scale_std))
+            else:
+                obs_bowl_mass_g = bowl_mass_g
+            if last_scoop_delta_g is not None and scale_std > 0.0:
+                obs_last_delta_g = float(last_scoop_delta_g) + float(self._rng.normal(0.0, scale_std))
+            else:
+                obs_last_delta_g = last_scoop_delta_g
+
+        fresh = BeliefState(
+            pan_heightmap_m=hm,
+            pan_valid_mask=mask,
+            pan_grid_bounds_m=pan_grid_bounds_m,
+            capture_arm_clear=bool(capture_arm_clear),
+            pan_pose_m=pan_pose_m,
+            bowl_pose_m=bowl_pose_m,
+            joint_q=joint_q,
+            joint_q_err=joint_q_err,
+            target_mass_g=float(target_mass_g),
+            tolerance_g=float(tolerance_g),
+            target_scoop_index=int(target_scoop_index),
+            multi_scoop_k=int(multi_scoop_k),
+            bowl_mass_g=obs_bowl_mass_g,
+            last_scoop_delta_g=obs_last_delta_g,
+            stroke_index=int(stroke_index),
+            elapsed_s=float(elapsed_s),
+            abort_cause=abort_cause,
+        )
+
+        latency_s = max(0.0, float(self.dr_config.control_latency_ms)) * 1e-3
+        if latency_s <= 0.0:
+            return fresh
+
+        t_now = float(elapsed_s)
+        self._latency_buffer.append((t_now, fresh))
+        if len(self._latency_buffer) > self._max_latency_buffer:
+            self._latency_buffer = self._latency_buffer[-self._max_latency_buffer :]
+
+        has_older = any(t_i < t_now - 1e-9 for t_i, _ in self._latency_buffer)
+        if not has_older:
+            return fresh
+
+        target_t = t_now - latency_s
+        delayed: BeliefState | None = None
+        for t_i, b_i in self._latency_buffer:
+            if t_i <= target_t + 1e-9:
+                delayed = b_i
+            else:
+                break
+        if delayed is None:
+            delayed = self._latency_buffer[0][1]
+        return replace(
+            delayed,
+            target_mass_g=fresh.target_mass_g,
+            tolerance_g=fresh.tolerance_g,
+            target_scoop_index=fresh.target_scoop_index,
+            multi_scoop_k=fresh.multi_scoop_k,
+        )
+
+
 @dataclass(frozen=True)
 class StrokeResult:
     """Telemetry and updated BeliefState returned by execute_scoop_stroke / execute_shake_retry."""
@@ -409,14 +845,18 @@ class ScoopEnv:
         self,
         *,
         adapter: ObservationAdapter | None = None,
+        obs_adapter: ObservationAdapter | None = None,
+        dr_config: DomainRandomizationConfig | None = None,
         base_xml: Path | str = DEFAULT_BASE_XML,
         config_path: Path | str = DEFAULT_EXP_YAML,
         food_presets_path: Path = DEFAULT_FOOD_PRESETS_PATH,
         cache_dir: Path | str | None = None,
     ) -> None:
+        chosen_adapter = obs_adapter if obs_adapter is not None else adapter
         self._adapter: ObservationAdapter = (
-            adapter if adapter is not None else OracleBeliefAdapter()
+            chosen_adapter if chosen_adapter is not None else OracleBeliefAdapter()
         )
+        self._dr_config: DomainRandomizationConfig | None = dr_config
         self._base_xml = Path(base_xml)
         self._config_path = Path(config_path)
         self._food_presets_path = Path(food_presets_path)
@@ -457,6 +897,7 @@ class ScoopEnv:
         self._target_scoop_index: int = 0
         self._elapsed_s: float = 0.0
         self._bowl_mass_g: float = 0.0
+        self._bowl_tare_offset_g: float = 0.0
         self._last_scoop_delta_g: float | None = None
         self._abort_cause: AbortCause = AbortCause.NONE
         self._reflex_count: int = 0
@@ -619,6 +1060,27 @@ class ScoopEnv:
             )
 
         assert self._reflex is not None
+        assert self._cohesion is not None and self._preset is not None
+
+        # Apply Phase 2 food-physics domain randomization on reset when configured
+        if self._dr_config is not None and float(self._dr_config.physics_dr_scale) > 0.0:
+            scale = float(self._dr_config.physics_dr_scale)
+            dr_rng = np.random.default_rng([self._seed, int(self._dr_config.sensor_seed)])
+            coh_mult = 1.0 + float(dr_rng.uniform(-scale, scale))
+            adh_mult = 1.0 + float(dr_rng.uniform(-scale, scale))
+            fslide_mult = 1.0 + float(dr_rng.uniform(-scale, scale))
+            froll_mult = 1.0 + float(dr_rng.uniform(-scale, scale))
+            dr_preset = replace(
+                self._preset,
+                cohesion_jkr=max(0.0, self._preset.cohesion_jkr * coh_mult),
+                spoon_adhesion=max(0.0, self._preset.spoon_adhesion * adh_mult),
+                friction_slide=max(0.05, self._preset.friction_slide * fslide_mult),
+                friction_roll=max(0.01, self._preset.friction_roll * froll_mult),
+            )
+            self._cohesion.update_preset(dr_preset)
+        else:
+            self._cohesion.update_preset(self._preset)
+
         self._reflex.reset()
         self._adapter.reset()
 
@@ -629,6 +1091,7 @@ class ScoopEnv:
         self._abort_cause = AbortCause.NONE
         self._reflex_count = 0
         self._bowl_mass_g = self._measure_bowl_mass_g()
+        self._bowl_tare_offset_g = 0.0
 
         assert self._data is not None
         self._command_log = []
@@ -705,6 +1168,13 @@ class ScoopEnv:
                 in_bowl += 1
         return float(in_bowl * self._preset.mass_kg * 1000.0)
 
+    def _is_bowl_scale_enabled(self) -> bool:
+        if self._dr_config is not None:
+            return bool(self._dr_config.enable_bowl_scale)
+        if isinstance(self._adapter, RgbdBeliefAdapter):
+            return bool(self._adapter.dr_config.enable_bowl_scale)
+        return True
+
     def get_belief_state(self, *, capture_arm_clear: bool = True) -> BeliefState:
         """Build the code-enforced BeliefState via the configured ObservationAdapter."""
         self._require_reset()
@@ -715,6 +1185,13 @@ class ScoopEnv:
         pan_pose = (0.0, -0.34, z_floor, 0.0)
         q_act = self._get_active_q()
         q_err = np.abs(self._data.ctrl[:6] - q_act)
+
+        if self._is_bowl_scale_enabled():
+            reported_bowl_g: float | None = float(self._bowl_mass_g - self._bowl_tare_offset_g)
+            reported_delta_g: float | None = self._last_scoop_delta_g
+        else:
+            reported_bowl_g = None
+            reported_delta_g = None
 
         return self._adapter.observe(
             self._model,
@@ -732,12 +1209,110 @@ class ScoopEnv:
             tolerance_g=self._spec.tolerance_g,
             target_scoop_index=self._target_scoop_index,
             multi_scoop_k=self._spec.multi_scoop_k,
-            bowl_mass_g=self._bowl_mass_g,
-            last_scoop_delta_g=self._last_scoop_delta_g,
+            bowl_mass_g=reported_bowl_g,
+            last_scoop_delta_g=reported_delta_g,
             stroke_index=self._stroke_index,
             elapsed_s=self._elapsed_s,
             abort_cause=self._abort_cause,
         )
+
+    def clear_camera_view(self) -> BeliefState:
+        """Move arm to non-occluding clear-view hover pose and capture a fresh BeliefState."""
+        self._require_reset()
+        assert self._model is not None and self._data is not None
+
+        self._command_log.append({"name": "clear_camera_view", "kwargs": {}})
+        q_cur = self._get_active_q()
+        if float(np.max(np.abs(q_cur - SETTLE_CLEAR_Q))) > 0.02:
+            traj = QuinticTrajectory([q_cur, SETTLE_CLEAR_Q.copy()], [0.35])
+            _, _, _, dur_s, _, _, _, _, _ = self._run_trajectory_with_reflex(traj, ik_cond=1.0)
+            self._elapsed_s += dur_s
+        if isinstance(self._adapter, RgbdBeliefAdapter):
+            # Flush stale pre-move latency frames once settled at clear pose
+            self._adapter._latency_buffer.clear()
+        return self.get_belief_state(capture_arm_clear=True)
+
+    def inspect_spoon(self) -> dict[str, Any]:
+        """Position spoon under overhead_cam and return strictly observable visual inspection data."""
+        self._require_reset()
+        assert self._model is not None and self._data is not None
+        assert self._robot_config is not None
+
+        self._command_log.append({"name": "inspect_spoon", "kwargs": {}})
+        q_cur = self._get_active_q()
+        inspect_xyz = np.array([0.0, -0.22, 0.24], dtype=np.float64)
+        ik_res = solve_ik(
+            self._model,
+            inspect_xyz,
+            target_pitch=0.0,
+            target_roll=0.0,
+            q_init=q_cur,
+            config=self._robot_config,
+        )
+        q_target = ik_res.q if np.all(np.isfinite(ik_res.q)) else SETTLE_CLEAR_Q.copy()
+        ik_cond = float(ik_res.cond_num) if math.isfinite(ik_res.cond_num) else 1.0
+        traj = QuinticTrajectory([q_cur, q_target], [0.35])
+        abort_cause, _, _, dur_s, _, _, _, _, _ = self._run_trajectory_with_reflex(
+            traj, ik_cond=ik_cond
+        )
+        self._elapsed_s += dur_s
+        self._abort_cause = abort_cause
+
+        # Render overhead camera frame and compute strictly visual ROI summary
+        if isinstance(self._adapter, RgbdBeliefAdapter):
+            rgb, depth = self._adapter.render_rgbd(self._model, self._data)
+        else:
+            renderer = mujoco.Renderer(self._model, height=120, width=160)
+            try:
+                renderer.update_scene(self._data, camera="overhead_cam")
+                rgb = renderer.render().astype(np.float32) / 255.0
+                renderer.enable_depth_rendering()
+                try:
+                    depth = renderer.render().astype(np.float64)
+                finally:
+                    renderer.disable_depth_rendering()
+            finally:
+                renderer.close()
+
+        lum = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+        h, w = lum.shape
+        roi_lum = lum[h // 4 : 3 * h // 4, w // 4 : 3 * w // 4]
+        roi_depth = depth[h // 4 : 3 * h // 4, w // 4 : 3 * w // 4]
+        valid_d = np.isfinite(roi_depth) & (roi_depth > 0.02) & (roi_depth < 5.0)
+        mean_depth_m = float(np.mean(roi_depth[valid_d])) if np.any(valid_d) else None
+        dark_frac = float(np.mean(roi_lum < 0.35))
+        tip_pos = self._data.site_xpos[self._tip_id]
+
+        return {
+            "ok": abort_cause == AbortCause.NONE,
+            "abort_cause": abort_cause.value,
+            "spoon_in_view": bool(np.any(valid_d)),
+            "spoon_tip_pos_m": [float(tip_pos[0]), float(tip_pos[1]), float(tip_pos[2])],
+            "roi_mean_luminance": float(np.mean(roi_lum)),
+            "roi_dark_pixel_fraction": dark_frac,
+            "roi_mean_depth_m": mean_depth_m,
+            "elapsed_s": float(self._elapsed_s),
+        }
+
+    def tare_bowl_scale(self) -> dict[str, Any]:
+        """Zero the observable bowl load-cell offset for subsequent bowl_mass_g readings."""
+        self._require_reset()
+        self._command_log.append({"name": "tare_bowl_scale", "kwargs": {}})
+        if not self._is_bowl_scale_enabled():
+            return {
+                "ok": False,
+                "tared": False,
+                "error": "Bowl scale is disabled (enable_bowl_scale=False)",
+                "bowl_mass_g": None,
+            }
+        self._bowl_tare_offset_g = float(self._bowl_mass_g)
+        if isinstance(self._adapter, RgbdBeliefAdapter):
+            self._adapter._latency_buffer.clear()
+        return {
+            "ok": True,
+            "tared": True,
+            "bowl_mass_g": 0.0,
+        }
 
     def _sense_spoon_obstacle_contact(self) -> tuple[float, float, bool]:
         """Return (max_normal_force_n, max_normal_vel_mps, is_floor_only_contact)."""
@@ -1052,6 +1627,19 @@ class ScoopEnv:
         dt = float(self._model.opt.timestep)
         record_stride = max(1, int(round(1.0 / (15.0 * dt))))
         settle_steps = int(round(0.20 / dt))
+        latency_sample_step: int | None = None
+        if (
+            isinstance(self._adapter, RgbdBeliefAdapter)
+            and float(self._adapter.dr_config.control_latency_ms) > 0.0
+        ):
+            lat_steps = int(
+                math.ceil(float(self._adapter.dr_config.control_latency_ms) * 1e-3 / dt)
+            )
+            settle_steps = max(settle_steps, lat_steps + 1)
+            latency_sample_step = settle_steps - 1 - lat_steps
+
+        self._stroke_index += 1
+        self._abort_cause = abort_cause
         q_hold = self._data.ctrl[:6].copy()
         for step_idx in range(settle_steps):
             self._data.ctrl[:6] = q_hold
@@ -1061,6 +1649,12 @@ class ScoopEnv:
             self._rec_step_counter += 1
             if self._rec_step_counter % record_stride == 0 or step_idx == settle_steps - 1:
                 self._record_frame(t_stroke_start + dur_s, 0.0)
+            if latency_sample_step is not None and step_idx == latency_sample_step:
+                self._elapsed_s = t_stroke_start + dur_s
+                mid_bowl_g = self._measure_bowl_mass_g()
+                self._bowl_mass_g = mid_bowl_g
+                self._last_scoop_delta_g = mid_bowl_g - prev_bowl_g
+                self.get_belief_state(capture_arm_clear=not reflex_triggered)
         n_substeps += settle_steps
 
         if math.isfinite(peak_ik_cond):
@@ -1087,13 +1681,11 @@ class ScoopEnv:
             }
         )
 
-        self._stroke_index += 1
-        self._elapsed_s += dur_s
+        self._elapsed_s = t_stroke_start + dur_s
         new_bowl_g = self._measure_bowl_mass_g()
         delta_g = new_bowl_g - prev_bowl_g
         self._bowl_mass_g = new_bowl_g
         self._last_scoop_delta_g = delta_g
-        self._abort_cause = abort_cause
 
         belief = self.get_belief_state(capture_arm_clear=not reflex_triggered)
         return StrokeResult(
@@ -1108,7 +1700,7 @@ class ScoopEnv:
             peak_joint_err=peak_joint_err,
             peak_ik_cond=peak_ik_cond,
             mechanical_work_j=work_j,
-            telemetry={"bowl_delta_g": delta_g},
+            telemetry={"bowl_delta_g": belief.last_scoop_delta_g},
         )
 
     def execute_shake_retry(
@@ -1179,6 +1771,18 @@ class ScoopEnv:
         dt = float(self._model.opt.timestep)
         record_stride = max(1, int(round(1.0 / (15.0 * dt))))
         settle_steps = int(round(0.15 / dt))
+        latency_sample_step: int | None = None
+        if (
+            isinstance(self._adapter, RgbdBeliefAdapter)
+            and float(self._adapter.dr_config.control_latency_ms) > 0.0
+        ):
+            lat_steps = int(
+                math.ceil(float(self._adapter.dr_config.control_latency_ms) * 1e-3 / dt)
+            )
+            settle_steps = max(settle_steps, lat_steps + 1)
+            latency_sample_step = settle_steps - 1 - lat_steps
+
+        self._abort_cause = abort_cause
         q_hold = self._data.ctrl[:6].copy()
         for step_idx in range(settle_steps):
             self._data.ctrl[:6] = q_hold
@@ -1188,6 +1792,12 @@ class ScoopEnv:
             self._rec_step_counter += 1
             if self._rec_step_counter % record_stride == 0 or step_idx == settle_steps - 1:
                 self._record_frame(t_retry_start + dur_s, 0.0)
+            if latency_sample_step is not None and step_idx == latency_sample_step:
+                self._elapsed_s = t_retry_start + dur_s
+                mid_bowl_g = self._measure_bowl_mass_g()
+                self._bowl_mass_g = mid_bowl_g
+                self._last_scoop_delta_g = mid_bowl_g - prev_bowl_g
+                self.get_belief_state(capture_arm_clear=not reflex_triggered)
         n_substeps += settle_steps
 
         if math.isfinite(peak_ik_cond):
@@ -1196,12 +1806,11 @@ class ScoopEnv:
         self._rec_phase_times["shake"] = t_retry_start + 0.35 + 0.5 * shake_dur
         self._rec_phase_times["post_drop"] = t_retry_start + dur_s
 
-        self._elapsed_s += dur_s
+        self._elapsed_s = t_retry_start + dur_s
         new_bowl_g = self._measure_bowl_mass_g()
         delta_g = new_bowl_g - prev_bowl_g
         self._bowl_mass_g = new_bowl_g
         self._last_scoop_delta_g = delta_g
-        self._abort_cause = abort_cause
 
         belief = self.get_belief_state(capture_arm_clear=not reflex_triggered)
         return StrokeResult(
@@ -1216,7 +1825,7 @@ class ScoopEnv:
             peak_joint_err=peak_joint_err,
             peak_ik_cond=peak_ik_cond,
             mechanical_work_j=work_j,
-            telemetry={"bowl_delta_g": delta_g, "n_cycles": cycles},
+            telemetry={"bowl_delta_g": belief.last_scoop_delta_g, "n_cycles": cycles},
         )
 
     def snapshot(self) -> EnvSnapshot:
@@ -1225,7 +1834,7 @@ class ScoopEnv:
         assert self._data is not None and self._cohesion is not None
 
         adapter_cache: tuple[np.ndarray | None, np.ndarray | None] = (None, None)
-        if isinstance(self._adapter, OracleBeliefAdapter):
+        if isinstance(self._adapter, (OracleBeliefAdapter, RgbdBeliefAdapter)):
             adapter_cache = self._adapter.get_cache_state()
 
         return EnvSnapshot(
@@ -1242,6 +1851,7 @@ class ScoopEnv:
                 "target_scoop_index": self._target_scoop_index,
                 "elapsed_s": self._elapsed_s,
                 "bowl_mass_g": self._bowl_mass_g,
+                "bowl_tare_offset_g": self._bowl_tare_offset_g,
                 "last_scoop_delta_g": self._last_scoop_delta_g,
                 "abort_cause": self._abort_cause,
                 "reflex_count": self._reflex_count,
@@ -1272,11 +1882,12 @@ class ScoopEnv:
         self._target_scoop_index = int(c["target_scoop_index"])
         self._elapsed_s = float(c["elapsed_s"])
         self._bowl_mass_g = float(c["bowl_mass_g"])
+        self._bowl_tare_offset_g = float(c.get("bowl_tare_offset_g", 0.0))
         self._last_scoop_delta_g = c["last_scoop_delta_g"]
         self._abort_cause = c["abort_cause"]
         self._reflex_count = int(c["reflex_count"])
 
-        if isinstance(self._adapter, OracleBeliefAdapter):
+        if isinstance(self._adapter, (OracleBeliefAdapter, RgbdBeliefAdapter)):
             hm, mask = c.get("adapter_cache", (None, None))
             self._adapter.set_cache_state(hm, mask)
 

@@ -27,7 +27,12 @@ from typing import Any
 import yaml
 
 from scoop_sim.control import AbortCause
-from scoop_sim.env import ScoopEnv
+from scoop_sim.env import (
+    DomainRandomizationConfig,
+    ObservationAdapter,
+    RgbdBeliefAdapter,
+    ScoopEnv,
+)
 from scoop_sim.scenarios import DEFAULT_EXP_YAML, SIM_ROOT, ScenarioSpec, load_scenario
 from scoop_sim.tracing import (
     TraceManifest,
@@ -262,14 +267,13 @@ class ScoopToolkit:
         delta_g = res.telemetry.get("bowl_delta_g")
         if delta_g is None:
             delta_g = res.belief.last_scoop_delta_g
-        delta_val = float(delta_g) if delta_g is not None else 0.0
 
         target_mass_g = float(res.belief.target_mass_g)
         abort_cause = res.abort_cause
-        if abort_cause == AbortCause.NONE and (
-            delta_val < self._min_shake_delta_g or delta_val < 0.05 * target_mass_g
-        ):
-            abort_cause = AbortCause.STICKY_CLING_STALL
+        if abort_cause == AbortCause.NONE and delta_g is not None:
+            delta_val = float(delta_g)
+            if delta_val < self._min_shake_delta_g or delta_val < 0.05 * target_mass_g:
+                abort_cause = AbortCause.STICKY_CLING_STALL
 
         belief_dict = res.belief.to_json_dict()
         belief_dict["abort_cause"] = abort_cause.value
@@ -306,6 +310,26 @@ class ScoopToolkit:
             }
         )
 
+    def clear_camera_view(self) -> dict[str, Any]:
+        """Move gantry arm to a clear hover pose and capture a fresh unoccluded BeliefState."""
+        belief = self._env.clear_camera_view()
+        return _sanitize_json_value(
+            {
+                "ok": True,
+                "belief": belief.to_json_dict(),
+            }
+        )
+
+    def inspect_spoon(self) -> dict[str, Any]:
+        """Position spoon under overhead_cam and return observable visual inspection summary."""
+        summary = self._env.inspect_spoon()
+        return _sanitize_json_value(summary)
+
+    def tare_bowl_scale(self) -> dict[str, Any]:
+        """Zero the observable bowl load-cell offset for subsequent bowl_mass_g readings."""
+        res = self._env.tare_bowl_scale()
+        return _sanitize_json_value(res)
+
     def run_policy_tool(
         self,
         zone: str,
@@ -336,9 +360,9 @@ class ScoopToolkit:
         result = fn(**(kwargs or {}))
         return _sanitize_json_value(result)
 
-    def get_mcp_tool_schemas(self) -> list[dict[str, Any]]:
-        """Return unified JSON schemas for all 5 ScoopToolkit MCP tools."""
-        return [
+    def get_mcp_tool_schemas(self, include_phase2: bool = False) -> list[dict[str, Any]]:
+        """Return unified JSON schemas for ScoopToolkit MCP tools (5 Phase 1 + 3 optional Phase 2)."""
+        schemas: list[dict[str, Any]] = [
             {
                 "name": "get_belief_state",
                 "description": (
@@ -428,6 +452,48 @@ class ScoopToolkit:
                 },
             },
         ]
+        if include_phase2:
+            schemas.extend(
+                [
+                    {
+                        "name": "clear_camera_view",
+                        "description": (
+                            "Move the gantry arm to a non-occluding clear-view hover pose and "
+                            "capture a fresh BeliefState with capture_arm_clear=True."
+                        ),
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                        },
+                    },
+                    {
+                        "name": "inspect_spoon",
+                        "description": (
+                            "Position the spoon under overhead_cam and return observable visual "
+                            "inspection metrics (luminance, depth, and pose) without oracle state."
+                        ),
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                        },
+                    },
+                    {
+                        "name": "tare_bowl_scale",
+                        "description": (
+                            "Zero the observable bowl load-cell offset for subsequent bowl_mass_g "
+                            "readings (returns ok=False if enable_bowl_scale=False)."
+                        ),
+                        "inputSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": [],
+                        },
+                    },
+                ]
+            )
+        return schemas
 
 
 # ---------------------------------------------------------------------------
@@ -468,6 +534,8 @@ class PolicyHarness:
         llm_callback: Callable[[str, dict[str, Any], ScoopToolkit], Any] | None = None,
         objective_prompt_path: Path | str | None = None,
         config_path: Path | str = DEFAULT_EXP_YAML,
+        obs_adapter: ObservationAdapter | None = None,
+        dr_config: DomainRandomizationConfig | None = None,
     ) -> None:
         self._policy_root = Path(policy_root) if policy_root is not None else DEFAULT_POLICY_ROOT
         self._budget_path = Path(budget_path) if budget_path is not None else DEFAULT_BUDGET_PATH
@@ -480,6 +548,8 @@ class PolicyHarness:
         )
         self._config_path = Path(config_path)
         self._objective_prompt = self._objective_prompt_path.read_text(encoding="utf-8")
+        self._obs_adapter = obs_adapter
+        self._dr_config = dr_config
 
     def _load_router_select_action(self) -> Callable[[dict[str, Any]], dict[str, Any]]:
         router_path = self._policy_root / "core_tools" / "router.py"
@@ -503,6 +573,12 @@ class PolicyHarness:
             return toolkit.execute_shake_retry(**args)
         if tool == "safe_halt":
             return toolkit.safe_halt(str(args.get("reason", "router safe_halt")))
+        if tool == "clear_camera_view":
+            return toolkit.clear_camera_view()
+        if tool == "inspect_spoon":
+            return toolkit.inspect_spoon()
+        if tool == "tare_bowl_scale":
+            return toolkit.tare_bowl_scale()
         if tool == "run_policy_tool":
             return toolkit.run_policy_tool(
                 zone=str(args.get("zone", "core")),
@@ -519,7 +595,7 @@ class PolicyHarness:
         save_archival: bool = False,
     ) -> EpisodeResult:
         """Execute a single episode with 0-call fast-path first and guarded LLM escalation."""
-        env = ScoopEnv()
+        env = ScoopEnv(obs_adapter=self._obs_adapter, dr_config=self._dr_config)
         env.reset(spec, seed=seed)
         toolkit = ScoopToolkit(
             env,
@@ -627,6 +703,14 @@ class PolicyHarness:
             if toolkit.halted:
                 commands.append({"name": "safe_halt", "kwargs": {"reason": toolkit.halt_reason or ""}})
 
+            effective_dr = self._dr_config
+            if effective_dr is None and isinstance(self._obs_adapter, RgbdBeliefAdapter):
+                effective_dr = self._obs_adapter.dr_config
+            sensor_seed = effective_dr.sensor_seed if effective_dr is not None else None
+            control_latency_ms = (
+                float(effective_dr.control_latency_ms) if effective_dr is not None else 0.0
+            )
+
             manifest = TraceManifest(
                 sim_git_sha=str(getattr(env, "_sim_git_sha", "unknown")),
                 mjcf_hash=str(getattr(env, "_mjcf_hash", "unknown")),
@@ -635,6 +719,8 @@ class PolicyHarness:
                 scenario_id=spec.scenario_id,
                 scenario_spec=dataclasses.asdict(spec),
                 physics_seed=int(seed),
+                sensor_seed=sensor_seed,
+                control_latency_ms=control_latency_ms,
                 commands=commands,
                 llm_calls_per_scoop=llm_calls_per_scoop,
                 summary=metrics,
@@ -718,6 +804,12 @@ def run_mcp_stdio_server(scenario_path: Path | str, seed: int = 42) -> None:
             out = toolkit.execute_shake_retry(**args)
         elif name == "safe_halt":
             out = toolkit.safe_halt(str(args.get("reason", "")))
+        elif name == "clear_camera_view":
+            out = toolkit.clear_camera_view()
+        elif name == "inspect_spoon":
+            out = toolkit.inspect_spoon()
+        elif name == "tare_bowl_scale":
+            out = toolkit.tare_bowl_scale()
         elif name == "run_policy_tool":
             out = toolkit.run_policy_tool(
                 zone=str(args.get("zone", "core")),
