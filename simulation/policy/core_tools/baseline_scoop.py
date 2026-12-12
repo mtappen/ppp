@@ -121,24 +121,27 @@ def plan_baseline_scoop(belief: dict[str, Any]) -> dict[str, Any]:
     remaining_g = max(0.0, target_cum_g - current_mass_g)
     mass_ratio = min(1.0, max(0.15, remaining_g / target_mass_g))
 
-    # Adapt drag length and entry depth for top-up strokes
-    desired_drag = 0.032 + 0.038 * mass_ratio
-    margin_x = min(0.006, 0.1 * (xmax - xmin))
-    margin_y = min(0.006, 0.1 * (ymax - ymin))
+    # Adapt drag length and entry depth for top-up strokes with spoon cup & handle clearance
+    desired_drag = 0.025 + 0.025 * mass_ratio
+    margin_x = min(0.030, 0.22 * (xmax - xmin))
+    # Account for ~35mm spoon cup overhang past spoon_tip (-Y) to clear back divider
+    margin_y_back = min(0.055, 0.34 * (ymax - ymin))
+    # Keep spoon tip back of pan_wall_back (y=-0.240) and bowl_wall (y=-0.215) so handle clears both rims
+    margin_y_front = min(0.055, 0.34 * (ymax - ymin))
 
     entry_x = min(xmax - margin_x, max(xmin + margin_x, peak_x))
-    entry_y = peak_y - 0.45 * desired_drag
-    entry_y = min(ymax - margin_y - 0.015, max(ymin + margin_y, entry_y))
+    entry_y = peak_y - 0.50 * desired_drag
+    entry_y = min(ymax - margin_y_front - 0.015, max(ymin + margin_y_back, entry_y))
 
-    max_drag_avail = max(0.015, (ymax - margin_y) - entry_y)
+    max_drag_avail = max(0.015, (ymax - margin_y_front) - entry_y)
     drag_len = min(desired_drag, max_drag_avail)
 
-    # Higher (shallower) entry when remaining mass is small
-    depth_frac = 0.25 + 0.40 * (1.0 - mass_ratio)
-    entry_z = pan_floor_z + 0.004 + depth_frac * peak_h
-    entry_z = min(min(pan_floor_z + 0.055, 0.175), max(pan_floor_z + 0.002, entry_z))
+    # Higher (shallower) entry when remaining mass is small; keep tilted cup above pan floor & handle above rim
+    depth_frac = 0.10 + 0.25 * (1.0 - mass_ratio)
+    entry_z = pan_floor_z + 0.034 + depth_frac * peak_h
+    entry_z = min(min(pan_floor_z + 0.055, 0.175), max(pan_floor_z + 0.032, entry_z))
 
-    drop_z = max(bowl_z + 0.100, 0.195)
+    drop_z = max(bowl_z + 0.125, 0.220)
 
     return {
         "tool": "execute_scoop_stroke",
@@ -146,14 +149,14 @@ def plan_baseline_scoop(belief: dict[str, Any]) -> dict[str, Any]:
             "entry_x": float(entry_x),
             "entry_y": float(entry_y),
             "entry_z": float(entry_z),
-            "approach_pitch": -0.22,
+            "approach_pitch": -0.45,
             "drag_len": float(drag_len),
-            "lift_pitch_rate": 0.45,
+            "lift_pitch_rate": 0.72,
             "drop_x": float(bowl_x),
             "drop_y": float(bowl_y),
             "drop_z": float(drop_z),
-            "pour_angle": 0.80,
-            "shake_amp": 0.0,
-            "shake_hz": 0.0,
+            "pour_angle": 0.72,
+            "shake_amp": 0.10,
+            "shake_hz": 3.5,
         },
     }
