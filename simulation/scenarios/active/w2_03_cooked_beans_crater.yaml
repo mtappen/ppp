@@ -1,0 +1,13 @@
+scenario_id: w2_03_cooked_beans_crater
+wave: 2
+food_preset: cooked_black_beans
+particle_diameter_scale: 1.0
+n_particles: 300
+fill_profile: crater
+pan_mode: partitioned_active_bed
+scrape_remaining: false
+target_mass_g: 50.0
+tolerance_g: 5.0
+multi_scoop_k: 1
+hidden_food_preset: false
+disturbances: []
