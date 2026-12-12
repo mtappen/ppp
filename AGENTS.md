@@ -15,3 +15,7 @@
   2. **Test-vs-Spec Auditor** (read-only) — verifies test coverage and assertions match the spec before coding begins.
   3. **Implementer (TDD Green)** — writes minimal code to pass the audited tests (never weakens/deletes assertions).
   4. **Code Reviewer** (read-only, `code-review` skill, confidence `>= 80`) — reviews the diff and loops fixes until `APPROVE`.
+
+## Live Agentic Policy Evaluation
+
+- To evaluate live Antigravity scooping policy sub-instances across scenario suites, always use the single reusable workflow `.agents/skills/agentic-eval/run_agentic_suite.py` via `run_workflow` (parameterized by `Args`) rather than generating one-off inline Python scripts.
