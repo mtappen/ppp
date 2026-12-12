@@ -49,6 +49,21 @@ def main() -> None:
     p_suite.add_argument("--out", type=Path, default=Path("runs/suite"), help="Output directory for traces & summaries")
     p_suite.add_argument("--archive", action="store_true", help="Save Level 2 archive.npz + 10-tile contact_sheet.png")
 
+    p_eval = sub.add_parser("eval", help="Run CRN evaluation (and optional Champion-vs-Challenger worktree comparison)")
+    p_eval.add_argument("--suite", type=Path, required=True, help="Scenario YAML file or directory of scenario YAMLs")
+    p_eval.add_argument("--seeds", type=str, default="101,202,303", help="Comma-separated CRN physics seeds")
+    p_eval.add_argument("--champion-ref", type=str, default=None, help="Git ref for Champion baseline (isolated worktree)")
+    p_eval.add_argument("--challenger-ref", type=str, default="HEAD", help="Git ref for Challenger (or 'working-tree')")
+    p_eval.add_argument("--out", type=Path, default=Path("runs/eval"), help="Output directory for eval summaries & traces")
+    p_eval.add_argument(
+        "--branch-type",
+        type=str,
+        default="exploit",
+        choices=["exploit", "refactor", "explore"],
+        help="Branch type for promotion gate",
+    )
+    p_eval.add_argument("--archive", action="store_true", help="Save Level 2 archive.npz + 10-tile contact_sheet.png")
+
     args = parser.parse_args()
     if args.cmd != "viewer":
         os.environ.setdefault("MUJOCO_GL", "egl")
@@ -134,6 +149,86 @@ def main() -> None:
             )
         (out_dir / "suite_summary.json").write_text(
             json.dumps(results, indent=2, allow_nan=False),
+            encoding="utf-8",
+        )
+    elif args.cmd == "eval":
+        import dataclasses
+        import subprocess
+
+        from scoop_sim.eval import (
+            compute_contrastive_diffs,
+            compute_reanchor_hash,
+            decide_promotion,
+            run_ref_in_worktree,
+            run_suite_crn,
+        )
+        from scoop_sim.scenarios import SIM_ROOT
+
+        seeds = [int(s.strip()) for s in args.seeds.split(",") if s.strip()]
+        if not seeds:
+            parser.error("--seeds must contain at least one integer seed")
+
+        out_dir = Path(args.out)
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        try:
+            repo_root = Path(
+                subprocess.check_output(
+                    ["git", "rev-parse", "--show-toplevel"],
+                    cwd=SIM_ROOT,
+                    text=True,
+                    stderr=subprocess.DEVNULL,
+                ).strip()
+            )
+        except Exception:
+            repo_root = SIM_ROOT.parent
+
+        if args.challenger_ref == "working-tree":
+            challenger_evals = run_suite_crn(
+                args.suite,
+                seeds,
+                out_dir=out_dir / "challenger",
+                save_archival=bool(args.archive),
+            )
+        else:
+            challenger_evals = run_ref_in_worktree(
+                repo_root,
+                args.challenger_ref,
+                args.suite,
+                seeds,
+                out_dir / "challenger",
+                save_archival=bool(args.archive),
+            )
+
+        summary: dict[str, object] = {
+            "reanchor_hash": compute_reanchor_hash(repo_root),
+            "seeds": seeds,
+            "challenger_ref": args.challenger_ref,
+            "challenger": [ev.to_dict() for ev in challenger_evals],
+        }
+        if challenger_evals:
+            summary["contrastive_diffs"] = compute_contrastive_diffs(challenger_evals)
+
+        if args.champion_ref is not None:
+            champion_evals = run_ref_in_worktree(
+                repo_root,
+                args.champion_ref,
+                args.suite,
+                seeds,
+                out_dir / "champion",
+                save_archival=bool(args.archive),
+            )
+            decision = decide_promotion(
+                champion_evals,
+                challenger_evals,
+                branch_type=args.branch_type,
+            )
+            summary["champion_ref"] = args.champion_ref
+            summary["champion"] = [ev.to_dict() for ev in champion_evals]
+            summary["decision"] = dataclasses.asdict(decision)
+
+        (out_dir / "eval_summary.json").write_text(
+            json.dumps(summary, indent=2, allow_nan=False),
             encoding="utf-8",
         )
 
