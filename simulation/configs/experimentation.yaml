@@ -1,0 +1,48 @@
+# Default Experimentation & Safety Thresholds
+# Grounded in simulation/docs/experimentation_architecture.md (§4, §7.1)
+# and simulation/docs/experimentation_requirements.md (§6).
+
+reflex:
+  F_slam_max: 12.0          # N — hard rim/wall slam normal force threshold
+  F_slam_duration_s: 0.040  # s — sustained duration above F_slam_max to trigger FORCE_LIMIT (>= 2 ticks @ 50 Hz)
+  F_floor_max: 35.0         # N — max compliant low-velocity pan-floor scrape normal force
+  F_scrape_max: 4.0         # N — allowed light pan-floor scrape normal force
+  v_scrape_normal_max: 0.05 # m/s — max normal velocity for scrape exemption
+  e_max: 0.05               # rad or m — joint tracking error threshold for stall detection
+  stall_duration_s: 0.150   # s — sustained tracking error at >= forcerange_sat_ratio
+  forcerange_sat_ratio: 0.95 # fraction of model.actuator_forcerange
+  ik_cond_max: 50.0         # max Jacobian condition number before IK_SINGULARITY
+  z_clear_m: 0.185          # m — safe vertical hover clearance above pan/bowl rims
+
+class0:
+  mass_conservation_err_max: 0.01 # 1% max particle mass conservation error
+  max_particle_speed_mps: 10.0    # m/s — particle explosion ceiling
+  max_penetration_m: 0.005        # m (5 mm) — max contact penetration ceiling
+  T_max_single_s: 25.0            # s — hard episode timeout for single-scoop
+  T_max_per_scoop_s: 20.0         # s — hard per-scoop timeout for multi-scoop (T_max = 20.0 * K)
+  max_reflex_count: 2             # max Safe-Retract triggers per episode before Class 0 fail
+
+class1:
+  tolerance_g: 5.0          # g — default target weight tolerance |Δm| <= tolerance_g
+  S_max_g: 3.0              # g — max allowed spillage mass
+  C_max_ns: 2.5             # N*s — max non-scrape contact impulse
+
+feasibility:
+  KE_max: 1.0e-4            # J — post-settle kinetic energy stability ceiling
+  mass_sufficiency_ratio: 1.5 # reachable mass >= 1.5 * target_mass_g (unless scrape_remaining)
+
+crn:
+  crn_seeds_k3: [101, 202, 303]
+  crn_seeds_k7: [101, 202, 303, 404, 505, 606, 707]
+  non_inferiority_eps: 0.05 # 5% paired CRN mean non-inferiority margin
+  refactor_parity_tol: 0.02 # 2% pass-rate parity tolerance for Refactor/Distill branches
+
+budgets:
+  max_scratch_skills: 5          # max files allowed in policy/scratch_skills/
+  max_top_ups_per_scoop: 2       # max top-up strokes per target scoop
+  max_shakes_per_stroke: 2       # max execute_shake_retry calls per stroke
+  min_shake_delta_g: 2.0         # g — below this triggers STICKY_CLING_STALL
+  max_quarantine_per_wave: 1     # max provisionally quarantined scenarios per wave
+  calibration_wave_cadence: 3    # human spot-check / archive sweep every N waves
+  max_tokens_per_wave: 500000    # per-wave LLM token budget ceiling
+  max_wall_clock_s_per_wave: 3600 # s (1 hour) — per-wave wall-clock ceiling

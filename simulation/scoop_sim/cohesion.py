@@ -63,13 +63,31 @@ class FoodPreset:
         return 1.5 * math.pi * dg_sim * r_star
 
 
+DEFAULT_FOOD_PRESETS_PATH = Path(__file__).resolve().parent.parent / "configs" / "food_presets.yaml"
+
+
 def load_food_preset(
     preset_name: str,
-    config_path: Path = Path("configs/food_presets.yaml"),
+    config_path: Path = DEFAULT_FOOD_PRESETS_PATH,
     overrides: dict[str, float] | None = None,
+    particle_diameter_scale: float = 1.0,
 ) -> FoodPreset:
-    """Load a named food preset from YAML with optional live/CLI overrides."""
-    raw = yaml.safe_load(config_path.read_text())["presets"]
+    """Load a named food preset from YAML with optional live/CLI overrides.
+
+    Args:
+        preset_name: Name of the preset in ``food_presets.yaml``.
+        config_path: Path to the presets YAML file (defaults to package-relative config).
+        overrides: Optional mapping of raw YAML field overrides.
+        particle_diameter_scale: Positive linear scale factor ``s`` applied to
+            ``semi_axes_m`` (by ``s``) and ``mass_kg`` (by ``s ** 3``), preserving
+            particle density and quadratic Bond-number scaling.
+    """
+    if not math.isfinite(particle_diameter_scale) or particle_diameter_scale <= 0.0:
+        raise ValueError(
+            f"particle_diameter_scale must be finite and > 0, got {particle_diameter_scale!r}"
+        )
+
+    raw = yaml.safe_load(Path(config_path).read_text(encoding="utf-8"))["presets"]
     if preset_name not in raw:
         raise KeyError(f"Unknown food preset {preset_name!r}. Available: {list(raw.keys())}")
     cfg = dict(raw[preset_name])
@@ -78,13 +96,14 @@ def load_food_preset(
             if v is not None:
                 cfg[k] = v
 
+    s = float(particle_diameter_scale)
     axes = cfg["semi_axes_mm"]
     return FoodPreset(
         name=preset_name,
         description=str(cfg.get("description", "")),
-        semi_axes_m=(axes[0] * 1e-3, axes[1] * 1e-3, axes[2] * 1e-3),
+        semi_axes_m=(axes[0] * 1e-3 * s, axes[1] * 1e-3 * s, axes[2] * 1e-3 * s),
         real_radius_m=float(cfg["real_radius_mm"]) * 1e-3,
-        mass_kg=float(cfg["mass_g"]) * 1e-3,
+        mass_kg=float(cfg["mass_g"]) * 1e-3 * (s**3),
         rgba_range=(float(cfg["rgba_range"][0]), float(cfg["rgba_range"][1])),
         cohesion_jkr=float(cfg["cohesion_jkr"]),
         spoon_adhesion=float(cfg["spoon_adhesion"]),
@@ -151,6 +170,30 @@ class CohesiveDEMKernel:
 
     def reset(self) -> None:
         self.active_bonds.clear()
+
+    def get_bond_state(self) -> np.ndarray:
+        """Return deterministically sorted (N, 2) int32 array of active (gid1, gid2) bond pairs."""
+        if not self.active_bonds:
+            return np.empty((0, 2), dtype=np.int32)
+        sorted_pairs = sorted(self.active_bonds)
+        return np.asarray(sorted_pairs, dtype=np.int32)
+
+    def set_bond_state(self, state: np.ndarray) -> None:
+        """Restore active_bonds from a (N, 2) integer array of (gid1, gid2) bond pairs."""
+        arr = np.asarray(state)
+        if arr.ndim != 2 or arr.shape[1] != 2:
+            raise ValueError(f"bond state must have shape (N, 2), got {arr.shape}")
+        if arr.shape[0] == 0:
+            self.active_bonds.clear()
+            return
+        if not np.issubdtype(arr.dtype, np.integer):
+            raise ValueError(f"bond state must have integer dtype, got {arr.dtype}")
+        restored: set[tuple[int, int]] = set()
+        for row in arr:
+            g1 = int(row[0])
+            g2 = int(row[1])
+            restored.add((g1, g2) if g1 <= g2 else (g2, g1))
+        self.active_bonds = restored
 
     def apply(self, data: mujoco.MjData) -> int:
         """Compute and write cohesive forces into data.xfrc_applied for current substep.

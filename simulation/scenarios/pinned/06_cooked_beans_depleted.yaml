@@ -1,0 +1,13 @@
+scenario_id: "06_cooked_beans_depleted"
+wave: 1
+food_preset: "cooked_black_beans"
+particle_diameter_scale: 1.0
+n_particles: 220
+fill_profile: "depleted"
+pan_mode: "partitioned_active_bed"
+scrape_remaining: true
+target_mass_g: 50.0
+tolerance_g: 5.0
+multi_scoop_k: 1
+hidden_food_preset: false
+disturbances: []

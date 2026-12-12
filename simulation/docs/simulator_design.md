@@ -157,7 +157,7 @@ All controllers run through one canonical `ScoopEnv(gymnasium.Env)` using **SI u
 
 ### 6.1 Observation Channels (Low-Cost Hardware Realistic)
 To stay faithful to an ultra-low-cost BOM, policy observations are strictly separated from oracle/debug state:
-- **Primary External Sensor — Fixed Overhead Camera (`overhead_cam`)**: Mounted on the gantry frame with a field of view spanning `Quarter_Hotel_Pan`, `Table_Bowl`, **and the surrounding `Worktable` surface**. Supports:
+- **Primary External Sensor — Fixed Overhead RGB-D Camera (`overhead_cam`)**: Mounted on the gantry frame with a field of view spanning `Quarter_Hotel_Pan`, `Table_Bowl`, **and the surrounding `Worktable` surface**. Provides synchronized RGB and depth (RGB-D) sensing—in Phase 2 simulated via `RgbdBeliefAdapter` with realistic depth degradations including stainless-steel specular/multipath depth holes, dark-albedo / black-bean IR absorption dropouts (reflected in `pan_valid_mask` with `NaN` in `pan_heightmap_m`), Gaussian depth noise, lighting/exposure jitter, and camera extrinsic jitter. Supports:
   1. **Pile & Depletion Tracking**: Estimating remaining food height/distribution inside the hotel pan.
   2. **Container & Spoon Localization**: Visual verification of pan/bowl pose and drift relative to the gantry.
   3. **Worktable / Ground Waste & Spillage Detection**: Detecting dropped beans, rice grains, or clumps on the worktable surface (outside both containers) via background subtraction / ROI segmentation so policies and the Hydrogen agent can directly observe waste without relying on oracle state.

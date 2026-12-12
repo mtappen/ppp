@@ -1,0 +1,13 @@
+scenario_id: w2_04_cooked_beans_corner_bl
+wave: 2
+food_preset: cooked_black_beans
+particle_diameter_scale: 1.0
+n_particles: 320
+fill_profile: corner_back_left
+pan_mode: partitioned_active_bed
+scrape_remaining: false
+target_mass_g: 50.0
+tolerance_g: 5.0
+multi_scoop_k: 1
+hidden_food_preset: false
+disturbances: []
