@@ -1168,38 +1168,6 @@
       "owner": "F109"
     },
     {
-      "name": "d162",
-      "expression": "-(arm_wrist_z - 22.5 mm)",
-      "unit": "mm",
-      "value": -377.5,
-      "comment": "Plane_Z_WristTop distance",
-      "owner": "F110"
-    },
-    {
-      "name": "d163",
-      "expression": "60 mm",
-      "unit": "mm",
-      "value": 60.0,
-      "comment": "WristReferenceBody length",
-      "owner": "F111"
-    },
-    {
-      "name": "d164",
-      "expression": "44 mm",
-      "unit": "mm",
-      "value": 44.0,
-      "comment": "WristReferenceBody width",
-      "owner": "F111"
-    },
-    {
-      "name": "d165",
-      "expression": "-45 mm",
-      "unit": "mm",
-      "value": -45.0,
-      "comment": "WristReferenceBody height",
-      "owner": "F111"
-    },
-    {
       "name": "d169",
       "expression": "arm_tube_od + 0.2 mm",
       "unit": "mm",
@@ -7501,11 +7469,6 @@
       "created_by": "F185"
     },
     {
-      "uid": "C23",
-      "name": "Wrist_Reference",
-      "created_by": "F186"
-    },
-    {
       "uid": "C24",
       "name": "Rear_Dovetail_Cap",
       "created_by": "F187"
@@ -7714,12 +7677,6 @@
       "number": 1
     },
     {
-      "uid": "O23",
-      "component": "C23",
-      "parent": "C39",
-      "number": 1
-    },
-    {
       "uid": "O24",
       "component": "C24",
       "parent": "C28",
@@ -7763,8 +7720,9 @@
     {
       "uid": "O30",
       "component": "C30",
-      "parent": "C25",
-      "number": 1
+      "parent": "C1",
+      "number": 1,
+      "grounded": true
     },
     {
       "uid": "O31",
@@ -17392,33 +17350,6 @@
       ]
     },
     {
-      "uid": "F110",
-      "name": "Plane_Z_WristTop",
-      "component": "C1",
-      "visible": false,
-      "type": "construction_plane",
-      "definition": {
-        "type": "offset",
-        "plane": "xy",
-        "distance": "d162"
-      }
-    },
-    {
-      "uid": "F111",
-      "name": "WristReferenceBody",
-      "component": "C1",
-      "type": "box",
-      "plane": "F110",
-      "corner": [
-        -30.0,
-        -22.0
-      ],
-      "length": "d163",
-      "width": "d164",
-      "height": "d165",
-      "operation": "new_body"
-    },
-    {
       "uid": "F113",
       "name": "ArmClampBore",
       "component": "C1",
@@ -19641,15 +19572,6 @@
       "type": "component_from_bodies",
       "bodies": [
         "F109.b0"
-      ]
-    },
-    {
-      "uid": "F186",
-      "name": "ComponentFromBodies22",
-      "component": "C1",
-      "type": "component_from_bodies",
-      "bodies": [
-        "F111.b0"
       ]
     },
     {
@@ -23794,6 +23716,35 @@
         "rb": "twist_z_pinion"
       },
       "offset": "d812"
+    },
+    {
+      "uid": "F424",
+      "name": "Shoulder_To_Carriage",
+      "component": "C1",
+      "type": "as_built_joint",
+      "kind": "rigid",
+      "a": "O26/O27",
+      "b": "O25",
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
     }
   ],
   "bodies": [
@@ -23915,12 +23866,6 @@
       "name": "Carriage_Chassis",
       "material": "pla",
       "print_bed_face": "F109:bottom"
-    },
-    {
-      "uid": "F111.b0",
-      "name": "Wrist_Reference",
-      "material": "pla",
-      "transparent": true
     },
     {
       "uid": "F141.b0",
@@ -24121,7 +24066,7 @@
   ],
   "statistics": {
     "created": "2026-12-06T23:53:53Z",
-    "last_saved": "2026-12-12T06:41:43Z",
+    "last_saved": "2026-12-12T23:01:01Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },
