@@ -1137,17 +1137,17 @@
     },
     {
       "name": "d156",
-      "expression": "arm_tube_od + 12 mm",
+      "expression": "33.5 mm",
       "unit": "mm",
-      "value": 42.0,
+      "value": 33.5,
       "comment": "ArmClampCollarBody diameter",
       "owner": "F107"
     },
     {
       "name": "d157",
-      "expression": "-40 mm",
+      "expression": "-twist_gear_gap",
       "unit": "mm",
-      "value": -40.0,
+      "value": -1.0,
       "comment": "ArmClampCollarBody height",
       "owner": "F107"
     },
@@ -1200,30 +1200,6 @@
       "owner": "F111"
     },
     {
-      "name": "d166",
-      "expression": "20 mm",
-      "unit": "mm",
-      "value": 20.0,
-      "comment": "ArmClampEarBoss length",
-      "owner": "F112"
-    },
-    {
-      "name": "d167",
-      "expression": "14 mm",
-      "unit": "mm",
-      "value": 14.0,
-      "comment": "ArmClampEarBoss width",
-      "owner": "F112"
-    },
-    {
-      "name": "d168",
-      "expression": "-40 mm",
-      "unit": "mm",
-      "value": -40.0,
-      "comment": "ArmClampEarBoss height",
-      "owner": "F112"
-    },
-    {
       "name": "d169",
       "expression": "arm_tube_od + 0.2 mm",
       "unit": "mm",
@@ -1238,62 +1214,6 @@
       "value": -42.0,
       "comment": "ArmClampBore height",
       "owner": "F113"
-    },
-    {
-      "name": "d171",
-      "expression": "2 mm",
-      "unit": "mm",
-      "value": 2.0,
-      "comment": "ArmClampSplitSlot length",
-      "owner": "F114"
-    },
-    {
-      "name": "d172",
-      "expression": "18 mm",
-      "unit": "mm",
-      "value": 18.0,
-      "comment": "ArmClampSplitSlot width",
-      "owner": "F114"
-    },
-    {
-      "name": "d173",
-      "expression": "-42 mm",
-      "unit": "mm",
-      "value": -42.0,
-      "comment": "ArmClampSplitSlot height",
-      "owner": "F114"
-    },
-    {
-      "name": "d174",
-      "expression": "4.3 mm",
-      "unit": "mm",
-      "value": 4.3,
-      "comment": "ArmClampPinchTop diameter",
-      "owner": "F115"
-    },
-    {
-      "name": "d175",
-      "expression": "24 mm",
-      "unit": "mm",
-      "value": 24.0,
-      "comment": "ArmClampPinchTop height",
-      "owner": "F115"
-    },
-    {
-      "name": "d176",
-      "expression": "4.3 mm",
-      "unit": "mm",
-      "value": 4.3,
-      "comment": "ArmClampPinchBot diameter",
-      "owner": "F116"
-    },
-    {
-      "name": "d177",
-      "expression": "24 mm",
-      "unit": "mm",
-      "value": 24.0,
-      "comment": "ArmClampPinchBot height",
-      "owner": "F116"
     },
     {
       "name": "d178",
@@ -1313,9 +1233,9 @@
     },
     {
       "name": "d180",
-      "expression": "50 mm",
+      "expression": "46 mm",
       "unit": "mm",
-      "value": 50.0,
+      "value": 46.0,
       "comment": "ArmCrossPinHole height",
       "owner": "F118"
     },
@@ -6080,6 +6000,1394 @@
       "value": -4.0,
       "comment": "Screw_X_Center_Head height",
       "owner": "F354"
+    },
+    {
+      "name": "twist_z_top",
+      "expression": "-60 mm",
+      "unit": "mm",
+      "value": -60.0,
+      "comment": "Top Z of twist housing (clears bull gear & layshaft)"
+    },
+    {
+      "name": "twist_z_bot",
+      "expression": "-104 mm",
+      "unit": "mm",
+      "value": -104.0,
+      "comment": "Bottom Z of side-plate arm leg & bearing block"
+    },
+    {
+      "name": "twist_y_front",
+      "expression": "-26 mm",
+      "unit": "mm",
+      "value": -26.0,
+      "comment": "Front Y face of side-plate arm leg"
+    },
+    {
+      "name": "twist_y_dt_end",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "Rear blind end of side-plate dovetail slots"
+    },
+    {
+      "name": "twist_y_block_rear",
+      "expression": "25 mm",
+      "unit": "mm",
+      "value": 25.0,
+      "comment": "Bearing block rear Y face (3.9 mm wall behind 6806-2RS)"
+    },
+    {
+      "name": "twist_m3_clr_d",
+      "expression": "3.4 mm",
+      "unit": "mm",
+      "value": 3.4,
+      "comment": "M3 clearance slot width for twist motor mount"
+    },
+    {
+      "name": "twist_m3_cbore_d",
+      "expression": "6.2 mm",
+      "unit": "mm",
+      "value": 6.2,
+      "comment": "M3 SHCS counterbore slot width (5.5 mm head + clearance)"
+    },
+    {
+      "name": "twist_m3_cbore_depth",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "value": 3.2,
+      "comment": "M3 SHCS sub-flush counterbore depth"
+    },
+    {
+      "name": "b6806_id",
+      "expression": "30 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "6806-2RS bearing ID (matches 30 mm OD arm tube)"
+    },
+    {
+      "name": "b6806_od",
+      "expression": "42 mm",
+      "unit": "mm",
+      "value": 42.0,
+      "comment": "6806-2RS bearing OD"
+    },
+    {
+      "name": "b6806_w",
+      "expression": "7 mm",
+      "unit": "mm",
+      "value": 7.0,
+      "comment": "6806-2RS bearing width"
+    },
+    {
+      "name": "b6806_pocket_d",
+      "expression": "b6806_od + fit_bearing",
+      "unit": "mm",
+      "value": 42.2,
+      "comment": "6806-2RS printed bearing pocket diameter"
+    },
+    {
+      "name": "b6806_shoulder_d",
+      "expression": "39 mm",
+      "unit": "mm",
+      "value": 39.0,
+      "comment": "Internal outer-race seat bore (contacts steel outer race only)"
+    },
+    {
+      "name": "twist_collar_recess_h",
+      "expression": "6 mm",
+      "unit": "mm",
+      "value": 6.0,
+      "comment": "Top recess above upper 6806-2RS for retaining collar"
+    },
+    {
+      "name": "twist_gear_m",
+      "expression": "1.25 mm",
+      "unit": "mm",
+      "value": 1.25,
+      "comment": "Twist spur gear module (compact printed spur)"
+    },
+    {
+      "name": "twist_z_pinion",
+      "expression": "14",
+      "unit": "",
+      "value": 14.0,
+      "comment": "Twist motor pinion teeth (14T)",
+      "type": "integer"
+    },
+    {
+      "name": "twist_z_gear",
+      "expression": "56",
+      "unit": "",
+      "value": 56.0,
+      "comment": "Twist arm driven gear teeth (56T, 4:1 ratio)",
+      "type": "integer"
+    },
+    {
+      "name": "twist_cd",
+      "expression": "twist_gear_m * (twist_z_pinion + twist_z_gear) / 2",
+      "unit": "mm",
+      "value": 43.75,
+      "comment": "Twist gear center distance (43.75 mm)"
+    },
+    {
+      "name": "twist_gear_w",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "Twist gear face width"
+    },
+    {
+      "name": "twist_gear_gap",
+      "expression": "1 mm",
+      "unit": "mm",
+      "value": 1.0,
+      "comment": "Axial air gap above and below 56T gear"
+    },
+    {
+      "name": "twist_gear_backlash",
+      "expression": "0.2 mm",
+      "unit": "mm",
+      "value": 0.2,
+      "comment": "Printed twist spur gear backlash"
+    },
+    {
+      "name": "twist_nema_len",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Twist NEMA 17 body length (23-40 mm fits)"
+    },
+    {
+      "name": "servo42d_len",
+      "expression": "16.5 mm",
+      "unit": "mm",
+      "value": 16.5,
+      "comment": "MKS SERVO42D CAN housing length"
+    },
+    {
+      "name": "twist_nema_pilot_d",
+      "expression": "22.5 mm",
+      "unit": "mm",
+      "value": 22.5,
+      "comment": "Twist motor pilot clearance slot width"
+    },
+    {
+      "name": "twist_nema_slot_half",
+      "expression": "1.2 mm",
+      "unit": "mm",
+      "value": 1.2,
+      "comment": "Twist NEMA 17 backlash adjustment slot half-travel along Y"
+    },
+    {
+      "name": "twist_motor_plate_t",
+      "expression": "7 mm",
+      "unit": "mm",
+      "value": 7.0,
+      "comment": "Twist motor mounting plate thickness"
+    },
+    {
+      "name": "twist_z_gear_top",
+      "expression": "twist_z_bot - twist_gear_gap",
+      "unit": "mm",
+      "value": -105.0,
+      "comment": "Top Z of twist gear pair (-105 mm)"
+    },
+    {
+      "name": "twist_z_gear_bot",
+      "expression": "twist_z_gear_top - twist_gear_w",
+      "unit": "mm",
+      "value": -115.0,
+      "comment": "Bottom Z of twist gear pair (-115 mm)"
+    },
+    {
+      "name": "twist_z_plate_top",
+      "expression": "twist_z_gear_bot - twist_gear_gap",
+      "unit": "mm",
+      "value": -116.0,
+      "comment": "Top Z of twist motor mounting plate (-116 mm)"
+    },
+    {
+      "name": "twist_z_motor_face",
+      "expression": "twist_z_plate_top - twist_motor_plate_t",
+      "unit": "mm",
+      "value": -123.0,
+      "comment": "Bottom Z of twist motor mounting plate / NEMA 17 faceplate (-123 mm)"
+    },
+    {
+      "name": "twist_z_ubear_bot",
+      "expression": "twist_z_top - twist_collar_recess_h - b6806_w",
+      "unit": "mm",
+      "value": -73.0,
+      "comment": "Bottom seat Z of upper 6806-2RS bearing (-73 mm)"
+    },
+    {
+      "name": "twist_z_hub_bot",
+      "expression": "-135 mm",
+      "unit": "mm",
+      "value": -135.0,
+      "comment": "Bottom Z of dual-M4 thru-bolt gear hub (-135 mm)"
+    },
+    {
+      "name": "twist_cheek_x_in",
+      "expression": "19 mm",
+      "unit": "mm",
+      "value": 19.0,
+      "comment": "Inner X of twin rear side cheeks (clears M3 counterbores & pinion)"
+    },
+    {
+      "name": "twist_cheek_x_out",
+      "expression": "x_plate_in - 0.3 mm",
+      "unit": "mm",
+      "value": 23.7,
+      "comment": "Outer X of rear cheeks/plate (0.3 mm slide-in clearance to side plates)"
+    },
+    {
+      "name": "twist_cheek_drop_y",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "Front Y of cheek drop-down legs (clears 56T gear OD=72.5 mm)"
+    },
+    {
+      "name": "twist_y_plate_front",
+      "expression": "21.5 mm",
+      "unit": "mm",
+      "value": 21.5,
+      "comment": "Front Y edge of motor mounting plate (clears Ø39 mm hub)"
+    },
+    {
+      "name": "twist_y_rear_wall_in",
+      "expression": "twist_cd + nema_pcd / 2 + twist_nema_slot_half + twist_m3_cbore_d / 2 + 1.2 mm",
+      "unit": "mm",
+      "value": 64.75,
+      "comment": "Inner Y of rear stiffener wall (64.75 mm)"
+    },
+    {
+      "name": "twist_rear_wall_t",
+      "expression": "6 mm",
+      "unit": "mm",
+      "value": 6.0,
+      "comment": "Rear stiffener wall thickness"
+    },
+    {
+      "name": "d683",
+      "expression": "-twist_cheek_x_out",
+      "unit": "mm",
+      "value": -23.7,
+      "comment": "BearingBlockRearWrap x",
+      "owner": "F359"
+    },
+    {
+      "name": "d684",
+      "expression": "2 * twist_cheek_x_out",
+      "unit": "mm",
+      "value": 47.4,
+      "comment": "BearingBlockRearWrap length",
+      "owner": "F359"
+    },
+    {
+      "name": "d685",
+      "expression": "twist_y_block_rear - twist_y_dt_end",
+      "unit": "mm",
+      "value": 5.0,
+      "comment": "BearingBlockRearWrap width",
+      "owner": "F359"
+    },
+    {
+      "name": "d686",
+      "expression": "twist_z_top - twist_z_bot",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "BearingBlockRearWrap height",
+      "owner": "F359"
+    },
+    {
+      "name": "d687",
+      "expression": "twist_z_top - twist_z_bot",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "BearingCenterBore height",
+      "owner": "F360"
+    },
+    {
+      "name": "d688",
+      "expression": "-(twist_collar_recess_h + b6806_w)",
+      "unit": "mm",
+      "value": -13.0,
+      "comment": "UpperBearingPocket height",
+      "owner": "F361"
+    },
+    {
+      "name": "d689",
+      "expression": "-7 mm",
+      "unit": "mm",
+      "value": -7.0,
+      "comment": "CollarAccessNotch x",
+      "owner": "F363"
+    },
+    {
+      "name": "d690",
+      "expression": "twist_y_front - 1 mm",
+      "unit": "mm",
+      "value": -27.0,
+      "comment": "CollarAccessNotch y",
+      "owner": "F363"
+    },
+    {
+      "name": "d691",
+      "expression": "14 mm",
+      "unit": "mm",
+      "value": 14.0,
+      "comment": "CollarAccessNotch length",
+      "owner": "F363"
+    },
+    {
+      "name": "d692",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "CollarAccessNotch width",
+      "owner": "F363"
+    },
+    {
+      "name": "d693",
+      "expression": "-twist_collar_recess_h",
+      "unit": "mm",
+      "value": -6.0,
+      "comment": "CollarAccessNotch height",
+      "owner": "F363"
+    },
+    {
+      "name": "d694",
+      "expression": "twist_cheek_x_out - twist_cheek_x_in",
+      "unit": "mm",
+      "value": 4.699999999999999,
+      "comment": "RearCheekUpperR length",
+      "owner": "F364"
+    },
+    {
+      "name": "d695",
+      "expression": "twist_y_rear_wall_in + twist_rear_wall_t - twist_y_block_rear",
+      "unit": "mm",
+      "value": 45.75,
+      "comment": "RearCheekUpperR width",
+      "owner": "F364"
+    },
+    {
+      "name": "d696",
+      "expression": "twist_z_top - twist_z_bot",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "RearCheekUpperR height",
+      "owner": "F364"
+    },
+    {
+      "name": "d697",
+      "expression": "-twist_cheek_x_out",
+      "unit": "mm",
+      "value": -23.7,
+      "comment": "RearCheekUpperL x",
+      "owner": "F365"
+    },
+    {
+      "name": "d698",
+      "expression": "twist_cheek_x_out - twist_cheek_x_in",
+      "unit": "mm",
+      "value": 4.699999999999999,
+      "comment": "RearCheekUpperL length",
+      "owner": "F365"
+    },
+    {
+      "name": "d699",
+      "expression": "twist_y_rear_wall_in + twist_rear_wall_t - twist_y_block_rear",
+      "unit": "mm",
+      "value": 45.75,
+      "comment": "RearCheekUpperL width",
+      "owner": "F365"
+    },
+    {
+      "name": "d700",
+      "expression": "twist_z_top - twist_z_bot",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "RearCheekUpperL height",
+      "owner": "F365"
+    },
+    {
+      "name": "d701",
+      "expression": "twist_cheek_x_out - twist_cheek_x_in",
+      "unit": "mm",
+      "value": 4.699999999999999,
+      "comment": "RearCheekDropR length",
+      "owner": "F366"
+    },
+    {
+      "name": "d702",
+      "expression": "twist_y_rear_wall_in + twist_rear_wall_t - twist_cheek_drop_y",
+      "unit": "mm",
+      "value": 34.75,
+      "comment": "RearCheekDropR width",
+      "owner": "F366"
+    },
+    {
+      "name": "d703",
+      "expression": "twist_z_bot - twist_z_motor_face",
+      "unit": "mm",
+      "value": 19.0,
+      "comment": "RearCheekDropR height",
+      "owner": "F366"
+    },
+    {
+      "name": "d704",
+      "expression": "-twist_cheek_x_out",
+      "unit": "mm",
+      "value": -23.7,
+      "comment": "RearCheekDropL x",
+      "owner": "F367"
+    },
+    {
+      "name": "d705",
+      "expression": "twist_cheek_x_out - twist_cheek_x_in",
+      "unit": "mm",
+      "value": 4.699999999999999,
+      "comment": "RearCheekDropL length",
+      "owner": "F367"
+    },
+    {
+      "name": "d706",
+      "expression": "twist_y_rear_wall_in + twist_rear_wall_t - twist_cheek_drop_y",
+      "unit": "mm",
+      "value": 34.75,
+      "comment": "RearCheekDropL width",
+      "owner": "F367"
+    },
+    {
+      "name": "d707",
+      "expression": "twist_z_bot - twist_z_motor_face",
+      "unit": "mm",
+      "value": 19.0,
+      "comment": "RearCheekDropL height",
+      "owner": "F367"
+    },
+    {
+      "name": "d708",
+      "expression": "-twist_cheek_x_out",
+      "unit": "mm",
+      "value": -23.7,
+      "comment": "RearStiffenerWall x",
+      "owner": "F368"
+    },
+    {
+      "name": "d709",
+      "expression": "2 * twist_cheek_x_out",
+      "unit": "mm",
+      "value": 47.4,
+      "comment": "RearStiffenerWall length",
+      "owner": "F368"
+    },
+    {
+      "name": "d710",
+      "expression": "twist_z_top - twist_z_motor_face",
+      "unit": "mm",
+      "value": 63.0,
+      "comment": "RearStiffenerWall height",
+      "owner": "F368"
+    },
+    {
+      "name": "d711",
+      "expression": "-twist_cheek_x_out",
+      "unit": "mm",
+      "value": -23.7,
+      "comment": "MotorMountPlate x",
+      "owner": "F369"
+    },
+    {
+      "name": "d712",
+      "expression": "2 * twist_cheek_x_out",
+      "unit": "mm",
+      "value": 47.4,
+      "comment": "MotorMountPlate length",
+      "owner": "F369"
+    },
+    {
+      "name": "d713",
+      "expression": "twist_y_rear_wall_in + twist_rear_wall_t - twist_y_plate_front",
+      "unit": "mm",
+      "value": 49.25,
+      "comment": "MotorMountPlate width",
+      "owner": "F369"
+    },
+    {
+      "name": "d714",
+      "expression": "twist_cd - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 42.55,
+      "comment": "TwistNemaThroughSlotsSketch p5 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d715",
+      "expression": "twist_cd + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 44.95,
+      "comment": "TwistNemaThroughSlotsSketch p6 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d716",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaThroughSlotsSketch p17 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d717",
+      "expression": "twist_cd - nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 27.05,
+      "comment": "TwistNemaThroughSlotsSketch p17 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d718",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaThroughSlotsSketch p18 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d719",
+      "expression": "twist_cd - nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 29.45,
+      "comment": "TwistNemaThroughSlotsSketch p18 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d720",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaThroughSlotsSketch p28 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d721",
+      "expression": "twist_cd + nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 58.05,
+      "comment": "TwistNemaThroughSlotsSketch p28 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d722",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaThroughSlotsSketch p29 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d723",
+      "expression": "twist_cd + nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 60.45,
+      "comment": "TwistNemaThroughSlotsSketch p29 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d724",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaThroughSlotsSketch p39 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d725",
+      "expression": "twist_cd - nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 27.05,
+      "comment": "TwistNemaThroughSlotsSketch p39 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d726",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaThroughSlotsSketch p40 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d727",
+      "expression": "twist_cd - nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 29.45,
+      "comment": "TwistNemaThroughSlotsSketch p40 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d728",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaThroughSlotsSketch p50 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d729",
+      "expression": "twist_cd + nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 58.05,
+      "comment": "TwistNemaThroughSlotsSketch p50 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d730",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaThroughSlotsSketch p51 x",
+      "owner": "F370"
+    },
+    {
+      "name": "d731",
+      "expression": "twist_cd + nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 60.45,
+      "comment": "TwistNemaThroughSlotsSketch p51 y",
+      "owner": "F370"
+    },
+    {
+      "name": "d732",
+      "expression": "twist_nema_pilot_d / 2",
+      "unit": "mm",
+      "value": 11.25,
+      "comment": "TwistNemaThroughSlotsSketch radius",
+      "owner": "F370"
+    },
+    {
+      "name": "d733",
+      "expression": "twist_m3_clr_d / 2",
+      "unit": "mm",
+      "value": 1.7,
+      "comment": "TwistNemaThroughSlotsSketch radius",
+      "owner": "F370"
+    },
+    {
+      "name": "d734",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaCboreSlotsSketch p5 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d735",
+      "expression": "twist_cd - nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 27.05,
+      "comment": "TwistNemaCboreSlotsSketch p5 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d736",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaCboreSlotsSketch p6 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d737",
+      "expression": "twist_cd - nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 29.45,
+      "comment": "TwistNemaCboreSlotsSketch p6 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d738",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaCboreSlotsSketch p17 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d739",
+      "expression": "twist_cd + nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 58.05,
+      "comment": "TwistNemaCboreSlotsSketch p17 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d740",
+      "expression": "nema_pcd / 2",
+      "unit": "mm",
+      "value": 15.5,
+      "comment": "TwistNemaCboreSlotsSketch p18 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d741",
+      "expression": "twist_cd + nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 60.45,
+      "comment": "TwistNemaCboreSlotsSketch p18 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d742",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaCboreSlotsSketch p28 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d743",
+      "expression": "twist_cd - nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 27.05,
+      "comment": "TwistNemaCboreSlotsSketch p28 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d744",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaCboreSlotsSketch p29 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d745",
+      "expression": "twist_cd - nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 29.45,
+      "comment": "TwistNemaCboreSlotsSketch p29 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d746",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaCboreSlotsSketch p39 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d747",
+      "expression": "twist_cd + nema_pcd / 2 - twist_nema_slot_half",
+      "unit": "mm",
+      "value": 58.05,
+      "comment": "TwistNemaCboreSlotsSketch p39 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d748",
+      "expression": "-nema_pcd / 2",
+      "unit": "mm",
+      "value": -15.5,
+      "comment": "TwistNemaCboreSlotsSketch p40 x",
+      "owner": "F371"
+    },
+    {
+      "name": "d749",
+      "expression": "twist_cd + nema_pcd / 2 + twist_nema_slot_half",
+      "unit": "mm",
+      "value": 60.45,
+      "comment": "TwistNemaCboreSlotsSketch p40 y",
+      "owner": "F371"
+    },
+    {
+      "name": "d750",
+      "expression": "twist_m3_cbore_d / 2",
+      "unit": "mm",
+      "value": 3.1,
+      "comment": "TwistNemaCboreSlotsSketch radius",
+      "owner": "F371"
+    },
+    {
+      "name": "d751",
+      "expression": "twist_motor_plate_t + 1 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "TwistNemaThroughSlotsCut distance",
+      "owner": "F372"
+    },
+    {
+      "name": "d752",
+      "expression": "3 mm",
+      "unit": "mm",
+      "value": 3.0,
+      "comment": "CheekTransitionFillets radius",
+      "owner": "F374"
+    },
+    {
+      "name": "d753",
+      "expression": "3 mm",
+      "unit": "mm",
+      "value": 3.0,
+      "comment": "MotorPlateFrontCornerFillets radius",
+      "owner": "F375"
+    },
+    {
+      "name": "d754",
+      "expression": "b6806_w + 2 mm",
+      "unit": "mm",
+      "value": 9.0,
+      "comment": "Bearing6806UpperBore height",
+      "owner": "F379"
+    },
+    {
+      "name": "d755",
+      "expression": "b6806_w + 2 mm",
+      "unit": "mm",
+      "value": 9.0,
+      "comment": "Bearing6806LowerBore height",
+      "owner": "F381"
+    },
+    {
+      "name": "d756",
+      "expression": "twist_z_motor_face - twist_nema_len",
+      "unit": "mm",
+      "value": -163.0,
+      "comment": "Plane_TM_Bot distance",
+      "owner": "F384"
+    },
+    {
+      "name": "d757",
+      "expression": "-nema_w / 2",
+      "unit": "mm",
+      "value": -21.15,
+      "comment": "Nema17TwistBody x",
+      "owner": "F385"
+    },
+    {
+      "name": "d758",
+      "expression": "twist_cd - nema_w / 2",
+      "unit": "mm",
+      "value": 22.6,
+      "comment": "Nema17TwistBody y",
+      "owner": "F385"
+    },
+    {
+      "name": "d759",
+      "expression": "-twist_nema_len",
+      "unit": "mm",
+      "value": -40.0,
+      "comment": "Nema17TwistBody height",
+      "owner": "F385"
+    },
+    {
+      "name": "d760",
+      "expression": "22 mm",
+      "unit": "mm",
+      "value": 22.0,
+      "comment": "Nema17TwistPilot diameter",
+      "owner": "F386"
+    },
+    {
+      "name": "d761",
+      "expression": "2 mm",
+      "unit": "mm",
+      "value": 2.0,
+      "comment": "Nema17TwistPilot height",
+      "owner": "F386"
+    },
+    {
+      "name": "d762",
+      "expression": "5 mm",
+      "unit": "mm",
+      "value": 5.0,
+      "comment": "Nema17TwistShaft diameter",
+      "owner": "F387"
+    },
+    {
+      "name": "d763",
+      "expression": "24 mm",
+      "unit": "mm",
+      "value": 24.0,
+      "comment": "Nema17TwistShaft height",
+      "owner": "F387"
+    },
+    {
+      "name": "d764",
+      "expression": "-3 mm",
+      "unit": "mm",
+      "value": -3.0,
+      "comment": "Nema17TwistShaftFlat x",
+      "owner": "F388"
+    },
+    {
+      "name": "d765",
+      "expression": "twist_cd - 3 mm",
+      "unit": "mm",
+      "value": 40.75,
+      "comment": "Nema17TwistShaftFlat y",
+      "owner": "F388"
+    },
+    {
+      "name": "d766",
+      "expression": "6 mm",
+      "unit": "mm",
+      "value": 6.0,
+      "comment": "Nema17TwistShaftFlat length",
+      "owner": "F388"
+    },
+    {
+      "name": "d767",
+      "expression": "1 mm",
+      "unit": "mm",
+      "value": 1.0,
+      "comment": "Nema17TwistShaftFlat width",
+      "owner": "F388"
+    },
+    {
+      "name": "d768",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "Nema17TwistShaftFlat height",
+      "owner": "F388"
+    },
+    {
+      "name": "d769",
+      "expression": "-nema_w / 2",
+      "unit": "mm",
+      "value": -21.15,
+      "comment": "Servo42DTwistBody x",
+      "owner": "F389"
+    },
+    {
+      "name": "d770",
+      "expression": "twist_cd - nema_w / 2",
+      "unit": "mm",
+      "value": 22.6,
+      "comment": "Servo42DTwistBody y",
+      "owner": "F389"
+    },
+    {
+      "name": "d771",
+      "expression": "-servo42d_len",
+      "unit": "mm",
+      "value": -16.5,
+      "comment": "Servo42DTwistBody height",
+      "owner": "F389"
+    },
+    {
+      "name": "d166",
+      "expression": "arm_tube_od + 0.2 mm",
+      "unit": "mm",
+      "value": 30.2,
+      "comment": "TwistDrivenGear56T diameter",
+      "owner": "F392"
+    },
+    {
+      "name": "d167",
+      "expression": "39 mm",
+      "unit": "mm",
+      "value": 39.0,
+      "comment": "ArmThruHub diameter",
+      "owner": "F393"
+    },
+    {
+      "name": "d168",
+      "expression": "twist_z_gear_bot - twist_z_hub_bot",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "ArmThruHub height",
+      "owner": "F393"
+    },
+    {
+      "name": "d171",
+      "expression": "arm_tube_od + 0.2 mm",
+      "unit": "mm",
+      "value": 30.2,
+      "comment": "ArmThruHubBore diameter",
+      "owner": "F394"
+    },
+    {
+      "name": "d172",
+      "expression": "twist_z_bot - twist_z_hub_bot + 2 mm",
+      "unit": "mm",
+      "value": 33.0,
+      "comment": "ArmThruHubBore height",
+      "owner": "F394"
+    },
+    {
+      "name": "d173",
+      "expression": "17.5 mm",
+      "unit": "mm",
+      "value": 17.5,
+      "comment": "ArmHubFlatR x",
+      "owner": "F395"
+    },
+    {
+      "name": "d174",
+      "expression": "-5 mm",
+      "unit": "mm",
+      "value": -5.0,
+      "comment": "ArmHubFlatR y",
+      "owner": "F395"
+    },
+    {
+      "name": "d175",
+      "expression": "4 mm",
+      "unit": "mm",
+      "value": 4.0,
+      "comment": "ArmHubFlatR length",
+      "owner": "F395"
+    },
+    {
+      "name": "d176",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "ArmHubFlatR width",
+      "owner": "F395"
+    },
+    {
+      "name": "d177",
+      "expression": "twist_z_gear_bot - twist_z_hub_bot",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "ArmHubFlatR height",
+      "owner": "F395"
+    },
+    {
+      "name": "d772",
+      "expression": "-21.5 mm",
+      "unit": "mm",
+      "value": -21.5,
+      "comment": "ArmHubFlatL x",
+      "owner": "F396"
+    },
+    {
+      "name": "d773",
+      "expression": "-5 mm",
+      "unit": "mm",
+      "value": -5.0,
+      "comment": "ArmHubFlatL y",
+      "owner": "F396"
+    },
+    {
+      "name": "d774",
+      "expression": "4 mm",
+      "unit": "mm",
+      "value": 4.0,
+      "comment": "ArmHubFlatL length",
+      "owner": "F396"
+    },
+    {
+      "name": "d775",
+      "expression": "10 mm",
+      "unit": "mm",
+      "value": 10.0,
+      "comment": "ArmHubFlatL width",
+      "owner": "F396"
+    },
+    {
+      "name": "d776",
+      "expression": "twist_z_gear_bot - twist_z_hub_bot",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "ArmHubFlatL height",
+      "owner": "F396"
+    },
+    {
+      "name": "d777",
+      "expression": "4.2 mm",
+      "unit": "mm",
+      "value": 4.2,
+      "comment": "ArmHubThruBoltTop diameter",
+      "owner": "F397"
+    },
+    {
+      "name": "d778",
+      "expression": "46 mm",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "ArmHubThruBoltTop height",
+      "owner": "F397"
+    },
+    {
+      "name": "d779",
+      "expression": "4.2 mm",
+      "unit": "mm",
+      "value": 4.2,
+      "comment": "ArmHubThruBoltBot diameter",
+      "owner": "F398"
+    },
+    {
+      "name": "d780",
+      "expression": "46 mm",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "ArmHubThruBoltBot height",
+      "owner": "F398"
+    },
+    {
+      "name": "d781",
+      "expression": "twist_z_top - twist_z_bot",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "ArmTubeBearExt height",
+      "owner": "F401"
+    },
+    {
+      "name": "d782",
+      "expression": "twist_z_top - twist_z_bot + 2 mm",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "ArmTubeBearExtBore height",
+      "owner": "F402"
+    },
+    {
+      "name": "d783",
+      "expression": "4.2 mm",
+      "unit": "mm",
+      "value": 4.2,
+      "comment": "ArmTubeThruBoltBot diameter",
+      "owner": "F403"
+    },
+    {
+      "name": "d784",
+      "expression": "46 mm",
+      "unit": "mm",
+      "value": 46.0,
+      "comment": "ArmTubeThruBoltBot height",
+      "owner": "F403"
+    },
+    {
+      "name": "d785",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "ArmTubeUpperPinHole height",
+      "owner": "F404"
+    },
+    {
+      "name": "d786",
+      "expression": "twist_z_top - twist_collar_recess_h",
+      "unit": "mm",
+      "value": -66.0,
+      "comment": "Plane_UC_Step distance",
+      "owner": "F406"
+    },
+    {
+      "name": "d787",
+      "expression": "33.5 mm",
+      "unit": "mm",
+      "value": 33.5,
+      "comment": "UpperCollarStep diameter",
+      "owner": "F408"
+    },
+    {
+      "name": "d788",
+      "expression": "1 mm",
+      "unit": "mm",
+      "value": 1.0,
+      "comment": "UpperCollarStep height",
+      "owner": "F408"
+    },
+    {
+      "name": "d789",
+      "expression": "39.6 mm",
+      "unit": "mm",
+      "value": 39.6,
+      "comment": "UpperCollarBody diameter",
+      "owner": "F409"
+    },
+    {
+      "name": "d790",
+      "expression": "-(twist_collar_recess_h - 1 mm)",
+      "unit": "mm",
+      "value": -5.0,
+      "comment": "UpperCollarBody height",
+      "owner": "F409"
+    },
+    {
+      "name": "d791",
+      "expression": "arm_tube_od + 0.15 mm",
+      "unit": "mm",
+      "value": 30.15,
+      "comment": "UpperCollarBore diameter",
+      "owner": "F410"
+    },
+    {
+      "name": "d792",
+      "expression": "twist_collar_recess_h + 2 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "UpperCollarBore height",
+      "owner": "F410"
+    },
+    {
+      "name": "d793",
+      "expression": "20 mm",
+      "unit": "mm",
+      "value": 20.0,
+      "comment": "UpperCollarSetScrew height",
+      "owner": "F411"
+    },
+    {
+      "name": "d794",
+      "expression": "5.2 mm",
+      "unit": "mm",
+      "value": 5.2,
+      "comment": "TwistMotorPinion14T diameter",
+      "owner": "F415"
+    },
+    {
+      "name": "d795",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "TwistPinionClampHub diameter",
+      "owner": "F416"
+    },
+    {
+      "name": "d796",
+      "expression": "6.5 mm",
+      "unit": "mm",
+      "value": 6.5,
+      "comment": "TwistPinionClampHub height",
+      "owner": "F416"
+    },
+    {
+      "name": "d797",
+      "expression": "5.2 mm",
+      "unit": "mm",
+      "value": 5.2,
+      "comment": "TwistPinionBore diameter",
+      "owner": "F417"
+    },
+    {
+      "name": "d798",
+      "expression": "18 mm",
+      "unit": "mm",
+      "value": 18.0,
+      "comment": "TwistPinionBore height",
+      "owner": "F417"
+    },
+    {
+      "name": "d799",
+      "expression": "-1.6 mm",
+      "unit": "mm",
+      "value": -1.6,
+      "comment": "TwistPinionDFlat x",
+      "owner": "F418"
+    },
+    {
+      "name": "d800",
+      "expression": "twist_cd - 2.75 mm",
+      "unit": "mm",
+      "value": 41.0,
+      "comment": "TwistPinionDFlat y",
+      "owner": "F418"
+    },
+    {
+      "name": "d801",
+      "expression": "3.2 mm",
+      "unit": "mm",
+      "value": 3.2,
+      "comment": "TwistPinionDFlat length",
+      "owner": "F418"
+    },
+    {
+      "name": "d802",
+      "expression": "0.6 mm",
+      "unit": "mm",
+      "value": 0.6,
+      "comment": "TwistPinionDFlat width",
+      "owner": "F418"
+    },
+    {
+      "name": "d803",
+      "expression": "16.5 mm",
+      "unit": "mm",
+      "value": 16.5,
+      "comment": "TwistPinionDFlat height",
+      "owner": "F418"
+    },
+    {
+      "name": "d804",
+      "expression": "twist_cd - twist_y_front",
+      "unit": "mm",
+      "value": 69.75,
+      "comment": "TwistPinionSetScrew height",
+      "owner": "F419"
+    },
+    {
+      "name": "d805",
+      "expression": "-2.85 mm",
+      "unit": "mm",
+      "value": -2.85,
+      "comment": "TwistPinionNutSlot x",
+      "owner": "F420"
+    },
+    {
+      "name": "d806",
+      "expression": "twist_cd - 6.6 mm",
+      "unit": "mm",
+      "value": 37.15,
+      "comment": "TwistPinionNutSlot y",
+      "owner": "F420"
+    },
+    {
+      "name": "d807",
+      "expression": "5.7 mm",
+      "unit": "mm",
+      "value": 5.7,
+      "comment": "TwistPinionNutSlot length",
+      "owner": "F420"
+    },
+    {
+      "name": "d808",
+      "expression": "2.6 mm",
+      "unit": "mm",
+      "value": 2.6,
+      "comment": "TwistPinionNutSlot width",
+      "owner": "F420"
+    },
+    {
+      "name": "d809",
+      "expression": "7 mm",
+      "unit": "mm",
+      "value": 7.0,
+      "comment": "TwistPinionNutSlot height",
+      "owner": "F420"
+    },
+    {
+      "name": "d810",
+      "expression": "-180 deg",
+      "unit": "deg",
+      "value": -3.141592653589793,
+      "comment": "Arm_Twist min_angle",
+      "owner": "F421"
+    },
+    {
+      "name": "d811",
+      "expression": "180 deg",
+      "unit": "deg",
+      "value": 3.141592653589793,
+      "comment": "Arm_Twist max_angle",
+      "owner": "F421"
+    },
+    {
+      "name": "d812",
+      "expression": "0 deg",
+      "unit": "deg",
+      "value": 0.0,
+      "comment": "Twist_GearLink offset_angle",
+      "owner": "F423"
     }
   ],
   "components": [
@@ -6134,7 +7442,7 @@
     },
     {
       "uid": "C11",
-      "name": "Twist_Motor_Block",
+      "name": "Twist_Housing",
       "created_by": "F174"
     },
     {
@@ -6179,7 +7487,7 @@
     },
     {
       "uid": "C20",
-      "name": "Arm_Clamp_Collar",
+      "name": "Arm_Twist_Gear_Hub",
       "created_by": "F183"
     },
     {
@@ -6249,6 +7557,26 @@
     {
       "uid": "C36",
       "name": "Mount_Screws_M4"
+    },
+    {
+      "uid": "C37",
+      "name": "Twist_Bearings"
+    },
+    {
+      "uid": "C38",
+      "name": "Twist_Motor"
+    },
+    {
+      "uid": "C39",
+      "name": "Arm_Twist_Rotor"
+    },
+    {
+      "uid": "C40",
+      "name": "Upper_Retaining_Collar"
+    },
+    {
+      "uid": "C41",
+      "name": "Twist_Motor_Pinion"
     }
   ],
   "occurrences": [
@@ -6370,13 +7698,13 @@
     {
       "uid": "O20",
       "component": "C20",
-      "parent": "C28",
+      "parent": "C39",
       "number": 1
     },
     {
       "uid": "O21",
       "component": "C21",
-      "parent": "C28",
+      "parent": "C39",
       "number": 1
     },
     {
@@ -6388,7 +7716,7 @@
     {
       "uid": "O23",
       "component": "C23",
-      "parent": "C28",
+      "parent": "C39",
       "number": 1
     },
     {
@@ -6472,6 +7800,36 @@
       "uid": "O36",
       "component": "C36",
       "parent": "C25",
+      "number": 1
+    },
+    {
+      "uid": "O37",
+      "component": "C37",
+      "parent": "C28",
+      "number": 1
+    },
+    {
+      "uid": "O38",
+      "component": "C38",
+      "parent": "C28",
+      "number": 1
+    },
+    {
+      "uid": "O39",
+      "component": "C39",
+      "parent": "C26",
+      "number": 1
+    },
+    {
+      "uid": "O40",
+      "component": "C40",
+      "parent": "C39",
+      "number": 1
+    },
+    {
+      "uid": "O41",
+      "component": "C41",
+      "parent": "C26",
       "number": 1
     }
   ],
@@ -16061,24 +17419,6 @@
       "operation": "new_body"
     },
     {
-      "uid": "F112",
-      "name": "ArmClampEarBoss",
-      "component": "C1",
-      "type": "box",
-      "plane": "F67",
-      "corner": [
-        -10.0,
-        16.0
-      ],
-      "length": "d166",
-      "width": "d167",
-      "height": "d168",
-      "operation": "join",
-      "participants": [
-        "F107.b0"
-      ]
-    },
-    {
       "uid": "F113",
       "name": "ArmClampBore",
       "component": "C1",
@@ -16090,60 +17430,6 @@
       ],
       "diameter": "d169",
       "height": "d170",
-      "operation": "cut",
-      "participants": [
-        "F107.b0"
-      ]
-    },
-    {
-      "uid": "F114",
-      "name": "ArmClampSplitSlot",
-      "component": "C1",
-      "type": "box",
-      "plane": "F67",
-      "corner": [
-        -1.0,
-        14.0
-      ],
-      "length": "d171",
-      "width": "d172",
-      "height": "d173",
-      "operation": "cut",
-      "participants": [
-        "F107.b0"
-      ]
-    },
-    {
-      "uid": "F115",
-      "name": "ArmClampPinchTop",
-      "component": "C1",
-      "type": "cylinder",
-      "plane": "yz",
-      "center": [
-        114.0,
-        25.0
-      ],
-      "diameter": "d174",
-      "height": "d175",
-      "symmetric": true,
-      "operation": "cut",
-      "participants": [
-        "F107.b0"
-      ]
-    },
-    {
-      "uid": "F116",
-      "name": "ArmClampPinchBot",
-      "component": "C1",
-      "type": "cylinder",
-      "plane": "yz",
-      "center": [
-        134.0,
-        25.0
-      ],
-      "diameter": "d176",
-      "height": "d177",
-      "symmetric": true,
       "operation": "cut",
       "participants": [
         "F107.b0"
@@ -16173,7 +17459,7 @@
       "type": "cylinder",
       "plane": "yz",
       "center": [
-        124.0,
+        121.0,
         0.0
       ],
       "diameter": "d179",
@@ -16181,7 +17467,6 @@
       "symmetric": true,
       "operation": "cut",
       "participants": [
-        "F107.b0",
         "F108.b0"
       ]
     },
@@ -19772,6 +21057,2743 @@
       "participants": [
         "F353.b0"
       ]
+    },
+    {
+      "uid": "F355",
+      "name": "Plane_TH_Top",
+      "component": "C11",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_top"
+      }
+    },
+    {
+      "uid": "F356",
+      "name": "Plane_TH_Bot",
+      "component": "C11",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_bot"
+      }
+    },
+    {
+      "uid": "F357",
+      "name": "Plane_TH_PlateTop",
+      "component": "C11",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_plate_top"
+      }
+    },
+    {
+      "uid": "F358",
+      "name": "Plane_TH_MotorFace",
+      "component": "C11",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_motor_face"
+      }
+    },
+    {
+      "uid": "F359",
+      "name": "BearingBlockRearWrap",
+      "component": "C11",
+      "type": "box",
+      "plane": "F356",
+      "corner": [
+        "d683",
+        "twist_y_dt_end"
+      ],
+      "length": "d684",
+      "width": "d685",
+      "height": "d686",
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F360",
+      "name": "BearingCenterBore",
+      "component": "C11",
+      "type": "cylinder",
+      "plane": "F356",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6806_shoulder_d",
+      "height": "d687",
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F361",
+      "name": "UpperBearingPocket",
+      "component": "C11",
+      "type": "cylinder",
+      "plane": "F355",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6806_pocket_d",
+      "height": "d688",
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F362",
+      "name": "LowerBearingPocket",
+      "component": "C11",
+      "type": "cylinder",
+      "plane": "F356",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6806_pocket_d",
+      "height": "b6806_w",
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F363",
+      "name": "CollarAccessNotch",
+      "component": "C11",
+      "type": "box",
+      "plane": "F355",
+      "corner": [
+        "d689",
+        "d690"
+      ],
+      "length": "d691",
+      "width": "d692",
+      "height": "d693",
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F364",
+      "name": "RearCheekUpperR",
+      "component": "C11",
+      "type": "box",
+      "plane": "F356",
+      "corner": [
+        "twist_cheek_x_in",
+        "twist_y_block_rear"
+      ],
+      "length": "d694",
+      "width": "d695",
+      "height": "d696",
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F365",
+      "name": "RearCheekUpperL",
+      "component": "C11",
+      "type": "box",
+      "plane": "F356",
+      "corner": [
+        "d697",
+        "twist_y_block_rear"
+      ],
+      "length": "d698",
+      "width": "d699",
+      "height": "d700",
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F366",
+      "name": "RearCheekDropR",
+      "component": "C11",
+      "type": "box",
+      "plane": "F358",
+      "corner": [
+        "twist_cheek_x_in",
+        "twist_cheek_drop_y"
+      ],
+      "length": "d701",
+      "width": "d702",
+      "height": "d703",
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F367",
+      "name": "RearCheekDropL",
+      "component": "C11",
+      "type": "box",
+      "plane": "F358",
+      "corner": [
+        "d704",
+        "twist_cheek_drop_y"
+      ],
+      "length": "d705",
+      "width": "d706",
+      "height": "d707",
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F368",
+      "name": "RearStiffenerWall",
+      "component": "C11",
+      "type": "box",
+      "plane": "F358",
+      "corner": [
+        "d708",
+        "twist_y_rear_wall_in"
+      ],
+      "length": "d709",
+      "width": "twist_rear_wall_t",
+      "height": "d710",
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F369",
+      "name": "MotorMountPlate",
+      "component": "C11",
+      "type": "box",
+      "plane": "F358",
+      "corner": [
+        "d711",
+        "twist_y_plate_front"
+      ],
+      "length": "d712",
+      "width": "d713",
+      "height": "twist_motor_plate_t",
+      "operation": "join",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F370",
+      "name": "TwistNemaThroughSlotsSketch",
+      "component": "C11",
+      "type": "sketch",
+      "plane": "F357",
+      "entities": [
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            0.0,
+            42.55
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "at": [
+            0.0,
+            44.95
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            -11.25,
+            42.55
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            -11.25,
+            44.95
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            11.25,
+            44.95
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            11.25,
+            42.55
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p8",
+          "end": "p7"
+        },
+        {
+          "id": "c2",
+          "type": "arc",
+          "center": "p6",
+          "start": "p9",
+          "end": "p8"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p10",
+          "end": "p9"
+        },
+        {
+          "id": "c4",
+          "type": "arc",
+          "center": "p5",
+          "start": "p7",
+          "end": "p10"
+        },
+        {
+          "id": "c11",
+          "type": "line",
+          "start": "p5",
+          "end": "p6",
+          "construction": true
+        },
+        {
+          "id": "p12",
+          "type": "point",
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": true
+        },
+        {
+          "id": "p17",
+          "type": "point",
+          "at": [
+            15.5,
+            27.05
+          ]
+        },
+        {
+          "id": "p18",
+          "type": "point",
+          "at": [
+            15.5,
+            29.45
+          ]
+        },
+        {
+          "id": "p19",
+          "type": "point",
+          "at": [
+            13.8,
+            27.05
+          ]
+        },
+        {
+          "id": "p20",
+          "type": "point",
+          "at": [
+            13.8,
+            29.45
+          ]
+        },
+        {
+          "id": "p21",
+          "type": "point",
+          "at": [
+            17.2,
+            29.45
+          ]
+        },
+        {
+          "id": "p22",
+          "type": "point",
+          "at": [
+            17.2,
+            27.05
+          ]
+        },
+        {
+          "id": "c13",
+          "type": "line",
+          "start": "p20",
+          "end": "p19"
+        },
+        {
+          "id": "c14",
+          "type": "arc",
+          "center": "p18",
+          "start": "p21",
+          "end": "p20"
+        },
+        {
+          "id": "c15",
+          "type": "line",
+          "start": "p22",
+          "end": "p21"
+        },
+        {
+          "id": "c16",
+          "type": "arc",
+          "center": "p17",
+          "start": "p19",
+          "end": "p22"
+        },
+        {
+          "id": "c23",
+          "type": "line",
+          "start": "p17",
+          "end": "p18",
+          "construction": true
+        },
+        {
+          "id": "p28",
+          "type": "point",
+          "at": [
+            15.5,
+            58.05
+          ]
+        },
+        {
+          "id": "p29",
+          "type": "point",
+          "at": [
+            15.5,
+            60.45
+          ]
+        },
+        {
+          "id": "p30",
+          "type": "point",
+          "at": [
+            13.8,
+            58.05
+          ]
+        },
+        {
+          "id": "p31",
+          "type": "point",
+          "at": [
+            13.8,
+            60.45
+          ]
+        },
+        {
+          "id": "p32",
+          "type": "point",
+          "at": [
+            17.2,
+            60.45
+          ]
+        },
+        {
+          "id": "p33",
+          "type": "point",
+          "at": [
+            17.2,
+            58.05
+          ]
+        },
+        {
+          "id": "c24",
+          "type": "line",
+          "start": "p31",
+          "end": "p30"
+        },
+        {
+          "id": "c25",
+          "type": "arc",
+          "center": "p29",
+          "start": "p32",
+          "end": "p31"
+        },
+        {
+          "id": "c26",
+          "type": "line",
+          "start": "p33",
+          "end": "p32"
+        },
+        {
+          "id": "c27",
+          "type": "arc",
+          "center": "p28",
+          "start": "p30",
+          "end": "p33"
+        },
+        {
+          "id": "c34",
+          "type": "line",
+          "start": "p28",
+          "end": "p29",
+          "construction": true
+        },
+        {
+          "id": "p39",
+          "type": "point",
+          "at": [
+            -15.5,
+            27.05
+          ]
+        },
+        {
+          "id": "p40",
+          "type": "point",
+          "at": [
+            -15.5,
+            29.45
+          ]
+        },
+        {
+          "id": "p41",
+          "type": "point",
+          "at": [
+            -17.2,
+            27.05
+          ]
+        },
+        {
+          "id": "p42",
+          "type": "point",
+          "at": [
+            -17.2,
+            29.45
+          ]
+        },
+        {
+          "id": "p43",
+          "type": "point",
+          "at": [
+            -13.8,
+            29.45
+          ]
+        },
+        {
+          "id": "p44",
+          "type": "point",
+          "at": [
+            -13.8,
+            27.05
+          ]
+        },
+        {
+          "id": "c35",
+          "type": "line",
+          "start": "p42",
+          "end": "p41"
+        },
+        {
+          "id": "c36",
+          "type": "arc",
+          "center": "p40",
+          "start": "p43",
+          "end": "p42"
+        },
+        {
+          "id": "c37",
+          "type": "line",
+          "start": "p44",
+          "end": "p43"
+        },
+        {
+          "id": "c38",
+          "type": "arc",
+          "center": "p39",
+          "start": "p41",
+          "end": "p44"
+        },
+        {
+          "id": "c45",
+          "type": "line",
+          "start": "p39",
+          "end": "p40",
+          "construction": true
+        },
+        {
+          "id": "p50",
+          "type": "point",
+          "at": [
+            -15.5,
+            58.05
+          ]
+        },
+        {
+          "id": "p51",
+          "type": "point",
+          "at": [
+            -15.5,
+            60.45
+          ]
+        },
+        {
+          "id": "p52",
+          "type": "point",
+          "at": [
+            -17.2,
+            58.05
+          ]
+        },
+        {
+          "id": "p53",
+          "type": "point",
+          "at": [
+            -17.2,
+            60.45
+          ]
+        },
+        {
+          "id": "p54",
+          "type": "point",
+          "at": [
+            -13.8,
+            60.45
+          ]
+        },
+        {
+          "id": "p55",
+          "type": "point",
+          "at": [
+            -13.8,
+            58.05
+          ]
+        },
+        {
+          "id": "c46",
+          "type": "line",
+          "start": "p53",
+          "end": "p52"
+        },
+        {
+          "id": "c47",
+          "type": "arc",
+          "center": "p51",
+          "start": "p54",
+          "end": "p53"
+        },
+        {
+          "id": "c48",
+          "type": "line",
+          "start": "p55",
+          "end": "p54"
+        },
+        {
+          "id": "c49",
+          "type": "arc",
+          "center": "p50",
+          "start": "p52",
+          "end": "p55"
+        },
+        {
+          "id": "c56",
+          "type": "line",
+          "start": "p50",
+          "end": "p51",
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c2"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c4"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c2"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c4"
+        },
+        {
+          "id": "k5",
+          "type": "equal",
+          "a": "c2",
+          "b": "c4"
+        },
+        {
+          "id": "k8",
+          "type": "tangent",
+          "a": "c13",
+          "b": "c14"
+        },
+        {
+          "id": "k9",
+          "type": "tangent",
+          "a": "c13",
+          "b": "c16"
+        },
+        {
+          "id": "k10",
+          "type": "tangent",
+          "a": "c15",
+          "b": "c14"
+        },
+        {
+          "id": "k11",
+          "type": "tangent",
+          "a": "c15",
+          "b": "c16"
+        },
+        {
+          "id": "k12",
+          "type": "equal",
+          "a": "c14",
+          "b": "c16"
+        },
+        {
+          "id": "k17",
+          "type": "tangent",
+          "a": "c24",
+          "b": "c25"
+        },
+        {
+          "id": "k18",
+          "type": "tangent",
+          "a": "c24",
+          "b": "c27"
+        },
+        {
+          "id": "k19",
+          "type": "tangent",
+          "a": "c26",
+          "b": "c25"
+        },
+        {
+          "id": "k20",
+          "type": "tangent",
+          "a": "c26",
+          "b": "c27"
+        },
+        {
+          "id": "k21",
+          "type": "equal",
+          "a": "c25",
+          "b": "c27"
+        },
+        {
+          "id": "k26",
+          "type": "tangent",
+          "a": "c35",
+          "b": "c36"
+        },
+        {
+          "id": "k27",
+          "type": "tangent",
+          "a": "c35",
+          "b": "c38"
+        },
+        {
+          "id": "k28",
+          "type": "tangent",
+          "a": "c37",
+          "b": "c36"
+        },
+        {
+          "id": "k29",
+          "type": "tangent",
+          "a": "c37",
+          "b": "c38"
+        },
+        {
+          "id": "k30",
+          "type": "equal",
+          "a": "c36",
+          "b": "c38"
+        },
+        {
+          "id": "k35",
+          "type": "tangent",
+          "a": "c46",
+          "b": "c47"
+        },
+        {
+          "id": "k36",
+          "type": "tangent",
+          "a": "c46",
+          "b": "c49"
+        },
+        {
+          "id": "k37",
+          "type": "tangent",
+          "a": "c48",
+          "b": "c47"
+        },
+        {
+          "id": "k38",
+          "type": "tangent",
+          "a": "c48",
+          "b": "c49"
+        },
+        {
+          "id": "k39",
+          "type": "equal",
+          "a": "c47",
+          "b": "c49"
+        },
+        {
+          "id": "k44",
+          "type": "vertical_points",
+          "a": "p12",
+          "b": "p5"
+        },
+        {
+          "id": "k45",
+          "type": "vertical_points",
+          "a": "p12",
+          "b": "p6"
+        },
+        {
+          "id": "k48",
+          "type": "equal",
+          "a": "c14",
+          "b": "c25"
+        },
+        {
+          "id": "k49",
+          "type": "equal",
+          "a": "c14",
+          "b": "c36"
+        },
+        {
+          "id": "k50",
+          "type": "equal",
+          "a": "c14",
+          "b": "c47"
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "k6",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p5",
+          "signed": true,
+          "value": "d714"
+        },
+        {
+          "id": "k7",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p6",
+          "signed": true,
+          "value": "d715"
+        },
+        {
+          "id": "k13",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p17",
+          "signed": true,
+          "value": "d716"
+        },
+        {
+          "id": "k14",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p17",
+          "signed": true,
+          "value": "d717"
+        },
+        {
+          "id": "k15",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p18",
+          "signed": true,
+          "value": "d718"
+        },
+        {
+          "id": "k16",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p18",
+          "signed": true,
+          "value": "d719"
+        },
+        {
+          "id": "k22",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p28",
+          "signed": true,
+          "value": "d720"
+        },
+        {
+          "id": "k23",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p28",
+          "signed": true,
+          "value": "d721"
+        },
+        {
+          "id": "k24",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p29",
+          "signed": true,
+          "value": "d722"
+        },
+        {
+          "id": "k25",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p29",
+          "signed": true,
+          "value": "d723"
+        },
+        {
+          "id": "k31",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p39",
+          "signed": true,
+          "value": "d724"
+        },
+        {
+          "id": "k32",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p39",
+          "signed": true,
+          "value": "d725"
+        },
+        {
+          "id": "k33",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p40",
+          "signed": true,
+          "value": "d726"
+        },
+        {
+          "id": "k34",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p40",
+          "signed": true,
+          "value": "d727"
+        },
+        {
+          "id": "k40",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p50",
+          "signed": true,
+          "value": "d728"
+        },
+        {
+          "id": "k41",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p50",
+          "signed": true,
+          "value": "d729"
+        },
+        {
+          "id": "k42",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p51",
+          "signed": true,
+          "value": "d730"
+        },
+        {
+          "id": "k43",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p51",
+          "signed": true,
+          "value": "d731"
+        },
+        {
+          "id": "k46",
+          "type": "radius",
+          "curve": "c2",
+          "value": "d732"
+        },
+        {
+          "id": "k47",
+          "type": "radius",
+          "curve": "c14",
+          "value": "d733"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "slot",
+          "entities": [
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "p12",
+            "p17",
+            "p18",
+            "p19",
+            "p20",
+            "p21",
+            "p22",
+            "p28",
+            "p29",
+            "p30",
+            "p31",
+            "p32",
+            "p33",
+            "p39",
+            "p40",
+            "p41",
+            "p42",
+            "p43",
+            "p44",
+            "p50",
+            "p51",
+            "p52",
+            "p53",
+            "p54",
+            "p55",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c11",
+            "c13",
+            "c14",
+            "c15",
+            "c16",
+            "c23",
+            "c24",
+            "c25",
+            "c26",
+            "c27",
+            "c34",
+            "c35",
+            "c36",
+            "c37",
+            "c38",
+            "c45",
+            "c46",
+            "c47",
+            "c48",
+            "c49",
+            "c56"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14",
+            "k15",
+            "k16",
+            "k17",
+            "k18",
+            "k19",
+            "k20",
+            "k21",
+            "k22",
+            "k23",
+            "k24",
+            "k25",
+            "k26",
+            "k27",
+            "k28",
+            "k29",
+            "k30",
+            "k31",
+            "k32",
+            "k33",
+            "k34",
+            "k35",
+            "k36",
+            "k37",
+            "k38",
+            "k39",
+            "k40",
+            "k41",
+            "k42",
+            "k43",
+            "k44",
+            "k45",
+            "k46",
+            "k47",
+            "k48",
+            "k49",
+            "k50"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F371",
+      "name": "TwistNemaCboreSlotsSketch",
+      "component": "C11",
+      "type": "sketch",
+      "plane": "F357",
+      "entities": [
+        {
+          "id": "p5",
+          "type": "point",
+          "at": [
+            15.5,
+            27.05
+          ]
+        },
+        {
+          "id": "p6",
+          "type": "point",
+          "at": [
+            15.5,
+            29.45
+          ]
+        },
+        {
+          "id": "p7",
+          "type": "point",
+          "at": [
+            12.4,
+            27.05
+          ]
+        },
+        {
+          "id": "p8",
+          "type": "point",
+          "at": [
+            12.4,
+            29.45
+          ]
+        },
+        {
+          "id": "p9",
+          "type": "point",
+          "at": [
+            18.6,
+            29.45
+          ]
+        },
+        {
+          "id": "p10",
+          "type": "point",
+          "at": [
+            18.6,
+            27.05
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "line",
+          "start": "p8",
+          "end": "p7"
+        },
+        {
+          "id": "c2",
+          "type": "arc",
+          "center": "p6",
+          "start": "p9",
+          "end": "p8"
+        },
+        {
+          "id": "c3",
+          "type": "line",
+          "start": "p10",
+          "end": "p9"
+        },
+        {
+          "id": "c4",
+          "type": "arc",
+          "center": "p5",
+          "start": "p7",
+          "end": "p10"
+        },
+        {
+          "id": "c11",
+          "type": "line",
+          "start": "p5",
+          "end": "p6",
+          "construction": true
+        },
+        {
+          "id": "p12",
+          "type": "point",
+          "at": [
+            0.0,
+            0.0
+          ],
+          "fixed": true
+        },
+        {
+          "id": "p17",
+          "type": "point",
+          "at": [
+            15.5,
+            58.05
+          ]
+        },
+        {
+          "id": "p18",
+          "type": "point",
+          "at": [
+            15.5,
+            60.45
+          ]
+        },
+        {
+          "id": "p19",
+          "type": "point",
+          "at": [
+            12.4,
+            58.05
+          ]
+        },
+        {
+          "id": "p20",
+          "type": "point",
+          "at": [
+            12.4,
+            60.45
+          ]
+        },
+        {
+          "id": "p21",
+          "type": "point",
+          "at": [
+            18.6,
+            60.45
+          ]
+        },
+        {
+          "id": "p22",
+          "type": "point",
+          "at": [
+            18.6,
+            58.05
+          ]
+        },
+        {
+          "id": "c13",
+          "type": "line",
+          "start": "p20",
+          "end": "p19"
+        },
+        {
+          "id": "c14",
+          "type": "arc",
+          "center": "p18",
+          "start": "p21",
+          "end": "p20"
+        },
+        {
+          "id": "c15",
+          "type": "line",
+          "start": "p22",
+          "end": "p21"
+        },
+        {
+          "id": "c16",
+          "type": "arc",
+          "center": "p17",
+          "start": "p19",
+          "end": "p22"
+        },
+        {
+          "id": "c23",
+          "type": "line",
+          "start": "p17",
+          "end": "p18",
+          "construction": true
+        },
+        {
+          "id": "p28",
+          "type": "point",
+          "at": [
+            -15.5,
+            27.05
+          ]
+        },
+        {
+          "id": "p29",
+          "type": "point",
+          "at": [
+            -15.5,
+            29.45
+          ]
+        },
+        {
+          "id": "p30",
+          "type": "point",
+          "at": [
+            -18.6,
+            27.05
+          ]
+        },
+        {
+          "id": "p31",
+          "type": "point",
+          "at": [
+            -18.6,
+            29.45
+          ]
+        },
+        {
+          "id": "p32",
+          "type": "point",
+          "at": [
+            -12.4,
+            29.45
+          ]
+        },
+        {
+          "id": "p33",
+          "type": "point",
+          "at": [
+            -12.4,
+            27.05
+          ]
+        },
+        {
+          "id": "c24",
+          "type": "line",
+          "start": "p31",
+          "end": "p30"
+        },
+        {
+          "id": "c25",
+          "type": "arc",
+          "center": "p29",
+          "start": "p32",
+          "end": "p31"
+        },
+        {
+          "id": "c26",
+          "type": "line",
+          "start": "p33",
+          "end": "p32"
+        },
+        {
+          "id": "c27",
+          "type": "arc",
+          "center": "p28",
+          "start": "p30",
+          "end": "p33"
+        },
+        {
+          "id": "c34",
+          "type": "line",
+          "start": "p28",
+          "end": "p29",
+          "construction": true
+        },
+        {
+          "id": "p39",
+          "type": "point",
+          "at": [
+            -15.5,
+            58.05
+          ]
+        },
+        {
+          "id": "p40",
+          "type": "point",
+          "at": [
+            -15.5,
+            60.45
+          ]
+        },
+        {
+          "id": "p41",
+          "type": "point",
+          "at": [
+            -18.6,
+            58.05
+          ]
+        },
+        {
+          "id": "p42",
+          "type": "point",
+          "at": [
+            -18.6,
+            60.45
+          ]
+        },
+        {
+          "id": "p43",
+          "type": "point",
+          "at": [
+            -12.4,
+            60.45
+          ]
+        },
+        {
+          "id": "p44",
+          "type": "point",
+          "at": [
+            -12.4,
+            58.05
+          ]
+        },
+        {
+          "id": "c35",
+          "type": "line",
+          "start": "p42",
+          "end": "p41"
+        },
+        {
+          "id": "c36",
+          "type": "arc",
+          "center": "p40",
+          "start": "p43",
+          "end": "p42"
+        },
+        {
+          "id": "c37",
+          "type": "line",
+          "start": "p44",
+          "end": "p43"
+        },
+        {
+          "id": "c38",
+          "type": "arc",
+          "center": "p39",
+          "start": "p41",
+          "end": "p44"
+        },
+        {
+          "id": "c45",
+          "type": "line",
+          "start": "p39",
+          "end": "p40",
+          "construction": true
+        }
+      ],
+      "constraints": [
+        {
+          "id": "k1",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c2"
+        },
+        {
+          "id": "k2",
+          "type": "tangent",
+          "a": "c1",
+          "b": "c4"
+        },
+        {
+          "id": "k3",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c2"
+        },
+        {
+          "id": "k4",
+          "type": "tangent",
+          "a": "c3",
+          "b": "c4"
+        },
+        {
+          "id": "k5",
+          "type": "equal",
+          "a": "c2",
+          "b": "c4"
+        },
+        {
+          "id": "k10",
+          "type": "tangent",
+          "a": "c13",
+          "b": "c14"
+        },
+        {
+          "id": "k11",
+          "type": "tangent",
+          "a": "c13",
+          "b": "c16"
+        },
+        {
+          "id": "k12",
+          "type": "tangent",
+          "a": "c15",
+          "b": "c14"
+        },
+        {
+          "id": "k13",
+          "type": "tangent",
+          "a": "c15",
+          "b": "c16"
+        },
+        {
+          "id": "k14",
+          "type": "equal",
+          "a": "c14",
+          "b": "c16"
+        },
+        {
+          "id": "k19",
+          "type": "tangent",
+          "a": "c24",
+          "b": "c25"
+        },
+        {
+          "id": "k20",
+          "type": "tangent",
+          "a": "c24",
+          "b": "c27"
+        },
+        {
+          "id": "k21",
+          "type": "tangent",
+          "a": "c26",
+          "b": "c25"
+        },
+        {
+          "id": "k22",
+          "type": "tangent",
+          "a": "c26",
+          "b": "c27"
+        },
+        {
+          "id": "k23",
+          "type": "equal",
+          "a": "c25",
+          "b": "c27"
+        },
+        {
+          "id": "k28",
+          "type": "tangent",
+          "a": "c35",
+          "b": "c36"
+        },
+        {
+          "id": "k29",
+          "type": "tangent",
+          "a": "c35",
+          "b": "c38"
+        },
+        {
+          "id": "k30",
+          "type": "tangent",
+          "a": "c37",
+          "b": "c36"
+        },
+        {
+          "id": "k31",
+          "type": "tangent",
+          "a": "c37",
+          "b": "c38"
+        },
+        {
+          "id": "k32",
+          "type": "equal",
+          "a": "c36",
+          "b": "c38"
+        },
+        {
+          "id": "k38",
+          "type": "equal",
+          "a": "c2",
+          "b": "c14"
+        },
+        {
+          "id": "k39",
+          "type": "equal",
+          "a": "c2",
+          "b": "c25"
+        },
+        {
+          "id": "k40",
+          "type": "equal",
+          "a": "c2",
+          "b": "c36"
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "k6",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p5",
+          "signed": true,
+          "value": "d734"
+        },
+        {
+          "id": "k7",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p5",
+          "signed": true,
+          "value": "d735"
+        },
+        {
+          "id": "k8",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p6",
+          "signed": true,
+          "value": "d736"
+        },
+        {
+          "id": "k9",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p6",
+          "signed": true,
+          "value": "d737"
+        },
+        {
+          "id": "k15",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p17",
+          "signed": true,
+          "value": "d738"
+        },
+        {
+          "id": "k16",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p17",
+          "signed": true,
+          "value": "d739"
+        },
+        {
+          "id": "k17",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p18",
+          "signed": true,
+          "value": "d740"
+        },
+        {
+          "id": "k18",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p18",
+          "signed": true,
+          "value": "d741"
+        },
+        {
+          "id": "k24",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p28",
+          "signed": true,
+          "value": "d742"
+        },
+        {
+          "id": "k25",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p28",
+          "signed": true,
+          "value": "d743"
+        },
+        {
+          "id": "k26",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p29",
+          "signed": true,
+          "value": "d744"
+        },
+        {
+          "id": "k27",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p29",
+          "signed": true,
+          "value": "d745"
+        },
+        {
+          "id": "k33",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p39",
+          "signed": true,
+          "value": "d746"
+        },
+        {
+          "id": "k34",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p39",
+          "signed": true,
+          "value": "d747"
+        },
+        {
+          "id": "k35",
+          "type": "horizontal_distance",
+          "a": "p12",
+          "b": "p40",
+          "signed": true,
+          "value": "d748"
+        },
+        {
+          "id": "k36",
+          "type": "vertical_distance",
+          "a": "p12",
+          "b": "p40",
+          "signed": true,
+          "value": "d749"
+        },
+        {
+          "id": "k37",
+          "type": "radius",
+          "curve": "c2",
+          "value": "d750"
+        }
+      ],
+      "steps": [
+        {
+          "id": 1,
+          "kind": "slot",
+          "entities": [
+            "p5",
+            "p6",
+            "p7",
+            "p8",
+            "p9",
+            "p10",
+            "p12",
+            "p17",
+            "p18",
+            "p19",
+            "p20",
+            "p21",
+            "p22",
+            "p28",
+            "p29",
+            "p30",
+            "p31",
+            "p32",
+            "p33",
+            "p39",
+            "p40",
+            "p41",
+            "p42",
+            "p43",
+            "p44",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c11",
+            "c13",
+            "c14",
+            "c15",
+            "c16",
+            "c23",
+            "c24",
+            "c25",
+            "c26",
+            "c27",
+            "c34",
+            "c35",
+            "c36",
+            "c37",
+            "c38",
+            "c45"
+          ],
+          "constraints": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14",
+            "k15",
+            "k16",
+            "k17",
+            "k18",
+            "k19",
+            "k20",
+            "k21",
+            "k22",
+            "k23",
+            "k24",
+            "k25",
+            "k26",
+            "k27",
+            "k28",
+            "k29",
+            "k30",
+            "k31",
+            "k32",
+            "k33",
+            "k34",
+            "k35",
+            "k36",
+            "k37",
+            "k38",
+            "k39",
+            "k40"
+          ]
+        }
+      ]
+    },
+    {
+      "uid": "F372",
+      "name": "TwistNemaThroughSlotsCut",
+      "component": "C11",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F370",
+          "region": "r{c1[c2,c4],c2[c3,c1],c3[c4,c2],c4[c1,c3]}"
+        },
+        {
+          "sketch": "F370",
+          "region": "r{c13[c14,c16],c14[c15,c13],c15[c16,c14],c16[c13,c15]}"
+        },
+        {
+          "sketch": "F370",
+          "region": "r{c24[c25,c27],c25[c26,c24],c26[c27,c25],c27[c24,c26]}"
+        },
+        {
+          "sketch": "F370",
+          "region": "r{c35[c36,c38],c36[c37,c35],c37[c38,c36],c38[c35,c37]}"
+        },
+        {
+          "sketch": "F370",
+          "region": "r{c46[c47,c49],c47[c48,c46],c48[c49,c47],c49[c46,c48]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "d751"
+      },
+      "flip": true,
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F373",
+      "name": "TwistNemaCboreSlotsCut",
+      "component": "C11",
+      "type": "extrude",
+      "profiles": [
+        {
+          "sketch": "F371",
+          "region": "r{c1[c2,c4],c2[c3,c1],c3[c4,c2],c4[c1,c3]}"
+        },
+        {
+          "sketch": "F371",
+          "region": "r{c13[c14,c16],c14[c15,c13],c15[c16,c14],c16[c13,c15]}"
+        },
+        {
+          "sketch": "F371",
+          "region": "r{c24[c25,c27],c25[c26,c24],c26[c27,c25],c27[c24,c26]}"
+        },
+        {
+          "sketch": "F371",
+          "region": "r{c35[c36,c38],c36[c37,c35],c37[c38,c36],c38[c35,c37]}"
+        }
+      ],
+      "extent": {
+        "type": "distance",
+        "distance": "twist_m3_cbore_depth"
+      },
+      "flip": true,
+      "operation": "cut",
+      "participants": [
+        "F75.b0"
+      ]
+    },
+    {
+      "uid": "F374",
+      "name": "CheekTransitionFillets",
+      "component": "C11",
+      "type": "fillet",
+      "body": "F75.b0",
+      "edges": [
+        "E{F359:bottom|F366:side0}",
+        "E{F359:bottom|F367:side0}",
+        "E{F366:side0|F369:top}",
+        "E{F367:side0|F369:top}"
+      ],
+      "radius": "d752"
+    },
+    {
+      "uid": "F375",
+      "name": "MotorPlateFrontCornerFillets",
+      "component": "C11",
+      "type": "fillet",
+      "body": "F75.b0",
+      "edges": [
+        "E{F359:side1|F369:side0}",
+        "E{F359:side3|F369:side0}"
+      ],
+      "radius": "d753"
+    },
+    {
+      "uid": "F376",
+      "name": "Plane_TB_Upper",
+      "component": "C37",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_ubear_bot"
+      }
+    },
+    {
+      "uid": "F377",
+      "name": "Plane_TB_Lower",
+      "component": "C37",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_bot"
+      }
+    },
+    {
+      "uid": "F378",
+      "name": "Bearing6806UpperOuter",
+      "component": "C37",
+      "type": "cylinder",
+      "plane": "F376",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6806_od",
+      "height": "b6806_w",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F379",
+      "name": "Bearing6806UpperBore",
+      "component": "C37",
+      "type": "cylinder",
+      "plane": "F376",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6806_id",
+      "height": "d754",
+      "operation": "cut",
+      "participants": [
+        "F378.b0"
+      ]
+    },
+    {
+      "uid": "F380",
+      "name": "Bearing6806LowerOuter",
+      "component": "C37",
+      "type": "cylinder",
+      "plane": "F377",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6806_od",
+      "height": "b6806_w",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F381",
+      "name": "Bearing6806LowerBore",
+      "component": "C37",
+      "type": "cylinder",
+      "plane": "F377",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "b6806_id",
+      "height": "d755",
+      "operation": "cut",
+      "participants": [
+        "F380.b0"
+      ]
+    },
+    {
+      "uid": "F382",
+      "name": "Plane_TM_Face",
+      "component": "C38",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_motor_face"
+      }
+    },
+    {
+      "uid": "F383",
+      "name": "Plane_TM_PlateTop",
+      "component": "C38",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_plate_top"
+      }
+    },
+    {
+      "uid": "F384",
+      "name": "Plane_TM_Bot",
+      "component": "C38",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "d756"
+      }
+    },
+    {
+      "uid": "F385",
+      "name": "Nema17TwistBody",
+      "component": "C38",
+      "type": "box",
+      "plane": "F382",
+      "corner": [
+        "d757",
+        "d758"
+      ],
+      "length": "nema_w",
+      "width": "nema_w",
+      "height": "d759",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F386",
+      "name": "Nema17TwistPilot",
+      "component": "C38",
+      "type": "cylinder",
+      "plane": "F382",
+      "center": [
+        0.0,
+        "twist_cd"
+      ],
+      "diameter": "d760",
+      "height": "d761",
+      "operation": "join",
+      "participants": [
+        "F385.b0"
+      ]
+    },
+    {
+      "uid": "F387",
+      "name": "Nema17TwistShaft",
+      "component": "C38",
+      "type": "cylinder",
+      "plane": "F382",
+      "center": [
+        0.0,
+        "twist_cd"
+      ],
+      "diameter": "d762",
+      "height": "d763",
+      "operation": "join",
+      "participants": [
+        "F385.b0"
+      ]
+    },
+    {
+      "uid": "F388",
+      "name": "Nema17TwistShaftFlat",
+      "component": "C38",
+      "type": "box",
+      "plane": "F383",
+      "corner": [
+        "d764",
+        "d765"
+      ],
+      "length": "d766",
+      "width": "d767",
+      "height": "d768",
+      "operation": "cut",
+      "participants": [
+        "F385.b0"
+      ]
+    },
+    {
+      "uid": "F389",
+      "name": "Servo42DTwistBody",
+      "component": "C38",
+      "type": "box",
+      "plane": "F384",
+      "corner": [
+        "d769",
+        "d770"
+      ],
+      "length": "nema_w",
+      "width": "nema_w",
+      "height": "d771",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F390",
+      "name": "Plane_GH_GearBot",
+      "component": "C20",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_gear_bot"
+      }
+    },
+    {
+      "uid": "F391",
+      "name": "Plane_GH_HubBot",
+      "component": "C20",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_hub_bot"
+      }
+    },
+    {
+      "uid": "F392",
+      "name": "TwistDrivenGear56T",
+      "component": "C20",
+      "type": "gear",
+      "kind": "spur",
+      "plane": "F390",
+      "module": "twist_gear_m",
+      "teeth": "twist_z_gear",
+      "face_width": "twist_gear_w",
+      "backlash": "twist_gear_backlash",
+      "bore": {
+        "type": "plain",
+        "diameter": "d166"
+      },
+      "operation": "join",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F393",
+      "name": "ArmThruHub",
+      "component": "C20",
+      "type": "cylinder",
+      "plane": "F391",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d167",
+      "height": "d168",
+      "operation": "join",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F394",
+      "name": "ArmThruHubBore",
+      "component": "C20",
+      "type": "cylinder",
+      "plane": "F391",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d171",
+      "height": "d172",
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F395",
+      "name": "ArmHubFlatR",
+      "component": "C20",
+      "type": "box",
+      "plane": "F391",
+      "corner": [
+        "d173",
+        "d174"
+      ],
+      "length": "d175",
+      "width": "d176",
+      "height": "d177",
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F396",
+      "name": "ArmHubFlatL",
+      "component": "C20",
+      "type": "box",
+      "plane": "F391",
+      "corner": [
+        "d772",
+        "d773"
+      ],
+      "length": "d774",
+      "width": "d775",
+      "height": "d776",
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F397",
+      "name": "ArmHubThruBoltTop",
+      "component": "C20",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        121.0,
+        0.0
+      ],
+      "diameter": "d777",
+      "height": "d778",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F398",
+      "name": "ArmHubThruBoltBot",
+      "component": "C20",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        130.0,
+        0.0
+      ],
+      "diameter": "d779",
+      "height": "d780",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F107.b0"
+      ]
+    },
+    {
+      "uid": "F399",
+      "name": "Plane_AT_Bot",
+      "component": "C21",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_bot"
+      }
+    },
+    {
+      "uid": "F400",
+      "name": "Plane_AT_Front",
+      "component": "C21",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "twist_y_front"
+      }
+    },
+    {
+      "uid": "F401",
+      "name": "ArmTubeBearExt",
+      "component": "C21",
+      "type": "cylinder",
+      "plane": "F399",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "arm_tube_od",
+      "height": "d781",
+      "operation": "join",
+      "participants": [
+        "F108.b0"
+      ]
+    },
+    {
+      "uid": "F402",
+      "name": "ArmTubeBearExtBore",
+      "component": "C21",
+      "type": "cylinder",
+      "plane": "F399",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "arm_tube_id",
+      "height": "d782",
+      "operation": "cut",
+      "participants": [
+        "F108.b0"
+      ]
+    },
+    {
+      "uid": "F403",
+      "name": "ArmTubeThruBoltBot",
+      "component": "C21",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        130.0,
+        0.0
+      ],
+      "diameter": "d783",
+      "height": "d784",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F108.b0"
+      ]
+    },
+    {
+      "uid": "F404",
+      "name": "ArmTubeUpperPinHole",
+      "component": "C21",
+      "type": "cylinder",
+      "plane": "F400",
+      "center": [
+        0.0,
+        62.5
+      ],
+      "diameter": "m3_tap_d",
+      "height": "d785",
+      "operation": "cut",
+      "participants": [
+        "F108.b0"
+      ]
+    },
+    {
+      "uid": "F405",
+      "name": "Plane_UC_Top",
+      "component": "C40",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_top"
+      }
+    },
+    {
+      "uid": "F406",
+      "name": "Plane_UC_Step",
+      "component": "C40",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "d786"
+      }
+    },
+    {
+      "uid": "F407",
+      "name": "Plane_UC_Front",
+      "component": "C40",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "twist_y_front"
+      }
+    },
+    {
+      "uid": "F408",
+      "name": "UpperCollarStep",
+      "component": "C40",
+      "type": "cylinder",
+      "plane": "F406",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d787",
+      "height": "d788",
+      "operation": "new_body"
+    },
+    {
+      "uid": "F409",
+      "name": "UpperCollarBody",
+      "component": "C40",
+      "type": "cylinder",
+      "plane": "F405",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d789",
+      "height": "d790",
+      "operation": "join",
+      "participants": [
+        "F408.b0"
+      ]
+    },
+    {
+      "uid": "F410",
+      "name": "UpperCollarBore",
+      "component": "C40",
+      "type": "cylinder",
+      "plane": "F406",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "diameter": "d791",
+      "height": "d792",
+      "operation": "cut",
+      "participants": [
+        "F408.b0"
+      ]
+    },
+    {
+      "uid": "F411",
+      "name": "UpperCollarSetScrew",
+      "component": "C40",
+      "type": "cylinder",
+      "plane": "F407",
+      "center": [
+        0.0,
+        62.5
+      ],
+      "diameter": "m3_tap_d",
+      "height": "d793",
+      "operation": "cut",
+      "participants": [
+        "F408.b0"
+      ]
+    },
+    {
+      "uid": "F412",
+      "name": "Plane_TP_Bot",
+      "component": "C41",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_gear_bot"
+      }
+    },
+    {
+      "uid": "F413",
+      "name": "Plane_TP_Top",
+      "component": "C41",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "twist_z_gear_top"
+      }
+    },
+    {
+      "uid": "F414",
+      "name": "Plane_TP_Front",
+      "component": "C41",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xz",
+        "distance": "twist_y_front"
+      }
+    },
+    {
+      "uid": "F415",
+      "name": "TwistMotorPinion14T",
+      "component": "C41",
+      "type": "gear",
+      "kind": "spur",
+      "plane": "F412",
+      "center": [
+        0.0,
+        43.75
+      ],
+      "module": "twist_gear_m",
+      "teeth": "twist_z_pinion",
+      "face_width": "twist_gear_w",
+      "backlash": "twist_gear_backlash",
+      "bore": {
+        "type": "plain",
+        "diameter": "d794"
+      },
+      "operation": "new_body"
+    },
+    {
+      "uid": "F416",
+      "name": "TwistPinionClampHub",
+      "component": "C41",
+      "type": "cylinder",
+      "plane": "F413",
+      "center": [
+        0.0,
+        "twist_cd"
+      ],
+      "diameter": "d795",
+      "height": "d796",
+      "operation": "join",
+      "participants": [
+        "F415.b0"
+      ]
+    },
+    {
+      "uid": "F417",
+      "name": "TwistPinionBore",
+      "component": "C41",
+      "type": "cylinder",
+      "plane": "F412",
+      "center": [
+        0.0,
+        "twist_cd"
+      ],
+      "diameter": "d797",
+      "height": "d798",
+      "operation": "cut",
+      "participants": [
+        "F415.b0"
+      ]
+    },
+    {
+      "uid": "F418",
+      "name": "TwistPinionDFlat",
+      "component": "C41",
+      "type": "box",
+      "plane": "F412",
+      "corner": [
+        "d799",
+        "d800"
+      ],
+      "length": "d801",
+      "width": "d802",
+      "height": "d803",
+      "operation": "join",
+      "participants": [
+        "F415.b0"
+      ]
+    },
+    {
+      "uid": "F419",
+      "name": "TwistPinionSetScrew",
+      "component": "C41",
+      "type": "cylinder",
+      "plane": "F414",
+      "center": [
+        0.0,
+        101.75
+      ],
+      "diameter": "twist_m3_clr_d",
+      "height": "d804",
+      "operation": "cut",
+      "participants": [
+        "F415.b0"
+      ]
+    },
+    {
+      "uid": "F420",
+      "name": "TwistPinionNutSlot",
+      "component": "C41",
+      "type": "box",
+      "plane": "F413",
+      "corner": [
+        "d805",
+        "d806"
+      ],
+      "length": "d807",
+      "width": "d808",
+      "height": "d809",
+      "operation": "cut",
+      "participants": [
+        "F415.b0"
+      ]
+    },
+    {
+      "uid": "F421",
+      "name": "Arm_Twist",
+      "component": "C26",
+      "type": "as_built_joint",
+      "kind": "revolute",
+      "a": "O39",
+      "b": "O28",
+      "origin": {
+        "geometry": "z",
+        "frame_override": {
+          "origin": [
+            0.0,
+            0.0,
+            -104.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "limits": {
+        "rz": {
+          "min": "d810",
+          "max": "d811"
+        }
+      }
+    },
+    {
+      "uid": "F422",
+      "name": "Twist_Pinion_Spin",
+      "component": "C26",
+      "type": "as_built_joint",
+      "kind": "revolute",
+      "a": "O41",
+      "b": "O28",
+      "origin": {
+        "geometry": "z",
+        "frame_override": {
+          "origin": [
+            0.0,
+            43.75,
+            -110.0
+          ],
+          "z_axis": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "relative": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "uid": "F423",
+      "name": "Twist_GearLink",
+      "component": "C26",
+      "type": "motion_link",
+      "a": {
+        "joint": "F421",
+        "motion": "rz"
+      },
+      "b": {
+        "joint": "F422",
+        "motion": "rz"
+      },
+      "coupling": {
+        "type": "gear",
+        "ra": "twist_z_gear",
+        "rb": "twist_z_pinion"
+      },
+      "offset": "d812"
     }
   ],
   "bodies": [
@@ -19827,7 +23849,7 @@
     },
     {
       "uid": "F75.b0",
-      "name": "Twist_Motor_Block",
+      "name": "Twist_Housing",
       "material": "pla"
     },
     {
@@ -19880,7 +23902,7 @@
     },
     {
       "uid": "F107.b0",
-      "name": "Arm_Clamp_Collar",
+      "name": "Arm_Twist_Gear_Hub",
       "material": "pla"
     },
     {
@@ -20071,11 +24093,35 @@
       "uid": "F353.b0",
       "name": "Screw_X_Center_M4x40",
       "appearance": "paint_black"
+    },
+    {
+      "uid": "F378.b0",
+      "name": "Bearing_6806_Upper"
+    },
+    {
+      "uid": "F380.b0",
+      "name": "Bearing_6806_Lower"
+    },
+    {
+      "uid": "F385.b0",
+      "name": "NEMA17_Twist"
+    },
+    {
+      "uid": "F389.b0",
+      "name": "SERVO42D_Twist"
+    },
+    {
+      "uid": "F408.b0",
+      "name": "Upper_Retaining_Collar"
+    },
+    {
+      "uid": "F415.b0",
+      "name": "Twist_Motor_Pinion"
     }
   ],
   "statistics": {
     "created": "2026-12-06T23:53:53Z",
-    "last_saved": "2026-12-12T03:38:53Z",
+    "last_saved": "2026-12-12T06:41:43Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },
