@@ -64,6 +64,81 @@ def main() -> None:
     )
     p_eval.add_argument("--archive", action="store_true", help="Save Level 2 archive.npz + 10-tile contact_sheet.png")
 
+    p_promote = sub.add_parser(
+        "promote",
+        help="Run write-scope guard, compression gate, oscillation lock, budget check, and wave report",
+    )
+    p_promote.add_argument("--base-ref", type=str, default="champ-w0", help="Base Champion git ref")
+    p_promote.add_argument("--head-ref", type=str, default="HEAD", help="Challenger git ref")
+    p_promote.add_argument("--wave", type=int, default=1, help="Current wave number")
+    p_promote.add_argument("--policy-root", type=Path, default=Path("policy"), help="Path to policy/ root")
+    p_promote.add_argument("--runs-dir", type=Path, default=Path("runs"), help="Path to runs/ directory")
+    p_promote.add_argument("--out", type=Path, default=Path("runs/promote"), help="Output directory for report")
+
+    p_quorum = sub.add_parser(
+        "quorum",
+        help="Aggregate recurring failure signatures into 1-2 Sprint Bottlenecks + contrastive diffs",
+    )
+    p_quorum.add_argument(
+        "--eval-json",
+        type=Path,
+        required=True,
+        help="Path to eval_results.json or eval_summary.json",
+    )
+    p_quorum.add_argument("--out", type=Path, default=None, help="Optional output path for quorum JSON")
+
+    p_rewind = sub.add_parser(
+        "rewind-probe",
+        help="Replay trace.json to t_rewind, snapshot DEM bond_state, and run local perturbation grid",
+    )
+    p_rewind.add_argument("--trace", type=Path, required=True, help="Path to Level 1 trace.json")
+    p_rewind.add_argument("--t-offset", type=float, default=0.5, help="Seconds before peak event to rewind")
+    p_rewind.add_argument("--out", type=Path, default=None, help="Optional output path for probe JSON")
+
+    p_feedback = sub.add_parser(
+        "feedback",
+        help="Route typed human feedback (hint, anchor, scenario_defect, global_principle)",
+    )
+    p_feedback.add_argument(
+        "--type",
+        dest="feedback_type",
+        type=str,
+        required=True,
+        choices=["hint", "anchor", "scenario_defect", "global_principle"],
+        help="Typed human feedback category",
+    )
+    p_feedback.add_argument("--text", type=str, required=True, help="Human feedback text")
+    p_feedback.add_argument("--runs-dir", type=Path, default=Path("runs"), help="Path to runs/ directory")
+    p_feedback.add_argument("--trace-id", type=str, default=None, help="Trace ID (for anchor feedback)")
+    p_feedback.add_argument("--label", type=int, default=None, help="1-5 anchor rating (for anchor feedback)")
+    p_feedback.add_argument("--regime", type=str, default="unknown", help="Food/regime tag (for anchor feedback)")
+    p_feedback.add_argument("--wave", type=int, default=None, help="Optional wave number")
+
+    p_triage = sub.add_parser(
+        "triage",
+        help="Human triage for provisionally quarantined scenarios (scenario_defect or keep)",
+    )
+    p_triage.add_argument(
+        "--quarantine-dir",
+        type=Path,
+        default=Path("scenarios/quarantine"),
+        help="Path to scenarios/quarantine/ directory",
+    )
+    p_triage.add_argument("--scenario-id", type=str, required=True, help="Quarantined scenario_id to triage")
+    p_triage.add_argument(
+        "--verdict",
+        type=str,
+        required=True,
+        choices=["scenario_defect", "keep"],
+        help="Human triage verdict",
+    )
+    p_triage.add_argument(
+        "--restore-dir",
+        type=Path,
+        default=Path("scenarios/active"),
+        help="Destination directory when verdict is 'keep'",
+    )
+
     args = parser.parse_args()
     if args.cmd != "viewer":
         os.environ.setdefault("MUJOCO_GL", "egl")
@@ -231,6 +306,116 @@ def main() -> None:
             json.dumps(summary, indent=2, allow_nan=False),
             encoding="utf-8",
         )
+    elif args.cmd == "promote":
+        import dataclasses
+        import subprocess
+
+        from scoop_sim.exp import (
+            check_budget_cap,
+            check_compression_gate,
+            check_oscillation_lock,
+            check_write_scope,
+            generate_wave_report,
+        )
+        from scoop_sim.scenarios import SIM_ROOT
+
+        try:
+            repo_root = Path(
+                subprocess.check_output(
+                    ["git", "rev-parse", "--show-toplevel"],
+                    cwd=SIM_ROOT,
+                    text=True,
+                    stderr=subprocess.DEVNULL,
+                ).strip()
+            )
+        except Exception:
+            repo_root = SIM_ROOT.parent
+
+        runs_dir = Path(args.runs_dir)
+        out_dir = Path(args.out)
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        ws = check_write_scope(repo_root, args.base_ref, args.head_ref)
+        cg = check_compression_gate(args.policy_root, runs_dir / "skill_registry.json")
+        osc = check_oscillation_lock(runs_dir / "wave_history.json", current_changes=[])
+        bcap = check_budget_cap(runs_dir / "budget.json")
+
+        payload = {
+            "ok": bool(ws.ok and cg.ok and osc.ok and bcap.ok),
+            "write_scope": dataclasses.asdict(ws),
+            "compression_gate": dataclasses.asdict(cg),
+            "oscillation_lock": dataclasses.asdict(osc),
+            "budget_cap": dataclasses.asdict(bcap),
+        }
+        (out_dir / "promote_gates.json").write_text(
+            json.dumps(payload, indent=2, allow_nan=False),
+            encoding="utf-8",
+        )
+        report_md = generate_wave_report(
+            wave=args.wave,
+            active_evals=[],
+            tool_diff="\n".join(ws.changed_files),
+        )
+        (out_dir / "wave_report.md").write_text(report_md, encoding="utf-8")
+        print(json.dumps(payload, indent=2, allow_nan=False))
+    elif args.cmd == "quorum":
+        import dataclasses
+
+        from scoop_sim.eval import TrialEval
+        from scoop_sim.exp import compute_evidence_quorum
+
+        raw = json.loads(Path(args.eval_json).read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and "challenger" in raw:
+            items = raw["challenger"]
+        elif isinstance(raw, list):
+            items = raw
+        else:
+            parser.error("eval-json must be a list of TrialEval dicts or an eval_summary.json dict")
+
+        evals = [TrialEval.from_dict(item) for item in items]
+        q_res = compute_evidence_quorum(evals)
+        out_payload = dataclasses.asdict(q_res)
+        text = json.dumps(out_payload, indent=2, allow_nan=False)
+        if args.out is not None:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(text, encoding="utf-8")
+        print(text)
+    elif args.cmd == "rewind-probe":
+        import dataclasses
+
+        from scoop_sim.exp import rewind_and_probe
+
+        res = rewind_and_probe(args.trace, t_offset_s=args.t_offset)
+        text = json.dumps(dataclasses.asdict(res), indent=2, allow_nan=False)
+        if args.out is not None:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(text, encoding="utf-8")
+        print(text)
+    elif args.cmd == "feedback":
+        from scoop_sim.exp import route_human_feedback
+
+        rec = route_human_feedback(
+            args.feedback_type,
+            args.text,
+            args.runs_dir,
+            trace_id=args.trace_id,
+            label=args.label,
+            regime=args.regime,
+            wave=args.wave,
+        )
+        print(json.dumps(rec, indent=2, allow_nan=False))
+    elif args.cmd == "triage":
+        from scoop_sim.exp import triage_quarantined
+
+        res = triage_quarantined(
+            args.quarantine_dir,
+            args.scenario_id,
+            args.verdict,
+            restore_dir=args.restore_dir,
+        )
+        print(json.dumps(res, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
