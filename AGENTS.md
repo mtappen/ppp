@@ -5,6 +5,7 @@
 - **Separate branch per user**: Each user must do their work in their own dedicated branch rather than directly on `main`.
 - Before making edits or commits, check the current branch. If you are on `main`, switch to or create a branch for the current user (e.g., `<username>` or `<username>/<topic>`).
 - Do not commit or push directly to `main` unless explicitly instructed to perform a merge into `main`.
+- **Commit and push completed work**: After completing a task that modifies repository files (and verifying relevant tests/checks pass), stage only the files you intentionally created or modified (never unrelated untracked files), commit with a clear message, and push to the user's dedicated branch on `origin`.
 
 ## Implementation Workflow (Chunked TDD + Multi-Agent Review)
 
