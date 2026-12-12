@@ -139,6 +139,20 @@ def main() -> None:
         help="Destination directory when verdict is 'keep'",
     )
 
+    p_sess = sub.add_parser("session", help="Stateful step-by-step episode session for a live agentic policy")
+    sess_sub = p_sess.add_subparsers(dest="session_cmd", required=True)
+    p_s_start = sess_sub.add_parser("start", help="Start a new episode session")
+    p_s_start.add_argument("--scenario", type=Path, required=True)
+    p_s_start.add_argument("--seed", type=int, default=42)
+    p_s_start.add_argument("--session-dir", type=Path, required=True)
+    p_s_step = sess_sub.add_parser("step", help="Submit one macro tool command to an active session")
+    p_s_step.add_argument("--session-dir", type=Path, required=True)
+    p_s_step.add_argument("--tool", type=str, required=True)
+    p_s_step.add_argument("--args", type=str, default="{}", help="JSON object of tool arguments")
+    p_s_fin = sess_sub.add_parser("finish", help="Finalize session and render trace/archive/contact sheet")
+    p_s_fin.add_argument("--session-dir", type=Path, required=True)
+    p_s_fin.add_argument("--no-archive", action="store_true")
+
     args = parser.parse_args()
     if args.cmd != "viewer":
         os.environ.setdefault("MUJOCO_GL", "egl")
@@ -416,6 +430,18 @@ def main() -> None:
             restore_dir=args.restore_dir,
         )
         print(json.dumps(res, indent=2, allow_nan=False))
+    elif args.cmd == "session":
+        from scoop_sim.tools import session_finish, session_start, session_step
+
+        if args.session_cmd == "start":
+            out = session_start(args.scenario, seed=args.seed, session_dir=args.session_dir)
+        elif args.session_cmd == "step":
+            out = session_step(args.session_dir, args.tool, json.loads(args.args))
+        elif args.session_cmd == "finish":
+            out = session_finish(args.session_dir, save_archival=not bool(args.no_archive))
+        else:
+            parser.error(f"Unknown session subcommand: {args.session_cmd}")
+        print(json.dumps(out, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

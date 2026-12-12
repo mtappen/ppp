@@ -1556,15 +1556,17 @@ class ScoopEnv:
         q_cur = self._get_active_q()
         z_transit = max(self._robot_config.z_clear_m + 0.025, float(drop_z), 0.205)
 
-        drag_y = float(np.clip(entry_y + drag_len, -0.420, -0.265))
-        lift_pitch = float(np.clip(approach_pitch + lift_pitch_rate * 0.65, -0.45, 0.70))
-        pour_pitch = float(np.clip(-abs(pour_angle), -0.95, 0.0))
+        # Spoon cup faces -Y (local forward), so positive drag_len scoops forward in -Y
+        drag_y = float(np.clip(entry_y - drag_len, -0.420, -0.265))
+        lift_pitch = float(np.clip(approach_pitch + lift_pitch_rate * 0.65, -0.30, 0.20))
+        pour_pitch = -0.35
+        pour_roll = float(np.clip(abs(pour_angle) * 2.2, 0.0, 2.4))
 
-        # Cartesian phases: approach -> entry -> drag -> lift -> transit -> pour -> hold_pour -> clear
+        # Cartesian phases: approach -> entry -> drag -> lift -> transit -> pour -> clear
         cartesian_targets: list[tuple[np.ndarray, float, float, float]] = [
             (np.array([entry_x, entry_y, z_transit], dtype=np.float64), float(approach_pitch), 0.0, 0.40),
             (np.array([entry_x, entry_y, entry_z], dtype=np.float64), float(approach_pitch), 0.0, 0.45),
-            (np.array([entry_x, drag_y, entry_z], dtype=np.float64), float(approach_pitch + 0.10), 0.0, 0.65),
+            (np.array([entry_x, drag_y, entry_z], dtype=np.float64), float(approach_pitch + 0.12), 0.0, 0.65),
             (np.array([entry_x, drag_y, z_transit], dtype=np.float64), lift_pitch, 0.0, 0.55),
             (np.array([drop_x, drop_y, z_transit], dtype=np.float64), lift_pitch, 0.0, 0.65),
             (np.array([drop_x, drop_y, drop_z], dtype=np.float64), pour_pitch, 0.0, 0.55),
@@ -1575,7 +1577,7 @@ class ScoopEnv:
         peak_ik_cond = 1.0
         q_prev = q_cur.copy()
 
-        for xyz, pitch, roll, dur in cartesian_targets:
+        for idx, (xyz, pitch, roll, dur) in enumerate(cartesian_targets):
             ik_res = solve_ik(
                 self._model,
                 xyz,
@@ -1588,7 +1590,11 @@ class ScoopEnv:
                 peak_ik_cond = float("inf")
             else:
                 peak_ik_cond = max(peak_ik_cond, float(ik_res.cond_num))
-            q_next = ik_res.q if np.all(np.isfinite(ik_res.q)) else q_prev
+            q_next = ik_res.q.copy() if np.all(np.isfinite(ik_res.q)) else q_prev.copy()
+            # Apply axial Wrist_Roll pour directly on joint 5 (avoids IK roll singularity)
+            if idx == len(cartesian_targets) - 1 and pour_roll > 0.0:
+                lo_r, hi_r = self._robot_config.soft_joint_limits[5]
+                q_next[5] = float(np.clip(q_next[5] + pour_roll, lo_r, hi_r))
             waypoints.append(q_next)
             durations.append(dur)
             q_prev = q_next

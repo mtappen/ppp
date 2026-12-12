@@ -825,3 +825,215 @@ def run_mcp_stdio_server(scenario_path: Path | str, seed: int = 42) -> None:
             await server.run(read_stream, write_stream, server.create_initialization_options())
 
     asyncio.run(_serve())
+
+
+# ---------------------------------------------------------------------------
+# Stateful Episode Session CLI Helpers (for live Antigravity sub-instance policy)
+# ---------------------------------------------------------------------------
+
+
+def _summarize_belief_for_agent(belief_dict: dict[str, Any]) -> dict[str, Any]:
+    """Build a compact, strictly BeliefState-only summary for a live agentic policy."""
+    hm = belief_dict.get("pan_heightmap_m") or []
+    mask = belief_dict.get("pan_valid_mask") or []
+    bounds = belief_dict.get("pan_grid_bounds_m") or [-0.068, 0.068, -0.425, -0.258]
+    rows = len(hm)
+    cols = len(hm[0]) if rows > 0 else 0
+    xmin, xmax, ymin, ymax = [float(v) for v in bounds]
+
+    valid_vals: list[float] = []
+    best_h = -1.0
+    best_xy: list[float] | None = None
+    for r in range(rows):
+        for c in range(cols):
+            if bool(mask[r][c]) and hm[r][c] is not None:
+                val = float(hm[r][c])
+                valid_vals.append(val)
+                if val > best_h:
+                    best_h = val
+                    px = xmin + (c + 0.5) / max(cols, 1) * (xmax - xmin)
+                    py = ymin + (r + 0.5) / max(rows, 1) * (ymax - ymin)
+                    best_xy = [round(px, 4), round(py, 4)]
+
+    total_cells = max(1, rows * cols)
+    return {
+        "pan_grid_bounds_m": [round(xmin, 4), round(xmax, 4), round(ymin, 4), round(ymax, 4)],
+        "pan_pose_m": belief_dict.get("pan_pose_m"),
+        "bowl_pose_m": belief_dict.get("bowl_pose_m"),
+        "capture_arm_clear": belief_dict.get("capture_arm_clear"),
+        "valid_cell_fraction": round(len(valid_vals) / total_cells, 3),
+        "peak_xy_m": best_xy,
+        "peak_height_m": round(best_h, 4) if best_h >= 0.0 else None,
+        "mean_height_m": round(sum(valid_vals) / len(valid_vals), 4) if valid_vals else None,
+        "target_mass_g": belief_dict.get("target_mass_g"),
+        "tolerance_g": belief_dict.get("tolerance_g"),
+        "target_scoop_index": belief_dict.get("target_scoop_index"),
+        "multi_scoop_k": belief_dict.get("multi_scoop_k"),
+        "bowl_mass_g": belief_dict.get("bowl_mass_g"),
+        "last_scoop_delta_g": belief_dict.get("last_scoop_delta_g"),
+        "stroke_index": belief_dict.get("stroke_index"),
+        "elapsed_s": belief_dict.get("elapsed_s"),
+        "abort_cause": belief_dict.get("abort_cause"),
+    }
+
+
+def _replay_session_env(
+    session_state: dict[str, Any],
+) -> tuple[ScoopEnv, ScoopToolkit, ScenarioSpec]:
+    spec = load_scenario(Path(session_state["scenario_path"]))
+    env = ScoopEnv()
+    env.reset(spec, seed=int(session_state["seed"]))
+    toolkit = ScoopToolkit(env, allow_scratch=True)
+    for cmd in session_state.get("commands", []):
+        name = cmd["name"]
+        kwargs = dict(cmd.get("kwargs", {}))
+        if name == "execute_scoop_stroke":
+            toolkit.execute_scoop_stroke(**kwargs)
+        elif name == "execute_shake_retry":
+            toolkit.execute_shake_retry(**kwargs)
+        elif name == "clear_camera_view":
+            toolkit.clear_camera_view()
+        elif name == "inspect_spoon":
+            toolkit.inspect_spoon()
+        elif name == "tare_bowl_scale":
+            toolkit.tare_bowl_scale()
+        elif name == "safe_halt":
+            toolkit.safe_halt(str(kwargs.get("reason", "")))
+    return env, toolkit, spec
+
+
+def session_start(scenario_path: Path | str, seed: int, session_dir: Path | str) -> dict[str, Any]:
+    """Initialize a stateful agentic episode session and return observable BeliefState summary."""
+    sdir = Path(session_dir)
+    sdir.mkdir(parents=True, exist_ok=True)
+    spath = Path(scenario_path).resolve()
+    spec = load_scenario(spath)
+    env = ScoopEnv()
+    belief = env.reset(spec, seed=int(seed))
+    state = {
+        "scenario_path": str(spath),
+        "scenario_id": spec.scenario_id,
+        "seed": int(seed),
+        "commands": [],
+        "llm_steps": 0,
+        "halted": False,
+    }
+    (sdir / "session.json").write_text(json.dumps(state, indent=2), encoding="utf-8")
+    return {
+        "status": "started",
+        "session_dir": str(sdir.resolve()),
+        "llm_steps": 0,
+        "belief": _summarize_belief_for_agent(belief.to_json_dict()),
+    }
+
+
+def session_step(
+    session_dir: Path | str,
+    tool_name: str,
+    tool_args: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Execute one macro tool call in an active agentic episode session."""
+    sdir = Path(session_dir)
+    state_path = sdir / "session.json"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    if state.get("halted"):
+        return {"status": "already_halted", "llm_steps": state["llm_steps"]}
+
+    env, toolkit, _ = _replay_session_env(state)
+    kwargs = dict(tool_args or {})
+    if tool_name == "get_belief_state":
+        raw_out = toolkit.get_belief_state()
+    elif tool_name == "execute_scoop_stroke":
+        raw_out = toolkit.execute_scoop_stroke(**kwargs)
+        state["commands"].append({"name": tool_name, "kwargs": kwargs})
+    elif tool_name == "execute_shake_retry":
+        raw_out = toolkit.execute_shake_retry(**kwargs)
+        state["commands"].append({"name": tool_name, "kwargs": kwargs})
+    elif tool_name == "clear_camera_view":
+        raw_out = toolkit.clear_camera_view()
+        state["commands"].append({"name": tool_name, "kwargs": {}})
+    elif tool_name == "inspect_spoon":
+        raw_out = toolkit.inspect_spoon()
+        state["commands"].append({"name": tool_name, "kwargs": {}})
+    elif tool_name == "tare_bowl_scale":
+        raw_out = toolkit.tare_bowl_scale()
+        state["commands"].append({"name": tool_name, "kwargs": {}})
+    elif tool_name == "safe_halt":
+        raw_out = toolkit.safe_halt(str(kwargs.get("reason", "")))
+        state["commands"].append({"name": tool_name, "kwargs": {"reason": str(kwargs.get("reason", ""))}})
+        state["halted"] = True
+    else:
+        raise ValueError(f"Unsupported session tool: {tool_name!r}")
+
+    state["llm_steps"] = int(state.get("llm_steps", 0)) + 1
+    state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+    belief_dict = toolkit.get_belief_state()
+    return {
+        "status": "ok",
+        "tool": tool_name,
+        "llm_steps": state["llm_steps"],
+        "tool_meta": {
+            k: v
+            for k, v in (raw_out.items() if isinstance(raw_out, dict) else [])
+            if k not in ("belief", "pan_heightmap_m", "pan_valid_mask")
+        },
+        "belief": _summarize_belief_for_agent(belief_dict),
+    }
+
+
+def session_finish(session_dir: Path | str, save_archival: bool = True) -> dict[str, Any]:
+    """Finalize an agentic episode session, saving trace.json, summary.json, archive.npz & contact_sheet.png."""
+    sdir = Path(session_dir)
+    state = json.loads((sdir / "session.json").read_text(encoding="utf-8"))
+    env, toolkit, spec = _replay_session_env(state)
+    metrics = env.get_ground_truth_metrics()
+    llm_steps = int(state.get("llm_steps", 0))
+    llm_calls_per_scoop = float(llm_steps) / max(1, int(spec.multi_scoop_k))
+    metrics["llm_calls_per_scoop"] = llm_calls_per_scoop
+    metrics["llm_calls"] = llm_steps
+    metrics["halted"] = bool(state.get("halted", False))
+
+    manifest = TraceManifest(
+        sim_git_sha=str(getattr(env, "_sim_git_sha", "unknown")),
+        mjcf_hash=str(getattr(env, "_mjcf_hash", "unknown")),
+        food_preset_hash=str(getattr(env, "_food_preset_hash", "unknown")),
+        policy_git_sha=_get_git_sha(SIM_ROOT),
+        scenario_id=spec.scenario_id,
+        scenario_spec=dataclasses.asdict(spec),
+        physics_seed=int(state["seed"]),
+        sensor_seed=None,
+        control_latency_ms=0.0,
+        commands=list(state.get("commands", [])),
+        llm_calls_per_scoop=llm_calls_per_scoop,
+        summary=metrics,
+    )
+    trace_path = save_trace(manifest, sdir)
+    archive_path: str | None = None
+    contact_sheet_path: str | None = None
+    if save_archival:
+        rec = env.get_rollout_recording()
+        ap = save_archive(
+            sdir / "archive.npz",
+            rec["t"],
+            rec["qpos"],
+            env.get_resolved_xml(),
+            spec,
+            rec["kinematics_summary"],
+            phase_indices=rec["phase_indices"],
+            peak_indices=rec["peak_indices"],
+        )
+        cp = render_contact_sheet_from_archive(ap, sdir / "contact_sheet.png")
+        archive_path = str(ap)
+        contact_sheet_path = str(cp)
+
+    return {
+        "status": "finished",
+        "scenario_id": spec.scenario_id,
+        "llm_calls": llm_steps,
+        "llm_calls_per_scoop": llm_calls_per_scoop,
+        "metrics": metrics,
+        "trace_path": str(trace_path),
+        "archive_path": archive_path,
+        "contact_sheet_path": contact_sheet_path,
+    }
