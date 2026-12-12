@@ -240,6 +240,58 @@ class ScoopToolkit:
             }
         )
 
+    def execute_waypoints(
+        self,
+        waypoints: list[dict[str, float]],
+        return_clear: bool = True,
+    ) -> dict[str, Any]:
+        """Run a 1-12 waypoint smooth C2 trajectory; shares max_top_ups_per_scoop cap."""
+        cur_belief = self._env.get_belief_state()
+        scoop_idx = int(cur_belief.target_scoop_index)
+        used = self._strokes_per_scoop.get(scoop_idx, 0)
+        max_strokes = self.max_strokes_per_scoop
+
+        if used >= max_strokes:
+            return _sanitize_json_value(
+                {
+                    "ok": False,
+                    "cap_exceeded": True,
+                    "error": (
+                        f"Stroke cap exceeded for target_scoop_index={scoop_idx} "
+                        f"(max {max_strokes} strokes = 1 + {self._max_top_ups_per_scoop} top-ups)"
+                    ),
+                    "abort_cause": AbortCause.TIMEOUT.value,
+                    "belief": cur_belief.to_json_dict(),
+                }
+            )
+
+        res = self._env.execute_waypoints(
+            waypoints=waypoints,
+            return_clear=bool(return_clear),
+        )
+        self._strokes_per_scoop[scoop_idx] = used + 1
+        self._shakes_on_current_stroke = 0
+        self.total_strokes += 1
+
+        return _sanitize_json_value(
+            {
+                "ok": res.abort_cause == AbortCause.NONE,
+                "cap_exceeded": False,
+                "abort_cause": res.abort_cause.value,
+                "reflex_triggered": bool(res.reflex_triggered),
+                "reflex_strategy": res.reflex_strategy,
+                "duration_s": res.duration_s,
+                "n_substeps": int(res.n_substeps),
+                "peak_contact_force_n": res.peak_contact_force_n,
+                "peak_non_scrape_impulse_ns": res.peak_non_scrape_impulse_ns,
+                "peak_joint_err": res.peak_joint_err,
+                "peak_ik_cond": res.peak_ik_cond,
+                "mechanical_work_j": res.mechanical_work_j,
+                "telemetry": res.telemetry,
+                "belief": res.belief.to_json_dict(),
+            }
+        )
+
     def execute_shake_retry(
         self,
         shake_amp_rad: float,
@@ -364,7 +416,7 @@ class ScoopToolkit:
         return _sanitize_json_value(result)
 
     def get_mcp_tool_schemas(self, include_phase2: bool = False) -> list[dict[str, Any]]:
-        """Return unified JSON schemas for ScoopToolkit MCP tools (5 Phase 1 + 3 optional Phase 2)."""
+        """Return unified JSON schemas for ScoopToolkit MCP tools (6 Phase 1 + 3 optional Phase 2)."""
         schemas: list[dict[str, Any]] = [
             {
                 "name": "get_belief_state",
@@ -412,6 +464,51 @@ class ScoopToolkit:
                         "drop_z",
                         "pour_angle",
                     ],
+                },
+            },
+            {
+                "name": "execute_waypoints",
+                "description": (
+                    "Execute an expressive 1-12 waypoint smooth C2 quintic trajectory in world SI "
+                    "units (x, y, z, pitch, optional roll and duration_s) under the 50 Hz "
+                    "Safe-Retract reflex."
+                ),
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "waypoints": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 12,
+                            "description": "Ordered list of 1-12 Cartesian waypoints in world SI units.",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "x": {"type": "number", "description": "World X coordinate (m)"},
+                                    "y": {"type": "number", "description": "World Y coordinate (m)"},
+                                    "z": {"type": "number", "description": "World Z coordinate (m)"},
+                                    "pitch": {"type": "number", "description": "Spoon nose pitch (rad)"},
+                                    "roll": {
+                                        "type": "number",
+                                        "description": "Optional axial Wrist_Roll angle (rad)",
+                                        "default": 0.0,
+                                    },
+                                    "duration_s": {
+                                        "type": "number",
+                                        "description": "Segment duration in [0.15, 3.0] (s)",
+                                        "default": 0.50,
+                                    },
+                                },
+                                "required": ["x", "y", "z", "pitch"],
+                            },
+                        },
+                        "return_clear": {
+                            "type": "boolean",
+                            "description": "Whether to return to clear hover pose after final waypoint",
+                            "default": True,
+                        },
+                    },
+                    "required": ["waypoints"],
                 },
             },
             {
@@ -572,6 +669,8 @@ class PolicyHarness:
         args = action.get("args") if isinstance(action.get("args"), dict) else {}
         if tool == "execute_scoop_stroke":
             return toolkit.execute_scoop_stroke(**args)
+        if tool == "execute_waypoints":
+            return toolkit.execute_waypoints(**args)
         if tool == "execute_shake_retry":
             return toolkit.execute_shake_retry(**args)
         if tool == "safe_halt":
@@ -633,7 +732,7 @@ class PolicyHarness:
             try:
                 action = select_action(belief_dict)
                 res = self._dispatch_action(toolkit, action)
-                if action.get("tool") == "execute_scoop_stroke":
+                if action.get("tool") in ("execute_scoop_stroke", "execute_waypoints"):
                     strokes_this_scoop += 1
             except NotImplementedError:
                 escalate = True
@@ -817,6 +916,8 @@ def run_mcp_stdio_server(scenario_path: Path | str, seed: int = 42) -> None:
             out = toolkit.get_belief_state()
         elif name == "execute_scoop_stroke":
             out = toolkit.execute_scoop_stroke(**args)
+        elif name == "execute_waypoints":
+            out = toolkit.execute_waypoints(**args)
         elif name == "execute_shake_retry":
             out = toolkit.execute_shake_retry(**args)
         elif name == "safe_halt":
@@ -906,6 +1007,8 @@ def _replay_session_env(
         kwargs = dict(cmd.get("kwargs", {}))
         if name == "execute_scoop_stroke":
             toolkit.execute_scoop_stroke(**kwargs)
+        elif name == "execute_waypoints":
+            toolkit.execute_waypoints(**kwargs)
         elif name == "execute_shake_retry":
             toolkit.execute_shake_retry(**kwargs)
         elif name == "clear_camera_view":
@@ -962,6 +1065,9 @@ def session_step(
         raw_out = toolkit.get_belief_state()
     elif tool_name == "execute_scoop_stroke":
         raw_out = toolkit.execute_scoop_stroke(**kwargs)
+        state["commands"].append({"name": tool_name, "kwargs": kwargs})
+    elif tool_name == "execute_waypoints":
+        raw_out = toolkit.execute_waypoints(**kwargs)
         state["commands"].append({"name": tool_name, "kwargs": kwargs})
     elif tool_name == "execute_shake_retry":
         raw_out = toolkit.execute_shake_retry(**kwargs)

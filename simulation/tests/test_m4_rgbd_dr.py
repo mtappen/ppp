@@ -55,6 +55,7 @@ EXPECTED_PHASE1_BELIEF_FIELDS: tuple[str, ...] = (
 EXPECTED_PHASE1_TOOL_NAMES: set[str] = {
     "get_belief_state",
     "execute_scoop_stroke",
+    "execute_waypoints",
     "execute_shake_retry",
     "safe_halt",
     "run_policy_tool",
@@ -317,7 +318,7 @@ def test_phase2_active_perception_tools_and_no_oracle_leak() -> None:
     env.reset(spec, seed=42)
     tk = ScoopToolkit(env)
 
-    # 1. MCP tool schemas: Phase 1 default = 5 tools; include_phase2=True = 8 tools
+    # 1. MCP tool schemas: Phase 1 default = 6 tools; include_phase2=True = 9 tools
     schemas_p1_default = tk.get_mcp_tool_schemas()
     schemas_p1_explicit = tk.get_mcp_tool_schemas(include_phase2=False)
     schemas_p2 = tk.get_mcp_tool_schemas(include_phase2=True)

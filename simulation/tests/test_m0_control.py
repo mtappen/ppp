@@ -660,7 +660,7 @@ def test_safe_retract_reflex_torque_saturation_and_joint_limit(
         assert r.triggered is False
 
     q_over_limit = q_base.copy()
-    q_over_limit[3] = math.radians(180.5)  # Beyond +-180 deg hard cable stop
+    q_over_limit[3] = math.radians(185.0)  # Beyond +-180 deg hard cable stop (+ compliance tol)
     jlim_res = reflex.step(
         q_actual=q_over_limit,
         dq_actual=np.zeros(6),

@@ -421,7 +421,7 @@ class TestScoopToolkit:
                 tk_open.run_policy_tool("scratch", bad_name, {})
 
     def test_get_mcp_tool_schemas(self) -> None:
-        """get_mcp_tool_schemas() returns valid JSON schemas for all 5 unified tools."""
+        """get_mcp_tool_schemas() returns valid JSON schemas for all 6 unified tools."""
         env = _StubScoopEnv()
         tk = ScoopToolkit(env)  # type: ignore[arg-type]
         schemas = tk.get_mcp_tool_schemas()
@@ -432,6 +432,7 @@ class TestScoopToolkit:
         assert names == {
             "get_belief_state",
             "execute_scoop_stroke",
+            "execute_waypoints",
             "execute_shake_retry",
             "safe_halt",
             "run_policy_tool",

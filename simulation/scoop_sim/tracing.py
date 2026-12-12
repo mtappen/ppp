@@ -192,6 +192,8 @@ def replay_trace(
         cmd_name, kwargs = _extract_cmd_name_and_kwargs(cmd)
         if cmd_name == "execute_scoop_stroke":
             env.execute_scoop_stroke(**kwargs)
+        elif cmd_name == "execute_waypoints":
+            env.execute_waypoints(**kwargs)
         elif cmd_name == "execute_shake_retry":
             env.execute_shake_retry(**kwargs)
         elif cmd_name == "clear_camera_view":

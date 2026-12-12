@@ -61,11 +61,13 @@ STRICT ISOLATION RULES:
 
 COMMANDS (run from `/home/htappen/ppp`):
 1. Start: `uv --directory simulation run --no-sync scoop-sim session start --scenario {sc_rel} --seed {seed} --session-dir {sess_rel}`
-2. Step (up to 3 strokes): `uv --directory simulation run --no-sync scoop-sim session step --session-dir {sess_rel} --tool execute_scoop_stroke --args '<json>'`
-   (or `--tool execute_shake_retry --args '{{"shake_amp_rad": 0.14, "shake_hz": 4.0, "n_cycles": 2}}'`)
+2. Step (up to 3 strokes):
+   - Expressive custom trajectory: `uv --directory simulation run --no-sync scoop-sim session step --session-dir {sess_rel} --tool execute_waypoints --args '{{"waypoints": [{{"x": ..., "y": ..., "z": ..., "pitch": ..., "roll": 0.0, "duration_s": 0.5}}, ...]}}'`
+   - Or parametric macro: `uv --directory simulation run --no-sync scoop-sim session step --session-dir {sess_rel} --tool execute_scoop_stroke --args '<json>'`
+   - Or sticky-release shake: `uv --directory simulation run --no-sync scoop-sim session step --session-dir {sess_rel} --tool execute_shake_retry --args '<json>'`
 3. Finish: `uv --directory simulation run --no-sync scoop-sim session finish --session-dir {sess_rel}`
 
-Inspect `BeliefState` after every stroke (`bowl_mass_g`, `last_scoop_delta_g`, `abort_cause`, `peak_xy_m`, `peak_height_m`), adapt your next stroke to hit `50 g +/- 5 g` smoothly with minimal spillage and zero reflex triggers, then call `session finish` and return the final metrics via `finish`.""",
+Inspect `BeliefState` after every stroke (`target_mass_g`, `tolerance_g`, `bowl_mass_g`, `last_scoop_delta_g`, `abort_cause`, `peak_xy_m`, `peak_height_m`), design or adapt your next trajectory to hit `target_mass_g +/- tolerance_g` smoothly with minimal spillage and zero reflex triggers, then call `session finish` and return the final metrics via `finish`.""",
         schema=EPISODE_SCHEMA,
         role=f"Policy Agent ({sc_id})",
     )

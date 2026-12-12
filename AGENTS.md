@@ -19,3 +19,7 @@
 ## Live Agentic Policy Evaluation
 
 - To evaluate live Antigravity scooping policy sub-instances across scenario suites, always use the single reusable workflow `.agents/skills/agentic-eval/run_agentic_suite.py` via `run_workflow` (parameterized by `Args`) rather than generating one-off inline Python scripts.
+
+## Offline Dreaming & Harness Unhobbling
+
+- Periodically across completed waves (or after 3+ runs), run `.agents/skills/scoop-dream/run_dream.py` (`.agents/skills/scoop-dream/SKILL.md`) via `run_workflow` to consolidate cross-scenario findings, prune scar tissue, distill patterns into `policy/core_tools/`, and unhobble overly narrow wrappers/constraints.

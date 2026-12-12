@@ -474,13 +474,16 @@ class QuinticTrajectory:
         if ddq_end is not None:
             accs[-1] = np.asarray(ddq_end, dtype=np.float64)
 
-        # Smooth time-weighted finite-difference velocities & accelerations at internal knots
+        # Monotone-clamped time-weighted tangents at internal knots (prevents Z-sag & stop overshoot)
         for k in range(1, n_pts - 1):
             t_prev, t_next = durs[k - 1], durs[k]
             v_prev = (pts[k] - pts[k - 1]) / t_prev
             v_next = (pts[k + 1] - pts[k]) / t_next
-            vels[k] = (t_next * v_prev + t_prev * v_next) / (t_prev + t_next)
-            accs[k] = 2.0 * (v_next - v_prev) / (t_prev + t_next)
+            same_sign = (v_prev * v_next) > 0.0
+            v_blend = (t_next * v_prev + t_prev * v_next) / (t_prev + t_next)
+            a_blend = 2.0 * (v_next - v_prev) / (t_prev + t_next)
+            vels[k] = np.where(same_sign, v_blend, 0.0)
+            accs[k] = np.where(same_sign, a_blend, 0.0)
 
         self.waypoints = pts
         self.durations = durs
@@ -584,6 +587,22 @@ class SafeRetractReflex:
         self.z_clear_m: float = float(overrides.get("z_clear_m", reflex_cfg["z_clear_m"]))
         self.C_max_ns: float = float(
             overrides.get("C_max_ns", class1_cfg.get("C_max_ns", 2.5))
+        )
+        self.joint_limit_tol_m: float = float(
+            overrides.get("joint_limit_tol_m", reflex_cfg.get("joint_limit_tol_m", 0.004))
+        )
+        self.joint_limit_tol_rad: float = float(
+            overrides.get("joint_limit_tol_rad", reflex_cfg.get("joint_limit_tol_rad", 0.04))
+        )
+        self._joint_limit_tol: np.ndarray = np.array(
+            [
+                self.joint_limit_tol_rad
+                if model.jnt_type[mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, jname)]
+                == mujoco.mjtJoint.mjJNT_HINGE
+                else self.joint_limit_tol_m
+                for jname in self.config.joint_names
+            ],
+            dtype=np.float64,
         )
 
         self.buffer_maxlen: int = int(buffer_maxlen)
@@ -709,9 +728,9 @@ class SafeRetractReflex:
             and abs(contact_normal_vel_mps) < self.v_scrape_normal_max
         )
 
-        # 1. Hard joint limit violation -> joint-space reverse fallback
-        if np.any(q_act < self.config.hard_joint_limits[:, 0]) or np.any(
-            q_act > self.config.hard_joint_limits[:, 1]
+        # 1. Hard joint limit violation (beyond physical compliance tolerance) -> joint-space reverse fallback
+        if np.any(q_act < self.config.hard_joint_limits[:, 0] - self._joint_limit_tol) or np.any(
+            q_act > self.config.hard_joint_limits[:, 1] + self._joint_limit_tol
         ):
             traj = self._build_joint_space_reverse(q_act, dq_act, ddq_act)
             return ReflexStepResult(

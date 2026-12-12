@@ -1608,7 +1608,8 @@ class ScoopEnv:
         # Spoon cup faces -Y (local forward), so positive drag_len scoops forward in -Y
         drag_y = float(np.clip(entry_y - drag_len, -0.420, -0.265))
         lift_pitch = float(np.clip(approach_pitch + lift_pitch_rate * 0.65, -0.30, 0.20))
-        pour_pitch = -0.35
+        # Keep pour pitch level (pouring uses axial Wrist_Roll) to avoid Shoulder_Pitch branch flip
+        pour_pitch = 0.0
         pour_roll = float(np.clip(abs(pour_angle) * 2.2, 0.0, 2.4))
 
         # Cartesian phases: approach -> entry -> drag -> lift -> transit -> pour -> clear
@@ -1756,6 +1757,191 @@ class ScoopEnv:
             peak_ik_cond=peak_ik_cond,
             mechanical_work_j=work_j,
             telemetry={"bowl_delta_g": belief.last_scoop_delta_g},
+        )
+
+    def execute_waypoints(
+        self,
+        waypoints: Sequence[dict[str, float]],
+        return_clear: bool = True,
+    ) -> StrokeResult:
+        """Execute a 1-12 waypoint smooth C2 quintic trajectory under 50 Hz SafeRetractReflex."""
+        self._require_reset()
+        assert self._model is not None and self._data is not None
+        assert self._robot_config is not None and self._cohesion is not None
+
+        if not isinstance(waypoints, Sequence) or isinstance(waypoints, (str, bytes)):
+            raise ValueError("waypoints must be a non-empty sequence of waypoint dicts")
+        n_wp = len(waypoints)
+        if n_wp < 1 or n_wp > 12:
+            raise ValueError(f"waypoints length must be in [1, 12], got {n_wp}")
+
+        normalized: list[dict[str, float]] = []
+        for i, wp in enumerate(waypoints):
+            if not isinstance(wp, dict):
+                raise ValueError(f"Waypoint {i} must be a dict, got {type(wp).__name__}")
+            for req in ("x", "y", "z", "pitch"):
+                if req not in wp:
+                    raise ValueError(f"Waypoint {i} missing required field {req!r}")
+
+            x = float(wp["x"])
+            y = float(wp["y"])
+            z = float(wp["z"])
+            pitch = float(wp["pitch"])
+            roll = float(wp.get("roll", 0.0))
+            dur = float(wp.get("duration_s", 0.50))
+
+            for fname, fval in (
+                ("x", x),
+                ("y", y),
+                ("z", z),
+                ("pitch", pitch),
+                ("roll", roll),
+                ("duration_s", dur),
+            ):
+                if not math.isfinite(fval):
+                    raise ValueError(f"Waypoint {i} field {fname!r} must be finite, got {fval}")
+
+            if dur < 0.15 or dur > 3.0:
+                raise ValueError(
+                    f"Waypoint {i} duration_s must be in [0.15, 3.0], got {dur}"
+                )
+
+            normalized.append(
+                {
+                    "x": x,
+                    "y": y,
+                    "z": z,
+                    "pitch": pitch,
+                    "roll": roll,
+                    "duration_s": dur,
+                }
+            )
+
+        self._command_log.append(
+            {
+                "name": "execute_waypoints",
+                "kwargs": {
+                    "waypoints": normalized,
+                    "return_clear": bool(return_clear),
+                },
+            }
+        )
+
+        t_stroke_start = self._elapsed_s
+        prev_bowl_g = self._bowl_mass_g
+        q_cur = self._get_active_q()
+        lo_r, hi_r = self._robot_config.soft_joint_limits[5]
+
+        q_waypoints: list[np.ndarray] = [q_cur]
+        durations: list[float] = []
+        peak_ik_cond = 1.0
+        q_prev = q_cur.copy()
+
+        for wp in normalized:
+            xyz = np.array([wp["x"], wp["y"], wp["z"]], dtype=np.float64)
+            ik_res = solve_ik(
+                self._model,
+                xyz,
+                target_pitch=wp["pitch"],
+                target_roll=0.0,
+                q_init=q_prev,
+                config=self._robot_config,
+            )
+            if not math.isfinite(ik_res.cond_num):
+                peak_ik_cond = float("inf")
+            else:
+                peak_ik_cond = max(peak_ik_cond, float(ik_res.cond_num))
+            q_next = ik_res.q.copy() if np.all(np.isfinite(ik_res.q)) else q_prev.copy()
+            # Apply axial Wrist_Roll directly on joint 5 clamped to soft limits (avoids IK roll singularity)
+            q_next[5] = float(np.clip(wp["roll"], lo_r, hi_r))
+            q_waypoints.append(q_next)
+            durations.append(wp["duration_s"])
+            q_prev = q_next
+
+        if return_clear:
+            q_waypoints.append(SETTLE_CLEAR_Q.copy())
+            durations.append(0.45)
+
+        traj = QuinticTrajectory(q_waypoints, durations)
+        (
+            abort_cause,
+            reflex_triggered,
+            reflex_strategy,
+            dur_s,
+            n_substeps,
+            peak_force_n,
+            non_scrape_impulse_ns,
+            peak_joint_err,
+            work_j,
+        ) = self._run_trajectory_with_reflex(
+            traj,
+            ik_cond=peak_ik_cond,
+        )
+
+        # Brief settle so poured particles land in the bowl
+        dt = float(self._model.opt.timestep)
+        record_stride = max(1, int(round(1.0 / (15.0 * dt))))
+        settle_steps = int(round(0.20 / dt))
+        latency_sample_step: int | None = None
+        if (
+            isinstance(self._adapter, RgbdBeliefAdapter)
+            and float(self._adapter.dr_config.control_latency_ms) > 0.0
+        ):
+            lat_steps = int(
+                math.ceil(float(self._adapter.dr_config.control_latency_ms) * 1e-3 / dt)
+            )
+            settle_steps = max(settle_steps, lat_steps + 1)
+            latency_sample_step = settle_steps - 1 - lat_steps
+
+        arm_clear = bool(return_clear) and (not reflex_triggered)
+        self._stroke_index += 1
+        self._abort_cause = abort_cause
+        q_hold = self._data.ctrl[:6].copy()
+        for step_idx in range(settle_steps):
+            self._data.ctrl[:6] = q_hold
+            self._cohesion.apply(self._data)
+            mujoco.mj_step(self._model, self._data)
+            dur_s += dt
+            self._rec_step_counter += 1
+            if self._rec_step_counter % record_stride == 0 or step_idx == settle_steps - 1:
+                self._record_frame(t_stroke_start + dur_s, 0.0)
+            if latency_sample_step is not None and step_idx == latency_sample_step:
+                self._elapsed_s = t_stroke_start + dur_s
+                mid_bowl_g = self._measure_bowl_mass_g()
+                self._bowl_mass_g = mid_bowl_g
+                self._last_scoop_delta_g = mid_bowl_g - prev_bowl_g
+                self.get_belief_state(capture_arm_clear=arm_clear)
+        n_substeps += settle_steps
+
+        if math.isfinite(peak_ik_cond):
+            self._rec_peak_ik_cond = max(self._rec_peak_ik_cond, float(peak_ik_cond))
+        self._rec_max_impulse = max(self._rec_max_impulse, float(non_scrape_impulse_ns))
+        self._rec_phase_times["post_drop"] = t_stroke_start + dur_s
+
+        self._elapsed_s = t_stroke_start + dur_s
+        new_bowl_g = self._measure_bowl_mass_g()
+        delta_g = new_bowl_g - prev_bowl_g
+        self._bowl_mass_g = new_bowl_g
+        self._last_scoop_delta_g = delta_g
+
+        belief = self.get_belief_state(capture_arm_clear=arm_clear)
+        return StrokeResult(
+            belief=belief,
+            abort_cause=abort_cause,
+            reflex_triggered=reflex_triggered,
+            reflex_strategy=reflex_strategy,
+            duration_s=dur_s,
+            n_substeps=n_substeps,
+            peak_contact_force_n=peak_force_n,
+            peak_non_scrape_impulse_ns=non_scrape_impulse_ns,
+            peak_joint_err=peak_joint_err,
+            peak_ik_cond=peak_ik_cond,
+            mechanical_work_j=work_j,
+            telemetry={
+                "bowl_delta_g": belief.last_scoop_delta_g,
+                "n_waypoints": len(normalized),
+                "return_clear": bool(return_clear),
+            },
         )
 
     def execute_shake_retry(
