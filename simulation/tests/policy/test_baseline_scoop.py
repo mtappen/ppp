@@ -137,9 +137,8 @@ class TestBaselineScoopPlanner:
         assert PAN_FLOOR_Z <= args_r["entry_z"] < 0.185
         assert args_r["drag_len"] > 0.0
         assert abs(args_r["entry_x"] - peak_x_r) <= 0.025
-        # Drag path should pass near/through the peak Y coordinate
-        assert args_r["entry_y"] <= peak_y_r + 0.035
-        assert args_r["entry_y"] + args_r["drag_len"] >= peak_y_r - 0.035
+        # -Y drag interval [entry_y - drag_len, entry_y] must bracket peak_y_r
+        assert args_r["entry_y"] - args_r["drag_len"] <= peak_y_r <= args_r["entry_y"]
         # Drop targets bowl pose
         assert abs(args_r["drop_x"] - BOWL_POSE[0]) <= 0.03
         assert abs(args_r["drop_y"] - BOWL_POSE[1]) <= 0.03

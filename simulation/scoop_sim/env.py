@@ -1847,6 +1847,28 @@ class ScoopEnv:
                 q_init=q_prev,
                 config=self._robot_config,
             )
+            # Prevent mid-trajectory Shoulder_Pitch branch flips across 0 (which swing the arm
+            # downward through the pan/bowl) when a same-branch solution exists within 20 mm.
+            if (
+                abs(float(q_prev[2])) > 0.05
+                and np.all(np.isfinite(ik_res.q))
+                and float(ik_res.q[2]) * float(q_prev[2]) < 0.0
+            ):
+                same_branch_res = solve_ik(
+                    self._model,
+                    xyz,
+                    target_pitch=wp["pitch"],
+                    target_roll=0.0,
+                    q_init=q_prev,
+                    config=self._robot_config,
+                    pos_tol_m=0.020,
+                    pitch_tol_rad=math.radians(5.0),
+                )
+                if (
+                    same_branch_res.converged
+                    and float(same_branch_res.q[2]) * float(q_prev[2]) > 0.0
+                ):
+                    ik_res = same_branch_res
             if not math.isfinite(ik_res.cond_num):
                 peak_ik_cond = float("inf")
             else:
@@ -1949,6 +1971,10 @@ class ScoopEnv:
         shake_amp_rad: float,
         shake_hz: float,
         n_cycles: int = 2,
+        pour_roll: float = 2.0,
+        drop_x: float = 0.0,
+        drop_y: float = -0.115,
+        drop_z: float = 0.210,
     ) -> StrokeResult:
         """Execute a sticky-release flick/shake over the bowl and return updated BeliefState."""
         self._require_reset()
@@ -1962,6 +1988,10 @@ class ScoopEnv:
                     "shake_amp_rad": float(shake_amp_rad),
                     "shake_hz": float(shake_hz),
                     "n_cycles": int(n_cycles),
+                    "pour_roll": float(pour_roll),
+                    "drop_x": float(drop_x),
+                    "drop_y": float(drop_y),
+                    "drop_z": float(drop_z),
                 },
             }
         )
@@ -1970,16 +2000,18 @@ class ScoopEnv:
         prev_bowl_g = self._bowl_mass_g
         q_cur = self._get_active_q()
 
-        bowl_drop_xyz = np.array([0.0, -0.115, 0.195], dtype=np.float64)
+        bowl_drop_xyz = np.array([float(drop_x), float(drop_y), float(drop_z)], dtype=np.float64)
         ik_pour = solve_ik(
             self._model,
             bowl_drop_xyz,
-            target_pitch=-0.75,
+            target_pitch=0.0,
             target_roll=0.0,
             q_init=q_cur,
             config=self._robot_config,
         )
-        q_pour = ik_pour.q if np.all(np.isfinite(ik_pour.q)) else q_cur
+        q_pour = ik_pour.q.copy() if np.all(np.isfinite(ik_pour.q)) else q_cur.copy()
+        lo_r, hi_r = self._robot_config.soft_joint_limits[5]
+        q_pour[5] = float(np.clip(float(pour_roll), lo_r, hi_r))
         peak_ik_cond = float(ik_pour.cond_num) if math.isfinite(ik_pour.cond_num) else float("inf")
 
         cycles = max(1, int(n_cycles))
@@ -1987,9 +2019,11 @@ class ScoopEnv:
         amp = float(np.clip(abs(shake_amp_rad), 0.0, 0.5))
         shake_dur = float(np.clip(cycles / hz, 0.25, 2.0))
 
+        dur_to_pour = max(0.55, float(np.max(np.abs(q_pour[:2] - q_cur[:2]))) / 0.45)
+        dur_to_clear = max(0.55, float(np.max(np.abs(SETTLE_CLEAR_Q[:2] - q_pour[:2]))) / 0.45)
         waypoints = [q_cur, q_pour, q_pour.copy(), SETTLE_CLEAR_Q.copy()]
-        durations = [0.35, shake_dur, 0.35]
-        shake_overlay = (0.35, 0.35 + shake_dur, amp, hz)
+        durations = [dur_to_pour, shake_dur, dur_to_clear]
+        shake_overlay = (dur_to_pour, dur_to_pour + shake_dur, amp, hz)
 
         traj = QuinticTrajectory(waypoints, durations)
         (
@@ -2044,7 +2078,7 @@ class ScoopEnv:
         if math.isfinite(peak_ik_cond):
             self._rec_peak_ik_cond = max(self._rec_peak_ik_cond, float(peak_ik_cond))
         self._rec_max_impulse = max(self._rec_max_impulse, float(non_scrape_impulse_ns))
-        self._rec_phase_times["shake"] = t_retry_start + 0.35 + 0.5 * shake_dur
+        self._rec_phase_times["shake"] = t_retry_start + dur_to_pour + 0.5 * shake_dur
         self._rec_phase_times["post_drop"] = t_retry_start + dur_s
 
         self._elapsed_s = t_retry_start + dur_s

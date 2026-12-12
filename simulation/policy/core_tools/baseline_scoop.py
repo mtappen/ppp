@@ -130,10 +130,11 @@ def plan_baseline_scoop(belief: dict[str, Any]) -> dict[str, Any]:
     margin_y_front = min(0.055, 0.34 * (ymax - ymin))
 
     entry_x = min(xmax - margin_x, max(xmin + margin_x, peak_x))
-    entry_y = peak_y - 0.50 * desired_drag
-    entry_y = min(ymax - margin_y_front - 0.015, max(ymin + margin_y_back, entry_y))
+    # Spoon drags forward along -Y: center [entry_y - drag_len, entry_y] on peak_y
+    entry_y = peak_y + 0.50 * desired_drag
+    entry_y = min(ymax - margin_y_front, max(ymin + margin_y_back + 0.015, entry_y))
 
-    max_drag_avail = max(0.015, (ymax - margin_y_front) - entry_y)
+    max_drag_avail = max(0.015, entry_y - (ymin + margin_y_back))
     drag_len = min(desired_drag, max_drag_avail)
 
     # Higher (shallower) entry when remaining mass is small; keep tilted cup above pan floor & handle above rim

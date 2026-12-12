@@ -443,7 +443,7 @@ class ScoopToolkit:
                         "entry_y": {"type": "number", "description": "World Y entry coordinate (m)"},
                         "entry_z": {"type": "number", "description": "World Z entry coordinate (m)"},
                         "approach_pitch": {"type": "number", "description": "Spoon pitch at entry (rad)"},
-                        "drag_len": {"type": "number", "description": "Forward drag distance along +Y (m)"},
+                        "drag_len": {"type": "number", "description": "Forward drag distance along -Y (m)"},
                         "lift_pitch_rate": {"type": "number", "description": "Curl pitch rate during lift (rad/s)"},
                         "drop_x": {"type": "number", "description": "World X pour coordinate (m)"},
                         "drop_y": {"type": "number", "description": "World Y pour coordinate (m)"},
@@ -973,6 +973,29 @@ def _summarize_belief_for_agent(belief_dict: dict[str, Any]) -> dict[str, Any]:
                     py = ymin + (r + 0.5) / max(rows, 1) * (ymax - ymin)
                     best_xy = [round(px, 4), round(py, 4)]
 
+    heightmap_4x4: list[list[float | None]] = []
+    for br in range(4):
+        r0 = (br * rows) // 4
+        r1 = ((br + 1) * rows) // 4
+        row_4: list[float | None] = []
+        for bc in range(4):
+            c0 = (bc * cols) // 4
+            c1 = ((bc + 1) * cols) // 4
+            block_vals: list[float] = []
+            for r in range(r0, r1):
+                for c in range(c0, c1):
+                    if bool(mask[r][c]) and hm[r][c] is not None:
+                        block_vals.append(float(hm[r][c]))
+            row_4.append(round(sum(block_vals) / len(block_vals), 4) if block_vals else None)
+        heightmap_4x4.append(row_4)
+
+    raw_q = belief_dict.get("joint_q")
+    joint_q_rounded = (
+        [round(float(v), 3) for v in raw_q]
+        if isinstance(raw_q, (list, tuple))
+        else None
+    )
+
     total_cells = max(1, rows * cols)
     return {
         "pan_grid_bounds_m": [round(xmin, 4), round(xmax, 4), round(ymin, 4), round(ymax, 4)],
@@ -983,6 +1006,8 @@ def _summarize_belief_for_agent(belief_dict: dict[str, Any]) -> dict[str, Any]:
         "peak_xy_m": best_xy,
         "peak_height_m": round(best_h, 4) if best_h >= 0.0 else None,
         "mean_height_m": round(sum(valid_vals) / len(valid_vals), 4) if valid_vals else None,
+        "heightmap_4x4_m": heightmap_4x4,
+        "joint_q": joint_q_rounded,
         "target_mass_g": belief_dict.get("target_mass_g"),
         "tolerance_g": belief_dict.get("tolerance_g"),
         "target_scoop_index": belief_dict.get("target_scoop_index"),
@@ -1065,13 +1090,16 @@ def session_step(
         raw_out = toolkit.get_belief_state()
     elif tool_name == "execute_scoop_stroke":
         raw_out = toolkit.execute_scoop_stroke(**kwargs)
-        state["commands"].append({"name": tool_name, "kwargs": kwargs})
+        if not (isinstance(raw_out, dict) and raw_out.get("cap_exceeded")):
+            state["commands"].append({"name": tool_name, "kwargs": kwargs})
     elif tool_name == "execute_waypoints":
         raw_out = toolkit.execute_waypoints(**kwargs)
-        state["commands"].append({"name": tool_name, "kwargs": kwargs})
+        if not (isinstance(raw_out, dict) and raw_out.get("cap_exceeded")):
+            state["commands"].append({"name": tool_name, "kwargs": kwargs})
     elif tool_name == "execute_shake_retry":
         raw_out = toolkit.execute_shake_retry(**kwargs)
-        state["commands"].append({"name": tool_name, "kwargs": kwargs})
+        if not (isinstance(raw_out, dict) and raw_out.get("cap_exceeded")):
+            state["commands"].append({"name": tool_name, "kwargs": kwargs})
     elif tool_name == "clear_camera_view":
         raw_out = toolkit.clear_camera_view()
         state["commands"].append({"name": tool_name, "kwargs": {}})

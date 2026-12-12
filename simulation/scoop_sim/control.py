@@ -65,6 +65,7 @@ class RobotConfig:
         *,
         joint_names: Sequence[str] = ACTIVE_JOINT_NAMES,
         revolute_margin_deg: float = 5.0,
+        slide_margin_m: float = 0.010,
         z_clear_m: float = 0.185,
         spoon_tip_site: str = "spoon_tip",
     ) -> RobotConfig:
@@ -93,12 +94,13 @@ class RobotConfig:
             if model.jnt_type[jid] == mujoco.mjtJoint.mjJNT_HINGE:
                 s_lo = lo + margin_rad
                 s_hi = hi - margin_rad
-                if s_lo > s_hi:
-                    mid = 0.5 * (lo + hi)
-                    s_lo = s_hi = mid
-                soft_limits[i] = (s_lo, s_hi)
             else:
-                soft_limits[i] = (lo, hi)
+                s_lo = lo + slide_margin_m
+                s_hi = hi - slide_margin_m
+            if s_lo > s_hi:
+                mid = 0.5 * (lo + hi)
+                s_lo = s_hi = mid
+            soft_limits[i] = (s_lo, s_hi)
 
             if jid in jnt_to_act:
                 act_id = jnt_to_act[jid]
@@ -312,12 +314,18 @@ def solve_ik(
     d_ik = mujoco.MjData(model)
 
     # Analytical warm-start seeds avoiding the Shoulder_Pitch == 0 singularity
+    q_init_arr: np.ndarray | None = None
     seeds: list[np.ndarray] = []
     if q_init is not None:
-        seeds.append(np.asarray(q_init, dtype=np.float64).reshape(6))
+        q_init_arr = np.asarray(q_init, dtype=np.float64).reshape(6)
+        seeds.append(q_init_arr)
 
     gx_guess = float(np.clip(target_xyz[0], soft_lo[0], soft_hi[0]))
-    for q2_guess in (-0.35, 0.35):
+    if q_init_arr is not None and float(q_init_arr[2]) > 0.0:
+        q2_guesses = (0.35, -0.35)
+    else:
+        q2_guesses = (-0.35, 0.35)
+    for q2_guess in q2_guesses:
         q4_guess = float(np.clip(-target_pitch - q2_guess, soft_lo[4], soft_hi[4]))
         gy_guess = float(
             np.clip(target_xyz[1] + 0.185 - 0.400 * math.sin(q2_guess), soft_lo[1], soft_hi[1])
@@ -326,7 +334,14 @@ def solve_ik(
             np.array([gx_guess, gy_guess, q2_guess, 0.0, q4_guess, target_roll], dtype=np.float64)
         )
 
-    best: IKResult | None = None
+    best_unconverged: IKResult | None = None
+    converged_candidates: list[IKResult] = []
+    prefer_sign = (
+        0
+        if q_init_arr is None or abs(float(q_init_arr[2])) < 1e-6
+        else (1 if float(q_init_arr[2]) > 0.0 else -1)
+    )
+
     for seed in seeds:
         res = _run_ik_from_seed(
             model=model,
@@ -349,12 +364,19 @@ def solve_ik(
             ik_cond_max=ik_cond_max,
         )
         if res.converged:
-            return res
-        if best is None or res.pos_err_m < best.pos_err_m:
-            best = res
+            if prefer_sign == 0 or (float(res.q[2]) * prefer_sign > 0.0):
+                return res
+            converged_candidates.append(res)
+        elif best_unconverged is None or res.pos_err_m < best_unconverged.pos_err_m:
+            best_unconverged = res
 
-    assert best is not None
-    return best
+    if converged_candidates:
+        if q_init_arr is not None:
+            return min(converged_candidates, key=lambda r: float(np.linalg.norm(r.q - q_init_arr)))
+        return converged_candidates[0]
+
+    assert best_unconverged is not None
+    return best_unconverged
 
 
 def is_reachable(
@@ -572,6 +594,9 @@ class SafeRetractReflex:
         self.F_slam_duration_s: float = float(
             overrides.get("F_slam_duration_s", reflex_cfg["F_slam_duration_s"])
         )
+        self.F_floor_max: float = float(
+            overrides.get("F_floor_max", reflex_cfg.get("F_floor_max", 35.0))
+        )
         self.F_scrape_max: float = float(overrides.get("F_scrape_max", reflex_cfg["F_scrape_max"]))
         self.v_scrape_normal_max: float = float(
             overrides.get("v_scrape_normal_max", reflex_cfg["v_scrape_normal_max"])
@@ -724,7 +749,7 @@ class SafeRetractReflex:
 
         scrape_exempt = bool(
             is_floor_contact
-            and contact_normal_force_n < self.F_scrape_max
+            and contact_normal_force_n < self.F_floor_max
             and abs(contact_normal_vel_mps) < self.v_scrape_normal_max
         )
 

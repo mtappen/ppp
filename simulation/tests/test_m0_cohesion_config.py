@@ -104,7 +104,8 @@ def test_experimentation_yaml_defaults_and_bounds() -> None:
     expected_floats: dict[str, float] = {
         # Reflex thresholds
         "F_slam_max": 12.0,
-        "F_slam_duration_s": 0.010,
+        "F_slam_duration_s": 0.040,
+        "F_floor_max": 35.0,
         "F_scrape_max": 4.0,
         "v_scrape_normal_max": 0.05,
         "e_max": 0.05,

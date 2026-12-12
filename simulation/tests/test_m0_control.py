@@ -132,6 +132,7 @@ def test_abort_cause_and_robot_config(gantry_model: mujoco.MjModel) -> None:
     assert cfg.soft_joint_limits.shape == (6, 2)
 
     margin_5deg = math.radians(5.0)
+    slide_margin_m = 0.010
     for idx, jname in enumerate(ACTIVE_JOINT_NAMES):
         jid = mujoco.mj_name2id(gantry_model, mujoco.mjtObj.mjOBJ_JOINT, jname)
         hard_lo, hard_hi = gantry_model.jnt_range[jid]
@@ -146,6 +147,10 @@ def test_abort_cause_and_robot_config(gantry_model: mujoco.MjModel) -> None:
             # 5 deg soft margin applied on revolute cable/mechanical stops
             assert soft_lo == pytest.approx(hard_lo + margin_5deg, abs=1e-4)
             assert soft_hi == pytest.approx(hard_hi - margin_5deg, abs=1e-4)
+        else:
+            # 10 mm soft margin applied on prismatic gantry stops
+            assert soft_lo == pytest.approx(hard_lo + slide_margin_m, abs=1e-4)
+            assert soft_hi == pytest.approx(hard_hi - slide_margin_m, abs=1e-4)
 
     # Specifically verify Arm_Twist (idx 3) and Wrist_Roll (idx 5) are clamped to +-175 deg
     deg175 = math.radians(175.0)
@@ -444,7 +449,7 @@ def test_safe_retract_reflex_rim_slam_vs_floor_scrape(
     # Ring buffer should be capped at 10 samples (0.2 s @ 50 Hz)
     assert len(reflex.joint_buffer) == 10
 
-    # (B) Brief sub-10 ms rim spike should NOT trigger FORCE_LIMIT
+    # (B) Brief rim spike (<= F_slam_duration_s = 0.040 s) should NOT trigger FORCE_LIMIT
     brief_res = reflex.step(
         q_actual=q_in_pan,
         dq_actual=dq_moving,
@@ -455,12 +460,25 @@ def test_safe_retract_reflex_rim_slam_vs_floor_scrape(
         contact_normal_vel_mps=0.10,
         is_floor_contact=False,
         ik_cond=5.0,
-        dt=0.005,
+        dt=0.02,
     )
     assert brief_res.triggered is False
     assert brief_res.abort_cause == AbortCause.NONE
 
-    # (C) Sustained forced rim slam (> 12.0 N for > 10 ms) triggers vertical-first C2 retract
+    # (C) Sustained forced rim slam (> 12.0 N for > F_slam_duration_s = 0.040 s) triggers vertical-first C2 retract
+    mid_res = reflex.step(
+        q_actual=q_in_pan,
+        dq_actual=dq_moving,
+        ddq_actual=ddq_zero,
+        q_cmd=q_in_pan,
+        actuator_force=zero_force,
+        contact_normal_force_n=15.0,
+        contact_normal_vel_mps=0.12,
+        is_floor_contact=False,
+        ik_cond=5.0,
+        dt=0.02,
+    )
+    assert mid_res.triggered is False
     slam_res = reflex.step(
         q_actual=q_in_pan,
         dq_actual=dq_moving,
@@ -513,18 +531,21 @@ def test_safe_retract_reflex_rim_slam_vs_floor_scrape(
     # (C2) Hard pan-floor slam (is_floor_contact=True, but force > F_slam_max & |v_n| > v_scrape_normal_max)
     # must NOT be exempted by the floor-scrape exemption
     reflex.reset()
-    floor_slam_res = reflex.step(
-        q_actual=q_in_pan,
-        dq_actual=dq_moving,
-        ddq_actual=ddq_zero,
-        q_cmd=q_in_pan,
-        actuator_force=zero_force,
-        contact_normal_force_n=15.0,
-        contact_normal_vel_mps=0.12,
-        is_floor_contact=True,
-        ik_cond=5.0,
-        dt=0.02,
-    )
+    floor_slam_res = None
+    for _ in range(3):  # 3 * 0.02 s = 0.06 s > F_slam_duration_s (0.040 s)
+        floor_slam_res = reflex.step(
+            q_actual=q_in_pan,
+            dq_actual=dq_moving,
+            ddq_actual=ddq_zero,
+            q_cmd=q_in_pan,
+            actuator_force=zero_force,
+            contact_normal_force_n=15.0,
+            contact_normal_vel_mps=0.12,
+            is_floor_contact=True,
+            ik_cond=5.0,
+            dt=0.02,
+        )
+    assert floor_slam_res is not None
     assert floor_slam_res.scrape_exempt is False
     assert floor_slam_res.triggered is True
     assert floor_slam_res.abort_cause == AbortCause.FORCE_LIMIT

@@ -124,6 +124,8 @@ Structure strictly into:
 3. **Part B — Simulator, Harness & Core-Tool Upgrades** (P0/P1/P2 engineering actions)
 4. **Part C — Next-Wave Scenario Proposals** (3–5 feasible adversarial scenarios)
 
+ANTI-OVER-CONSTRAINT FILTER (MANDATORY): Reject or rewrite any proposal that prescribes *how* the live policy agent must move (magic angles, rigid entry_z corridors, step-by-step numeric recipes). Only accept changes that fix genuine physics/harness bugs, improve observation clarity, or expand expressive action primitives so the policy agent stays free to invent its own trajectories.
+
 Return ONLY the clean Markdown document.""",
     schema={"type": "string"},
     role="Pareto Synthesizer",
