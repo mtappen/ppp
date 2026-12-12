@@ -341,7 +341,7 @@ def test_execute_shake_retry_holds_tilted_wrist_roll(
     light_scenario_spec: ScenarioSpec,
     robot_config: RobotConfig,
 ) -> None:
-    """execute_shake_retry holds tilted axial Wrist_Roll (|q[5]| > 1.0) rather than upright 0.0."""
+    """execute_shake_retry holds tilted Arm_Twist pour roll (|q[3]| > 1.0) rather than upright 0.0."""
     env = ScoopEnv()
     env.reset(light_scenario_spec, seed=42)
 
@@ -351,11 +351,11 @@ def test_execute_shake_retry_holds_tilted_wrist_roll(
 
     rec = env.get_rollout_recording()
     qpos_traj = np.asarray(rec["qpos"], dtype=np.float64)
-    # Active joint 5 is Wrist_Roll
-    wrist_roll_traj = qpos_traj[:, 5]
-    peak_abs_roll = float(np.max(np.abs(wrist_roll_traj)))
+    # Active joint 3 is Arm_Twist (the roll axis that tilts/inverts the spoon cup)
+    arm_twist_traj = qpos_traj[:, 3]
+    peak_abs_roll = float(np.max(np.abs(arm_twist_traj)))
     assert peak_abs_roll > 1.0, (
-        f"Expected tilted Wrist_Roll (|q[5]| > 1.0 rad) during shake retry, got max |q[5]|={peak_abs_roll:.3f}"
+        f"Expected tilted Arm_Twist (|q[3]| > 1.0 rad) during shake retry, got max |q[3]|={peak_abs_roll:.3f}"
     )
 
     # Custom optional pour_roll & drop pose kwargs are accepted and clamped to soft limits
@@ -378,8 +378,8 @@ def test_execute_shake_retry_holds_tilted_wrist_roll(
     )
     assert res_clamped.abort_cause == AbortCause.NONE
     rec_after = env.get_rollout_recording()
-    hard_roll_hi = float(robot_config.hard_joint_limits[5, 1])
-    assert float(np.max(np.abs(rec_after["qpos"][:, 5]))) <= hard_roll_hi + 0.05
+    hard_twist_hi = float(robot_config.hard_joint_limits[3, 1])
+    assert float(np.max(np.abs(rec_after["qpos"][:, 3]))) <= hard_twist_hi + 0.05
 
 
 def test_mcp_schema_drag_len_documents_minus_y(light_scenario_spec: ScenarioSpec) -> None:

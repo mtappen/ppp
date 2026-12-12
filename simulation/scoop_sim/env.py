@@ -903,6 +903,8 @@ class ScoopEnv:
         self._total_mechanical_work_j: float = 0.0
         self._max_penetration_m: float = 0.0
         self._solver_converged: bool = True
+        self._last_contact_pair: str | None = None
+        self._last_abort_tip_xyz: list[float] | None = None
 
         # Command log & ~15 Hz rollout recording (for Level 1 trace.json & Level 2 archive.npz)
         self._command_log: list[dict[str, Any]] = []
@@ -1322,16 +1324,24 @@ class ScoopEnv:
             "bowl_mass_g": 0.0,
         }
 
-    def _sense_spoon_obstacle_contact(self) -> tuple[float, float, bool]:
-        """Return (max_normal_force_n, max_normal_vel_mps, is_floor_only_contact)."""
+    def _sense_spoon_obstacle_contact(self) -> tuple[float, float, bool, float, str | None]:
+        """Return (contact_fn_n, contact_vn_mps, is_floor_only, non_floor_fn_n, peak_pair).
+
+        Ignores zero-force broadphase/margin contacts (fn <= 1e-3 N) so a non-touching
+        proximity contact with a wall cannot misclassify floor-scrape forces as wall slams.
+        Computes true contact-point relative normal velocity (v_com + omega x r) rather than
+        body CoM velocity so pitching/curling on the pan floor stays scrape-exempt.
+        """
         assert self._model is not None and self._data is not None
         model = self._model
         data = self._data
 
-        max_fn = 0.0
-        max_vn = 0.0
-        saw_obstacle = False
-        saw_non_floor = False
+        max_floor_fn = 0.0
+        max_floor_vn = 0.0
+        max_non_floor_fn = 0.0
+        max_non_floor_vn = 0.0
+        peak_floor_pair: str | None = None
+        peak_non_floor_pair: str | None = None
         c_force = np.zeros(6, dtype=np.float64)
 
         for i in range(data.ncon):
@@ -1339,34 +1349,48 @@ class ScoopEnv:
             g1 = int(con.geom1)
             g2 = int(con.geom2)
             if g1 in self._spoon_geom_ids and g2 in self._obstacle_geom_ids:
-                obs_g = g2
+                spoon_g, obs_g = g1, g2
             elif g2 in self._spoon_geom_ids and g1 in self._obstacle_geom_ids:
-                obs_g = g1
+                spoon_g, obs_g = g2, g1
             else:
                 continue
 
-            saw_obstacle = True
-            if obs_g not in self._floor_geom_ids:
-                saw_non_floor = True
-
             mujoco.mj_contactForce(model, data, i, c_force)
             fn = abs(float(c_force[0]))
-            if fn > max_fn:
-                max_fn = fn
+            if fn <= 1e-3:
+                continue
 
             b1 = int(model.geom_bodyid[g1])
             b2 = int(model.geom_bodyid[g2])
-            nx, ny, nz = float(con.frame[0]), float(con.frame[1]), float(con.frame[2])
-            vn = abs(
-                (float(data.cvel[b2, 3]) - float(data.cvel[b1, 3])) * nx
-                + (float(data.cvel[b2, 4]) - float(data.cvel[b1, 4])) * ny
-                + (float(data.cvel[b2, 5]) - float(data.cvel[b1, 5])) * nz
-            )
-            if vn > max_vn:
-                max_vn = vn
+            cpos = con.pos
+            r1 = cpos - data.subtree_com[b1]
+            r2 = cpos - data.subtree_com[b2]
+            v1 = data.cvel[b1, 3:6] + np.cross(data.cvel[b1, 0:3], r1)
+            v2 = data.cvel[b2, 3:6] + np.cross(data.cvel[b2, 0:3], r2)
+            vn = abs(float(np.dot(v2 - v1, con.frame[0:3])))
 
-        is_floor_contact = saw_obstacle and not saw_non_floor
-        return max_fn, max_vn, is_floor_contact
+            sname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, spoon_g) or f"g{spoon_g}"
+            oname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, obs_g) or f"g{obs_g}"
+            pair_str = f"{sname} -> {oname}"
+
+            if obs_g in self._floor_geom_ids:
+                if fn > max_floor_fn:
+                    max_floor_fn = fn
+                    peak_floor_pair = pair_str
+                if vn > max_floor_vn:
+                    max_floor_vn = vn
+            else:
+                if fn > max_non_floor_fn:
+                    max_non_floor_fn = fn
+                    peak_non_floor_pair = pair_str
+                if vn > max_non_floor_vn:
+                    max_non_floor_vn = vn
+
+        if max_non_floor_fn > 1e-3:
+            return max_non_floor_fn, max_non_floor_vn, False, max_non_floor_fn, peak_non_floor_pair
+        if max_floor_fn > 1e-3:
+            return max_floor_fn, max_floor_vn, True, 0.0, peak_floor_pair
+        return 0.0, 0.0, False, 0.0, None
 
     def _compute_rim_clearance(self) -> float:
         """Compute minimum 3D Euclidean distance from spoon_tip to pan or bowl rim."""
@@ -1436,6 +1460,8 @@ class ScoopEnv:
         interval_impulse_ns = 0.0
         peak_joint_err = 0.0
         work_j = 0.0
+        self._last_contact_pair = None
+        self._last_abort_tip_xyz = None
 
         class0_cfg = self._exp_cfg.get("class0", {}) if isinstance(self._exp_cfg, dict) else {}
         multi_k = int(self._spec.multi_scoop_k) if self._spec is not None else 1
@@ -1507,11 +1533,13 @@ class ScoopEnv:
                 break
 
             if (not in_retract) and (n_substeps % reflex_stride == 0):
-                fn, vn, is_floor = self._sense_spoon_obstacle_contact()
+                fn, vn, is_floor, non_floor_fn, contact_pair = self._sense_spoon_obstacle_contact()
                 if fn > peak_force_n:
                     peak_force_n = fn
-                if not is_floor and fn > 0.0:
-                    d_imp = fn * (dt * reflex_stride)
+                    if contact_pair is not None:
+                        self._last_contact_pair = contact_pair
+                if non_floor_fn > 0.0:
+                    d_imp = non_floor_fn * (dt * reflex_stride)
                     non_scrape_impulse_ns += d_imp
                     interval_impulse_ns += d_imp
 
@@ -1533,6 +1561,10 @@ class ScoopEnv:
                     reflex_triggered = True
                     abort_cause = res.abort_cause
                     reflex_strategy = res.strategy
+                    if contact_pair is not None:
+                        self._last_contact_pair = contact_pair
+                    tip_now = data.site_xpos[self._tip_id]
+                    self._last_abort_tip_xyz = [round(float(v), 4) for v in tip_now]
                     self._reflex_count += 1
                     if res.retract_trajectory is not None:
                         active_traj = res.retract_trajectory
@@ -1608,9 +1640,9 @@ class ScoopEnv:
         # Spoon cup faces -Y (local forward), so positive drag_len scoops forward in -Y
         drag_y = float(np.clip(entry_y - drag_len, -0.420, -0.265))
         lift_pitch = float(np.clip(approach_pitch + lift_pitch_rate * 0.65, -0.30, 0.20))
-        # Keep pour pitch level (pouring uses axial Wrist_Roll) to avoid Shoulder_Pitch branch flip
-        pour_pitch = 0.0
-        pour_roll = float(np.clip(abs(pour_angle) * 2.2, 0.0, 2.4))
+        # Combine nose-down pitch + Arm_Twist roll to tilt the spoon cup 80-90 deg over the bowl
+        pour_pitch = -0.75 if abs(pour_angle) > 0.2 else 0.0
+        pour_roll = float(np.clip(abs(pour_angle) * 2.0, 0.0, 2.1))
 
         # Cartesian phases: approach -> entry -> drag -> lift -> transit -> pour -> clear
         cartesian_targets: list[tuple[np.ndarray, float, float, float]] = [
@@ -1619,7 +1651,7 @@ class ScoopEnv:
             (np.array([entry_x, drag_y, entry_z], dtype=np.float64), float(approach_pitch + 0.12), 0.0, 0.65),
             (np.array([entry_x, drag_y, z_transit], dtype=np.float64), lift_pitch, 0.0, 0.55),
             (np.array([drop_x, drop_y, z_transit], dtype=np.float64), lift_pitch, 0.0, 0.65),
-            (np.array([drop_x, drop_y, drop_z], dtype=np.float64), pour_pitch, 0.0, 0.55),
+            (np.array([drop_x, drop_y, drop_z], dtype=np.float64), pour_pitch, pour_roll, 0.55),
         ]
 
         waypoints: list[np.ndarray] = [q_cur]
@@ -1641,10 +1673,6 @@ class ScoopEnv:
             else:
                 peak_ik_cond = max(peak_ik_cond, float(ik_res.cond_num))
             q_next = ik_res.q.copy() if np.all(np.isfinite(ik_res.q)) else q_prev.copy()
-            # Apply axial Wrist_Roll pour directly on joint 5 (avoids IK roll singularity)
-            if idx == len(cartesian_targets) - 1 and pour_roll > 0.0:
-                lo_r, hi_r = self._robot_config.soft_joint_limits[5]
-                q_next[5] = float(np.clip(q_next[5] + pour_roll, lo_r, hi_r))
             waypoints.append(q_next)
             durations.append(dur)
             q_prev = q_next
@@ -1756,7 +1784,11 @@ class ScoopEnv:
             peak_joint_err=peak_joint_err,
             peak_ik_cond=peak_ik_cond,
             mechanical_work_j=work_j,
-            telemetry={"bowl_delta_g": belief.last_scoop_delta_g},
+            telemetry={
+                "bowl_delta_g": belief.last_scoop_delta_g,
+                "peak_contact_pair": self._last_contact_pair,
+                "abort_tip_xyz_m": self._last_abort_tip_xyz,
+            },
         )
 
     def execute_waypoints(
@@ -1843,7 +1875,7 @@ class ScoopEnv:
                 self._model,
                 xyz,
                 target_pitch=wp["pitch"],
-                target_roll=0.0,
+                target_roll=wp["roll"],
                 q_init=q_prev,
                 config=self._robot_config,
             )
@@ -1858,7 +1890,7 @@ class ScoopEnv:
                     self._model,
                     xyz,
                     target_pitch=wp["pitch"],
-                    target_roll=0.0,
+                    target_roll=wp["roll"],
                     q_init=q_prev,
                     config=self._robot_config,
                     pos_tol_m=0.020,
@@ -1874,8 +1906,6 @@ class ScoopEnv:
             else:
                 peak_ik_cond = max(peak_ik_cond, float(ik_res.cond_num))
             q_next = ik_res.q.copy() if np.all(np.isfinite(ik_res.q)) else q_prev.copy()
-            # Apply axial Wrist_Roll directly on joint 5 clamped to soft limits (avoids IK roll singularity)
-            q_next[5] = float(np.clip(wp["roll"], lo_r, hi_r))
             q_waypoints.append(q_next)
             durations.append(wp["duration_s"])
             q_prev = q_next
@@ -1963,6 +1993,8 @@ class ScoopEnv:
                 "bowl_delta_g": belief.last_scoop_delta_g,
                 "n_waypoints": len(normalized),
                 "return_clear": bool(return_clear),
+                "peak_contact_pair": self._last_contact_pair,
+                "abort_tip_xyz_m": self._last_abort_tip_xyz,
             },
         )
 
@@ -2001,29 +2033,49 @@ class ScoopEnv:
         q_cur = self._get_active_q()
 
         bowl_drop_xyz = np.array([float(drop_x), float(drop_y), float(drop_z)], dtype=np.float64)
-        ik_pour = solve_ik(
+        lo_t, hi_t = self._robot_config.soft_joint_limits[3]
+        clamped_roll = float(np.clip(float(pour_roll), lo_t, hi_t))
+        shake_pitch = -0.75 if abs(clamped_roll) > 0.5 else 0.0
+        hover_xyz = np.array([float(drop_x), float(drop_y), min(max(float(drop_z), 0.210), 0.215)], dtype=np.float64)
+        ik_hover = solve_ik(
             self._model,
-            bowl_drop_xyz,
+            hover_xyz,
             target_pitch=0.0,
             target_roll=0.0,
             q_init=q_cur,
             config=self._robot_config,
         )
-        q_pour = ik_pour.q.copy() if np.all(np.isfinite(ik_pour.q)) else q_cur.copy()
-        lo_r, hi_r = self._robot_config.soft_joint_limits[5]
-        q_pour[5] = float(np.clip(float(pour_roll), lo_r, hi_r))
-        peak_ik_cond = float(ik_pour.cond_num) if math.isfinite(ik_pour.cond_num) else float("inf")
+        q_hover = ik_hover.q.copy() if np.all(np.isfinite(ik_hover.q)) else q_cur.copy()
+        ik_pour = solve_ik(
+            self._model,
+            bowl_drop_xyz,
+            target_pitch=shake_pitch,
+            target_roll=clamped_roll,
+            q_init=q_hover,
+            config=self._robot_config,
+        )
+        q_pour = ik_pour.q.copy() if np.all(np.isfinite(ik_pour.q)) else q_hover.copy()
+        peak_ik_cond = max(
+            float(ik_hover.cond_num) if math.isfinite(ik_hover.cond_num) else float("inf"),
+            float(ik_pour.cond_num) if math.isfinite(ik_pour.cond_num) else float("inf"),
+        )
 
         cycles = max(1, int(n_cycles))
         hz = max(float(shake_hz), 0.5)
         amp = float(np.clip(abs(shake_amp_rad), 0.0, 0.5))
         shake_dur = float(np.clip(cycles / hz, 0.25, 2.0))
 
-        dur_to_pour = max(0.55, float(np.max(np.abs(q_pour[:2] - q_cur[:2]))) / 0.45)
-        dur_to_clear = max(0.55, float(np.max(np.abs(SETTLE_CLEAR_Q[:2] - q_pour[:2]))) / 0.45)
-        waypoints = [q_cur, q_pour, q_pour.copy(), SETTLE_CLEAR_Q.copy()]
-        durations = [dur_to_pour, shake_dur, dur_to_clear]
-        shake_overlay = (dur_to_pour, dur_to_pour + shake_dur, amp, hz)
+        dur_to_hover = max(0.45, float(np.max(np.abs(q_hover[:2] - q_cur[:2]))) / 0.45)
+        dur_to_pour = 0.45
+        dur_to_clear = max(0.55, float(np.max(np.abs(SETTLE_CLEAR_Q[:2] - q_hover[:2]))) / 0.45)
+        waypoints = [q_cur, q_hover, q_pour, q_pour.copy(), q_hover.copy(), SETTLE_CLEAR_Q.copy()]
+        durations = [dur_to_hover, dur_to_pour, shake_dur, 0.35, dur_to_clear]
+        shake_overlay = (
+            dur_to_hover + dur_to_pour,
+            dur_to_hover + dur_to_pour + shake_dur,
+            amp,
+            hz,
+        )
 
         traj = QuinticTrajectory(waypoints, durations)
         (

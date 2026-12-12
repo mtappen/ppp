@@ -176,8 +176,8 @@ def _build_task_jacobian(
     J = np.zeros((6, 6), dtype=np.float64)
     J[0:3, :] = Jp
     J[3, :] = j_pitch
-    J[4, 3] = 1.0  # Arm_Twist -> 0 (keep cup upright, away from +-175 deg stops)
-    J[5, 5] = 1.0  # Wrist_Roll -> target_roll
+    J[4, 3] = 1.0  # Arm_Twist -> target_roll (tilts/inverts spoon cup for pouring)
+    J[5, 5] = 1.0  # Wrist_Roll -> 0 (vertical Z-yaw joint; keep aligned)
     return J, d_ik.site_xpos[tip_id].copy(), pitch, float(rot_mat[2, 2])
 
 
@@ -223,8 +223,8 @@ def _run_ik_from_seed(
         pos_err = target_pos - cur_pos
         pos_err_m = float(np.linalg.norm(pos_err))
         pitch_err_rad = float(target_pitch - cur_pitch)
-        twist_err = float(0.0 - q[3])
-        roll_err = float(target_roll - q[5])
+        twist_err = float(target_roll - q[3])
+        roll_err = float(0.0 - q[5])
 
         sv = np.linalg.svd(J, compute_uv=False)
         sigma_max = float(sv[0])
@@ -271,7 +271,11 @@ def _run_ik_from_seed(
     sv = np.linalg.svd(J, compute_uv=False)
     cond_num = float(sv[0]) / max(float(sv[-1]), 1e-12)
 
-    upright_ok = cup_up_z > 0.5 if abs(target_roll) < math.radians(45.0) else True
+    upright_ok = (
+        cup_up_z > 0.5
+        if (abs(target_roll) < math.radians(45.0) and abs(target_pitch) < math.radians(55.0))
+        else True
+    )
     converged = bool(
         np.all(np.isfinite(q))
         and pos_err_m < pos_tol_m
@@ -331,7 +335,7 @@ def solve_ik(
             np.clip(target_xyz[1] + 0.185 - 0.400 * math.sin(q2_guess), soft_lo[1], soft_hi[1])
         )
         seeds.append(
-            np.array([gx_guess, gy_guess, q2_guess, 0.0, q4_guess, target_roll], dtype=np.float64)
+            np.array([gx_guess, gy_guess, q2_guess, target_roll, q4_guess, 0.0], dtype=np.float64)
         )
 
     best_unconverged: IKResult | None = None
