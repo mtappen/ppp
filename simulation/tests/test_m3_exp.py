@@ -31,10 +31,12 @@ from scoop_sim.exp import (
     WriteScopeResult,
     check_budget_cap,
     check_compression_gate,
+    check_escalation_triggers,
     check_oscillation_lock,
     check_write_scope,
     compute_evidence_quorum,
     effective_wave_pass_rate,
+    extract_git_changed_symbols,
     generate_next_wave_scenarios,
     generate_wave_report,
     quarantine_scenario,
@@ -42,6 +44,7 @@ from scoop_sim.exp import (
     record_wave_history,
     rewind_and_probe,
     route_human_feedback,
+    select_anomaly_clips,
     triage_quarantined,
 )
 from scoop_sim.judge import load_anchors
@@ -787,3 +790,274 @@ def test_feedback_wave_report_and_cli_help(tmp_path: Path) -> None:
             f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
         )
         assert "usage:" in proc.stdout.lower()
+
+
+# ---------------------------------------------------------------------------
+# 8. Phase 1 Drift Fixes: Git Symbol Extraction, Anomaly Clips, Escalation,
+#    Next-Wave Plan, and Promote CLI Wiring
+# ---------------------------------------------------------------------------
+
+
+def test_extract_git_changed_symbols(tmp_path: Path) -> None:
+    """Verify extract_git_changed_symbols parses changed/added AST symbols and falls back to <module>."""
+    repo = tmp_path / "repo"
+    _init_temp_git_repo(repo)
+    _git(repo, "checkout", "-b", "branch-syms", "champ-w0")
+
+    # Modify select_action and add HelperClass; keep unchanged_fn intact in another commit
+    router = repo / "simulation/policy/core_tools/router.py"
+    router.write_text(
+        "def select_action(belief):\n"
+        "    return {'tool': 'execute_scoop_stroke'}\n\n"
+        "class HelperClass:\n"
+        "    pass\n",
+        encoding="utf-8",
+    )
+    # Module-level-only change in a new file
+    consts = repo / "simulation/policy/core_tools/consts.py"
+    consts.write_text("DEFAULT_DRAG = 0.07\n", encoding="utf-8")
+    # Unparseable python file -> falls back to <module>
+    broken = repo / "simulation/policy/core_tools/broken.py"
+    broken.write_text("def broken(:\n    pass\n", encoding="utf-8")
+    # Deleted python file -> falls back to <module>
+    (repo / "simulation/tests/policy/test_router.py").unlink()
+
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "symbol changes")
+
+    syms = extract_git_changed_symbols(repo, "champ-w0", "HEAD")
+    assert ("simulation/policy/core_tools/router.py", "select_action") in syms
+    assert ("simulation/policy/core_tools/router.py", "HelperClass") in syms
+    assert ("simulation/policy/core_tools/consts.py", "<module>") in syms
+    assert ("simulation/policy/core_tools/broken.py", "<module>") in syms
+    assert ("simulation/tests/policy/test_router.py", "<module>") in syms
+
+
+def test_select_anomaly_clips_priority() -> None:
+    """Verify select_anomaly_clips prioritizes judge disagreements > passing reflex >
+    passing worst |dlj|/peak_impulse_ns > failing trials up to max_clips.
+    """
+    evals = [
+        _make_trial(scenario_id="s_clean", seed=101, passed=True, dlj=-50.0, peak_impulse_ns=0.2),
+        _make_trial(scenario_id="s_dlj", seed=101, passed=True, dlj=-900.0, peak_impulse_ns=0.3),
+        _make_trial(scenario_id="s_imp", seed=101, passed=True, dlj=-60.0, peak_impulse_ns=2.2),
+        _make_trial(
+            scenario_id="s_reflex",
+            seed=202,
+            passed=True,
+            reflex_triggered=True,
+            reflex_count=1,
+            dlj=-100.0,
+            peak_impulse_ns=0.8,
+        ),
+        _make_trial(scenario_id="s_fail", seed=303, passed=False, in_bowl_g=20.0),
+    ]
+
+    # Priority 1 -> 2 -> 3 with max_clips=3
+    clips = select_anomaly_clips(
+        evals,
+        judge_disagreements=["s_clean/seed_101"],
+        max_clips=3,
+    )
+    assert len(clips) == 3
+    assert clips[0].startswith("s_clean/seed_101 (judge_disagreement)")
+    assert clips[1].startswith("s_reflex/seed_202 (reflex_triggered)")
+    assert clips[2].startswith("s_dlj/seed_101 (worst_dlj=")
+
+    # Priority 3 impulse + Priority 4 failing when max_clips=5
+    clips_all = select_anomaly_clips(
+        evals,
+        judge_disagreements=["s_clean/seed_101"],
+        max_clips=5,
+    )
+    assert len(clips_all) == 5
+    assert clips_all[3].startswith("s_imp/seed_101 (worst_impulse=")
+    assert clips_all[4].startswith("s_fail/seed_303 (failed)")
+
+    # Only failing trials present
+    fail_only = [
+        _make_trial(scenario_id="f1", seed=101, passed=False, class0_violations=["timeout"]),
+        _make_trial(scenario_id="f2", seed=202, passed=False, in_bowl_g=10.0),
+    ]
+    fail_clips = select_anomaly_clips(fail_only, max_clips=2)
+    assert fail_clips == ["f1/seed_101 (class0_violation)", "f2/seed_202 (failed)"]
+
+
+def test_check_escalation_triggers_and_next_wave_plan() -> None:
+    """Verify check_escalation_triggers covers all triggers including calibration_wave_cadence,
+    and generate_wave_report includes the Next-Wave Plan section.
+    """
+    cfg = _load_exp_cfg()
+    ok_budget = BudgetCheckResult(True, (), 1000, 10.0, 500_000, 3600.0)
+    bad_budget = BudgetCheckResult(False, ("total_tokens exceeded",), 600_000, 10.0, 500_000, 3600.0)
+    ok_osc = OscillationResult(True, (), (1, 2))
+    bad_osc = OscillationResult(False, ("Symbol oscillation: router.py",), (1, 2))
+
+    # Clean non-calibration wave -> no escalation
+    clean = check_escalation_triggers(
+        wave=1,
+        budget_result=ok_budget,
+        oscillation_result=ok_osc,
+        prompt_edit_proposed=False,
+        stalled_attempts=0,
+        pending_quarantine_count=0,
+        cfg=cfg,
+    )
+    assert clean == {"escalate": False, "reasons": []}
+
+    # Wave 3 hits default calibration_wave_cadence=3
+    cal = check_escalation_triggers(wave=3, cfg=cfg)
+    assert cal["escalate"] is True
+    assert any("calibration_wave_cadence" in r for r in cal["reasons"])
+
+    # Custom cadence override
+    custom_cal = check_escalation_triggers(wave=2, cfg={"budgets": {"calibration_wave_cadence": 2}})
+    assert custom_cal["escalate"] is True
+    assert any("calibration_wave_cadence" in r for r in custom_cal["reasons"])
+
+    # All other triggers combined
+    all_bad = check_escalation_triggers(
+        wave=2,
+        budget_result=bad_budget,
+        oscillation_result=bad_osc,
+        prompt_edit_proposed=True,
+        stalled_attempts=3,
+        pending_quarantine_count=1,
+        cfg=cfg,
+    )
+    assert all_bad["escalate"] is True
+    joined = " | ".join(all_bad["reasons"])
+    assert "budget_cap_exceeded" in joined
+    assert "oscillation_lock_conflict" in joined
+    assert "objective_prompt_edit_proposed" in joined
+    assert "stalled_attempts" in joined
+    assert "pending_quarantine_triage" in joined
+
+    # Wave report Next-Wave Plan section
+    report = generate_wave_report(
+        wave=2,
+        active_evals=[_make_trial(scenario_id="w2_s1", passed=True)],
+        next_wave_plan="Target corner_front_right sticky beans and lower lift_pitch_rate.",
+    )
+    assert "## Next-Wave Plan" in report
+    assert "Target corner_front_right sticky beans" in report
+
+
+def test_promote_cli_wiring_and_eval_help(tmp_path: Path) -> None:
+    """Verify `scoop-sim promote` wires extract_git_changed_symbols -> oscillation lock,
+    loads eval JSONs, auto-selects anomaly clips, records escalation in promote_gates.json,
+    and writes Next-Wave Plan to wave_report.md.
+    """
+    repo = tmp_path / "repo"
+    _init_temp_git_repo(repo)
+    _git(repo, "checkout", "-b", "branch-promote", "champ-w0")
+
+    (repo / "simulation/policy/core_tools/router.py").write_text(
+        "def select_action(belief):\n    return {'tool': 'safe_halt'}\n",
+        encoding="utf-8",
+    )
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "modify select_action")
+
+    runs_dir = tmp_path / "runs"
+    runs_dir.mkdir(parents=True)
+    record_wave_history(
+        runs_dir / "wave_history.json",
+        wave=1,
+        changes=[("simulation/policy/core_tools/router.py", "select_action")],
+    )
+    (runs_dir / "budget.json").write_text(
+        json.dumps({"total_tokens": 5000, "wall_clock_s": 30.0}),
+        encoding="utf-8",
+    )
+
+    active_json = tmp_path / "active_eval.json"
+    active_json.write_text(
+        json.dumps(
+            [
+                _make_trial(
+                    scenario_id="w3_beans",
+                    seed=101,
+                    passed=True,
+                    reflex_triggered=True,
+                    reflex_count=1,
+                ).to_dict()
+            ]
+        ),
+        encoding="utf-8",
+    )
+    pinned_json = tmp_path / "pinned_eval.json"
+    pinned_json.write_text(
+        json.dumps([_make_trial(scenario_id="p1", seed=101, passed=True).to_dict()]),
+        encoding="utf-8",
+    )
+    holdout_json = tmp_path / "holdout_eval.json"
+    holdout_json.write_text(
+        json.dumps([_make_trial(scenario_id="h1", seed=101, passed=True).to_dict()]),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "promote_out"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "scoop_sim.cli",
+            "promote",
+            "--repo-root",
+            str(repo),
+            "--base-ref",
+            "champ-w0",
+            "--head-ref",
+            "HEAD",
+            "--wave",
+            "3",
+            "--policy-root",
+            str(repo / "simulation/policy"),
+            "--runs-dir",
+            str(runs_dir),
+            "--out",
+            str(out_dir),
+            "--eval-json",
+            str(active_json),
+            "--pinned-eval-json",
+            str(pinned_json),
+            "--holdout-eval-json",
+            str(holdout_json),
+            "--next-wave-plan",
+            "Add depleted pan corner scenarios in Wave 4.",
+        ],
+        cwd=SIM_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"promote CLI failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+
+    gates = json.loads((out_dir / "promote_gates.json").read_text(encoding="utf-8"))
+    # Oscillation lock must catch re-touching (router.py, select_action) from wave 1!
+    assert gates["oscillation_lock"]["ok"] is False
+    assert any("select_action" in c for c in gates["oscillation_lock"]["conflicts"])
+    assert gates["ok"] is False
+    assert "escalation" in gates
+    assert gates["escalation"]["escalate"] is True
+    assert any("oscillation_lock_conflict" in r for r in gates["escalation"]["reasons"])
+    assert any("calibration_wave_cadence" in r for r in gates["escalation"]["reasons"])
+
+    report_md = (out_dir / "wave_report.md").read_text(encoding="utf-8")
+    assert "w3_beans/seed_101 (reflex_triggered)" in report_md
+    assert "1/1 (100.0%)" in report_md
+    assert "## Next-Wave Plan" in report_md
+    assert "Add depleted pan corner scenarios in Wave 4." in report_md
+
+    # Verify eval --help exposes --canary and --pinned-suite
+    eval_help = subprocess.run(
+        [sys.executable, "-m", "scoop_sim.cli", "eval", "--help"],
+        cwd=SIM_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert eval_help.returncode == 0
+    assert "--canary" in eval_help.stdout
+    assert "--pinned-suite" in eval_help.stdout

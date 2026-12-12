@@ -714,6 +714,54 @@ class TestPolicyHarness:
             assert w == 5 * 320
             assert h == 2 * 240 + 36
 
+    def test_budget_tracks_wall_clock_and_tokens_and_dlj_without_archival(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """PolicyHarness accumulates wall_clock_s & tokens in budget.json and computes dlj without archival."""
+        router_src = (
+            "def select_action(belief: dict) -> dict:\n"
+            "    raise NotImplementedError('escalate for token accounting')\n"
+        )
+        policy_root = _make_temp_policy_root(tmp_path, router_body=router_src)
+        budget_path = tmp_path / "runs" / "budget.json"
+        out_dir = tmp_path / "runs" / "ep_budget_dlj"
+
+        stub_env = _StubScoopEnv(stroke_deltas=[50.0])
+        t_arr = np.linspace(0.0, 1.0, 16, dtype=np.float32)
+        q_arr = np.zeros((16, 6), dtype=np.float32)
+        q_arr[:, 1] = np.sin(np.pi * t_arr)
+        stub_env.get_rollout_recording = lambda: {"t": t_arr, "qpos": q_arr}  # type: ignore[attr-defined]
+        monkeypatch.setattr("scoop_sim.tools.ScoopEnv", lambda *a, **kw: stub_env)
+
+        def _mock_llm(prompt: str, belief: dict[str, Any], toolkit: ScoopToolkit) -> dict[str, Any]:
+            toolkit.execute_scoop_stroke(**SAMPLE_STROKE_KWARGS)
+            return {"tokens": 420}
+
+        harness = PolicyHarness(
+            policy_root=policy_root,
+            budget_path=budget_path,
+            allow_scratch=False,
+            llm_callback=_mock_llm,
+        )
+        spec = ScenarioSpec(
+            scenario_id="stub_budget_dlj",
+            wave=1,
+            food_preset="dry_beans",
+            target_mass_g=50.0,
+            tolerance_g=5.0,
+            multi_scoop_k=1,
+        )
+        result = harness.run_episode(spec, seed=42, out_dir=out_dir, save_archival=False)
+
+        assert "dlj" in result.metrics
+        assert isinstance(result.metrics["dlj"], float)
+        assert result.metrics["dlj"] != 0.0
+
+        budget_data = json.loads(budget_path.read_text(encoding="utf-8"))
+        assert budget_data["total_tokens"] == 420
+        assert isinstance(budget_data["wall_clock_s"], float)
+        assert budget_data["wall_clock_s"] > 0.0
+
 
 # ---------------------------------------------------------------------------
 # 4. CLI subcommand help tests

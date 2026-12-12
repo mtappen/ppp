@@ -58,6 +58,15 @@ VALID_PAN_MODES: tuple[str, ...] = (
 PARTICLE_SCALE_MIN: float = 0.5
 PARTICLE_SCALE_MAX: float = 2.0
 
+# Literature-grounded food physics bounds (docs/food_physics_research.md & configs/food_presets.yaml)
+LITERATURE_PHYSICS_BOUNDS: dict[str, tuple[float, float]] = {
+    "cohesion_jkr": (0.0, 2.2),      # J/m^2 (dry beans 0.0 to very sticky short-grain rice 2.2)
+    "spoon_adhesion": (0.0, 2.2),    # J/m^2 (dry 0.0 to <= 1.0 * max delta_gamma_gg)
+    "friction_slide": (0.20, 1.00),  # mu_s (dry beans 0.20 to wet sticky rice on SS 0.95+)
+    "friction_roll": (0.01, 0.40),   # mu_r (dry beans 0.01 to cooked short-grain rice 0.40)
+    "break_dist_m": (0.0, 0.006),    # m (0 to 6.0 mm capillary/starch bridge snap distance)
+}
+
 # Clear hover pose (spoon well above pan/bowl so robot never interferes with settling)
 SETTLE_CLEAR_Q = np.array([0.0, -0.10, -0.60, 0.0, -0.40, 0.0], dtype=np.float64)
 
@@ -389,7 +398,8 @@ def check_scenario_feasibility(
 ) -> FeasibilityResult:
     """Run the 4-point Automated Feasibility Pre-Flight Gate.
 
-    1. Calibrated parameter bounds (valid food preset, particle_diameter_scale in [0.5, 2.0]).
+    1. Calibrated parameter bounds (valid food preset, literature-grounded physics bounds
+       in LITERATURE_PHYSICS_BOUNDS, particle_diameter_scale in [0.5, 2.0]).
     2. Settled stability (post-settle KE < KE_max, zero NaN, zero tunneling/ejection).
     3. Mass sufficiency (reachable food mass >= 1.5 * target_mass_g, unless scrape_remaining).
     4. Kinematic reachability (settled food centroid passes control.is_reachable()).
@@ -423,18 +433,32 @@ def check_scenario_feasibility(
 
     preset: FoodPreset | None = None
     try:
-        # Validate preset name even if scale was out of bounds
+        # Validate preset name and literature physics bounds even if scale was out of bounds
         raw_presets = yaml.safe_load(Path(food_presets_path).read_text(encoding="utf-8"))["presets"]
         if spec.food_preset not in raw_presets:
             reasons.append(f"Unknown food_preset={spec.food_preset!r}")
-        elif not reasons:
+        else:
+            load_scale = (
+                spec.particle_diameter_scale
+                if math.isfinite(spec.particle_diameter_scale) and spec.particle_diameter_scale > 0.0
+                else 1.0
+            )
             preset = load_food_preset(
                 spec.food_preset,
                 config_path=food_presets_path,
-                particle_diameter_scale=spec.particle_diameter_scale,
+                particle_diameter_scale=load_scale,
             )
     except Exception as exc:
         reasons.append(f"Failed to load food_preset={spec.food_preset!r}: {exc}")
+
+    if preset is not None:
+        for param_name, (lo, hi) in LITERATURE_PHYSICS_BOUNDS.items():
+            val = float(getattr(preset, param_name))
+            if not math.isfinite(val) or val < lo or val > hi:
+                reasons.append(
+                    f"Food preset {spec.food_preset!r} parameter {param_name}={val} "
+                    f"outside literature bounds [{lo}, {hi}]"
+                )
 
     if reasons or preset is None:
         return FeasibilityResult(
@@ -509,8 +533,7 @@ def check_scenario_feasibility(
         reasons.append(f"Post-settle KE={settled_ke:.3e} J >= KE_max={ke_max:.3e} J")
 
     # Check tunneling / ejection outside pan bounds
-    bounds, z_floor = pan_bounds_for_mode(spec.pan_mode)
-    xmin, xmax, ymin, ymax = bounds
+    _, z_floor = pan_bounds_for_mode(spec.pan_mode)
     positions = np.array([data.xpos[bid] for bid in p_body_ids], dtype=np.float64)
 
     tunneled = int(np.sum(positions[:, 2] < z_floor - 0.008))

@@ -64,6 +64,7 @@ class TrialEval:
     peak_impulse_ns: float
     reflex_triggered: bool
     llm_calls_per_scoop: float
+    min_rim_clearance_m: float = 0.0
     in_bowl_g: float = 0.0
     target_total_g: float = 0.0
     reflex_count: int = 0
@@ -89,6 +90,7 @@ class TrialEval:
             peak_impulse_ns=float(data["peak_impulse_ns"]),
             reflex_triggered=bool(data["reflex_triggered"]),
             llm_calls_per_scoop=float(data["llm_calls_per_scoop"]),
+            min_rim_clearance_m=float(data.get("min_rim_clearance_m", 0.0)),
             in_bowl_g=float(data.get("in_bowl_g", 0.0)),
             target_total_g=float(data.get("target_total_g", 0.0)),
             reflex_count=int(data.get("reflex_count", 0)),
@@ -221,6 +223,10 @@ def evaluate_trial(
             f"reflex_count={reflex_count} exceeds max_reflex_count={max_reflex_count}"
         )
 
+    # 7. MuJoCo solver convergence
+    if ground_truth.get("solver_converged") is False:
+        violations.append("solver_converged=False (MuJoCo solver failed to converge)")
+
     # Class 1 operational metrics
     target_total_g = float(spec.target_mass_g) * float(multi_scoop_k)
     in_bowl_g = float(ground_truth.get("in_bowl_g", 0.0) or 0.0)
@@ -235,9 +241,18 @@ def evaluate_trial(
         peak_imp_raw = recording["kinematics_summary"].get("max_impulse", 0.0)
     peak_impulse_ns = float(peak_imp_raw) if peak_imp_raw is not None else 0.0
 
+    min_rim_raw = ground_truth.get("min_rim_clearance_m")
+    if min_rim_raw is None and recording and isinstance(recording.get("kinematics_summary"), Mapping):
+        min_rim_raw = recording["kinematics_summary"].get("min_rim_clearance", 0.0)
+    min_rim_clearance_m = float(min_rim_raw) if min_rim_raw is not None else 0.0
+
     reflex_triggered = reflex_count > 0
     llm_calls_per_scoop = float(ground_truth.get("llm_calls_per_scoop", 0.0) or 0.0)
-    dlj = compute_dlj(recording)
+    if recording is not None:
+        dlj = compute_dlj(recording)
+    else:
+        dlj_fallback = float(ground_truth.get("dlj", 0.0) or 0.0)
+        dlj = dlj_fallback if math.isfinite(dlj_fallback) else 0.0
 
     passed = (
         len(violations) == 0
@@ -259,6 +274,7 @@ def evaluate_trial(
         peak_impulse_ns=float(peak_impulse_ns),
         reflex_triggered=bool(reflex_triggered),
         llm_calls_per_scoop=float(llm_calls_per_scoop),
+        min_rim_clearance_m=float(min_rim_clearance_m),
         in_bowl_g=float(in_bowl_g),
         target_total_g=float(target_total_g),
         reflex_count=int(reflex_count),
@@ -277,7 +293,7 @@ def compute_reanchor_hash(repo_root: Path | str) -> str:
 
     Covers:
       - simulation/scoop_sim/** (excluding __pycache__, *.pyc, *.pyo)
-      - simulation/assets/gantry_scoop.xml (if present)
+      - simulation/assets/** (excluding __pycache__, *.pyc, *.pyo)
       - simulation/configs/food_presets.yaml (if present)
       - simulation/configs/experimentation.yaml (if present)
     """
@@ -285,17 +301,16 @@ def compute_reanchor_hash(repo_root: Path | str) -> str:
     sim_dir = root / "simulation"
 
     targets: list[Path] = []
-    scoop_sim_dir = sim_dir / "scoop_sim"
-    if scoop_sim_dir.is_dir():
-        for p in sorted(scoop_sim_dir.rglob("*")):
-            if not p.is_file():
-                continue
-            if "__pycache__" in p.parts or p.suffix in (".pyc", ".pyo"):
-                continue
-            targets.append(p)
+    for subdir in (sim_dir / "scoop_sim", sim_dir / "assets"):
+        if subdir.is_dir():
+            for p in sorted(subdir.rglob("*")):
+                if not p.is_file():
+                    continue
+                if "__pycache__" in p.parts or p.suffix in (".pyc", ".pyo"):
+                    continue
+                targets.append(p)
 
     for rel in (
-        Path("simulation/assets/gantry_scoop.xml"),
         Path("simulation/configs/food_presets.yaml"),
         Path("simulation/configs/experimentation.yaml"),
     ):
@@ -364,23 +379,52 @@ def _paired_mean_regressed(
     if not pairs:
         return False, ""
 
-    champ_err = float(np.mean([c.portion_err_g for c, _ in pairs]))
-    chal_err = float(np.mean([ch.portion_err_g for _, ch in pairs]))
-    err_limit = champ_err * (1.0 + eps) if champ_err > 0.0 else eps
-    if chal_err > err_limit + 1e-12:
-        return (
-            True,
-            f"paired mean portion_err_g regressed ({chal_err:.3f}g > {err_limit:.3f}g)",
-        )
+    checks: list[tuple[str, str, float, float]] = [
+        (
+            "portion_err_g",
+            "g",
+            float(np.mean([c.portion_err_g for c, _ in pairs])),
+            float(np.mean([ch.portion_err_g for _, ch in pairs])),
+        ),
+        (
+            "|dlj|",
+            "",
+            float(np.mean([abs(c.dlj) for c, _ in pairs])),
+            float(np.mean([abs(ch.dlj) for _, ch in pairs])),
+        ),
+        (
+            "spilled_g",
+            "g",
+            float(np.mean([c.spilled_g for c, _ in pairs])),
+            float(np.mean([ch.spilled_g for _, ch in pairs])),
+        ),
+        (
+            "peak_impulse_ns",
+            " N*s",
+            float(np.mean([c.peak_impulse_ns for c, _ in pairs])),
+            float(np.mean([ch.peak_impulse_ns for _, ch in pairs])),
+        ),
+        (
+            "mechanical_work_j",
+            " J",
+            float(np.mean([c.mechanical_work_j for c, _ in pairs])),
+            float(np.mean([ch.mechanical_work_j for _, ch in pairs])),
+        ),
+        (
+            "reflex_triggered rate",
+            "",
+            float(np.mean([1.0 if c.reflex_triggered else 0.0 for c, _ in pairs])),
+            float(np.mean([1.0 if ch.reflex_triggered else 0.0 for _, ch in pairs])),
+        ),
+    ]
 
-    champ_dlj = float(np.mean([abs(c.dlj) for c, _ in pairs]))
-    chal_dlj = float(np.mean([abs(ch.dlj) for _, ch in pairs]))
-    dlj_limit = champ_dlj * (1.0 + eps) if champ_dlj > 0.0 else eps
-    if chal_dlj > dlj_limit + 1e-12:
-        return (
-            True,
-            f"paired mean |dlj| regressed ({chal_dlj:.3f} > {dlj_limit:.3f})",
-        )
+    for metric_name, unit, champ_val, chal_val in checks:
+        limit = champ_val * (1.0 + eps) if champ_val > 0.0 else eps
+        if chal_val > limit + 1e-12:
+            return (
+                True,
+                f"paired mean {metric_name} regressed ({chal_val:.3f}{unit} > {limit:.3f}{unit})",
+            )
 
     return False, ""
 
@@ -549,20 +593,31 @@ def decide_promotion(
 # ---------------------------------------------------------------------------
 
 
-def _collect_suite_yamls(suite_dir: Path | str) -> list[Path]:
-    suite_path = Path(suite_dir)
-    if suite_path.is_file():
-        return [suite_path]
-    if suite_path.is_dir():
-        yamls = sorted(suite_path.glob("*.yaml"))
-        if not yamls:
-            raise FileNotFoundError(f"No scenario YAML files found in suite directory: {suite_path}")
-        return yamls
-    raise FileNotFoundError(f"Suite path does not exist: {suite_path}")
+def _collect_suite_yamls(suite_dir: Path | str | Sequence[Path | str]) -> list[Path]:
+    if isinstance(suite_dir, (str, Path)):
+        suite_path = Path(suite_dir)
+        if suite_path.is_file():
+            return [suite_path]
+        if suite_path.is_dir():
+            yamls = sorted(suite_path.glob("*.yaml"))
+            if not yamls:
+                raise FileNotFoundError(f"No scenario YAML files found in suite directory: {suite_path}")
+            return yamls
+        raise FileNotFoundError(f"Suite path does not exist: {suite_path}")
+
+    yamls: list[Path] = []
+    for item in suite_dir:
+        p = Path(item)
+        if not p.is_file():
+            raise FileNotFoundError(f"Scenario YAML file does not exist: {p}")
+        yamls.append(p)
+    if not yamls:
+        raise FileNotFoundError("No scenario YAML files provided")
+    return yamls
 
 
 def run_suite_crn(
-    suite_dir: Path | str,
+    suite_dir: Path | str | Sequence[Path | str],
     seeds: Sequence[int],
     *,
     policy_root: Path | str | None = None,
@@ -608,6 +663,13 @@ def run_suite_crn(
             if ep.archive_path is not None and ep.archive_path.is_file():
                 with np.load(ep.archive_path, allow_pickle=False) as arc:
                     recording = {"t": arc["t"], "qpos": arc["qpos"]}
+                    if "metadata_json" in arc:
+                        try:
+                            meta = json.loads(arc["metadata_json"].tobytes().decode("utf-8"))
+                            if isinstance(meta, Mapping) and isinstance(meta.get("kinematics_summary"), Mapping):
+                                recording["kinematics_summary"] = dict(meta["kinematics_summary"])
+                        except Exception:
+                            pass
 
             ev = evaluate_trial(gt, recording, spec, resolved_cfg)
             evals.append(ev)
@@ -620,6 +682,57 @@ def run_suite_crn(
         )
 
     return evals
+
+
+def run_canary_screen(
+    active_dir: Path | str,
+    pinned_dir: Path | str,
+    seed: int = 101,
+    *,
+    n_canaries: int = 5,
+    policy_root: Path | str | None = None,
+    out_dir: Path | str | None = None,
+    cfg: Mapping[str, Any] | None = None,
+) -> list[TrialEval]:
+    """Fast Tier A canary screen: 1 seed over all Active YAMLs + up to n_canaries sorted Pinned YAMLs."""
+    active_path = Path(active_dir)
+    if active_path.is_file():
+        active_yamls = [active_path]
+    elif active_path.is_dir():
+        active_yamls = sorted(active_path.glob("*.yaml"))
+    else:
+        active_yamls = []
+
+    pinned_path = Path(pinned_dir)
+    limit = max(0, int(n_canaries))
+    if pinned_path.is_file():
+        pinned_yamls = [pinned_path] if limit > 0 else []
+    elif pinned_path.is_dir() and limit > 0:
+        pinned_yamls = sorted(pinned_path.glob("*.yaml"))[:limit]
+    else:
+        pinned_yamls = []
+
+    selected: list[Path] = []
+    seen: set[Path] = set()
+    for yf in [*active_yamls, *pinned_yamls]:
+        resolved = yf.resolve()
+        if resolved not in seen:
+            seen.add(resolved)
+            selected.append(yf)
+
+    if not selected:
+        raise FileNotFoundError(
+            f"No scenario YAML files found in active_dir={active_path} or pinned_dir={pinned_path}"
+        )
+
+    return run_suite_crn(
+        selected,
+        [int(seed)],
+        policy_root=policy_root,
+        out_dir=out_dir,
+        cfg=cfg,
+        save_archival=False,
+    )
 
 
 def run_ref_in_worktree(
@@ -765,6 +878,7 @@ def compute_contrastive_diffs(trial_evals: Sequence[TrialEval]) -> dict[str, Any
         "dlj": float(worst.dlj - best.dlj),
         "peak_impulse_ns": float(worst.peak_impulse_ns - best.peak_impulse_ns),
         "cycle_time_s": float(worst.cycle_time_s - best.cycle_time_s),
+        "min_rim_clearance_m": float(worst.min_rim_clearance_m - best.min_rim_clearance_m),
         "reflex_triggered": int(worst.reflex_triggered) - int(best.reflex_triggered),
     }
 
@@ -781,6 +895,10 @@ def compute_contrastive_diffs(trial_evals: Sequence[TrialEval]) -> dict[str, Any
         drivers.append(f"higher jerk (|DLJ| {abs(worst.dlj):.1f} vs {abs(best.dlj):.1f})")
     if deltas["cycle_time_s"] > 1.0:
         drivers.append(f"+{deltas['cycle_time_s']:.2f}s cycle time")
+    if worst.min_rim_clearance_m < best.min_rim_clearance_m - 0.005:
+        drivers.append(
+            f"tighter rim clearance ({worst.min_rim_clearance_m:.3f}m vs {best.min_rim_clearance_m:.3f}m)"
+        )
     if worst.reflex_triggered and not best.reflex_triggered:
         drivers.append("Safe-Retract reflex triggered")
 

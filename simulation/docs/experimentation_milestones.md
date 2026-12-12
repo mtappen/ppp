@@ -27,7 +27,7 @@ flowchart LR
   - Create `configs/experimentation.yaml`: Default Class 0/1 thresholds (`F_slam_max=12.0 N`, `F_scrape_max=4.0 N`, `e_max=0.05`, `T_max=25.0 s`, `S_max=3.0 g`, `C_max=2.5 N·s`, `KE_max`, `ik_cond_max=50.0`), CRN seeds, token/time budgets, escalation caps.
   - Create `configs/objective_prompt.md`: Locked Draft v1 natural-language objective (read-only to Builder).
   - Edit `scoop_sim/cohesion.py`: Add sorted `get_bond_state()` / `set_bond_state()` for deterministic DEM 1-bit bond-latch serialization; add `particle_diameter_scale` support to `load_food_preset()` scaling `semi_axes_m` by `s` AND `mass_kg` by `s**3` (preserving particle density); resolve `configs/food_presets.yaml` relative to package root.
-  - Create `scoop_sim/control.py`: `RobotConfig` dataclass, verified singularity-damped IK (refactoring `milestone1_scoop.py:solve_scoop_ik()`, verifying spoon-cup facing direction vs. `180°` cable-stop flip, `±175°` soft margin, `is_reachable()`), ~40-LOC `C²` quintic via-point blending, `AbortCause` enum, and 50 Hz scrape-tolerant Safe-Retract Reflex (reading `model.actuator_forcerange` directly; vertical-first `C²` splice + joint-space reverse fallback).
+  - Create `scoop_sim/control.py`: `RobotConfig` dataclass, verified singularity-damped IK (replacing the legacy `milestone1_scoop.py` IK prototype, verifying spoon-cup facing direction vs. `180°` cable-stop flip, `±175°` soft margin, `is_reachable()`), ~40-LOC `C²` quintic via-point blending, `AbortCause` enum, and 50 Hz scrape-tolerant Safe-Retract Reflex (reading `model.actuator_forcerange` directly; vertical-first `C²` splice + joint-space reverse fallback).
 - **Verification Gate (`pytest`)**:
   - `test_cohesion_determinism`: Two subprocesses with different `PYTHONHASHSEED` and `OMP_NUM_THREADS=1` produce bit-identical particle `qpos` and `get_bond_state()`.
   - `test_bond_snapshot_roundtrip`: Saving/loading `mjData` + `get_bond_state()` mid-scoop on `sticky_black_beans` produces bit-identical continuation; `particle_diameter_scale=0.75` preserves density (`mass_kg` scaled by `0.75**3`).
@@ -76,6 +76,15 @@ flowchart LR
   - `pytest`: `test_write_scope_guard`, `test_compression_ast_lint`, `test_quorum_and_oscillation_lock`, `test_rewind_and_probe`, `test_quarantine_counts_as_fail`.
   - Run **3 consecutive autonomous waves** (Wave 1 → Wave 3) demonstrating at least one `scratch_skills/` → `core_tools/` distillation promotion and human Wave Report review.
   - **Phase 1 → 2 Exit Check**: `core_tools/` completes a `K=3–5` multi-scoop episode with `hidden_food_preset=True` and varied particle diameter (`0.75` vs. `1.0` scale) on the partitioned bed with `0` Class 0 violations and per-scoop `|Δm| <= 5.0 g`, `m_spill <= 3.0 g`.
+
+### M3.5 — Phase 1 Drift Remediation (`2026-12-12_DRIFT_REPORT.md`)
+**Goal**: Close all Phase 1 telemetry, evaluation, feasibility, and CLI wiring gaps identified in `2026-12-12_DRIFT_REPORT.md` before full Phase 2 waves.
+- **Files to edit / create**:
+  - `scoop_sim/env.py`, `scoop_sim/control.py`, `scoop_sim/tools.py`: Propagate `peak_non_scrape_impulse_ns`, `mechanical_work_j`, `abort_cause`, `max_penetration_m`, `min_rim_clearance_m`, `solver_converged`, and non-archival `dlj` into `get_ground_truth_metrics()` / `PolicyHarness.run_episode()`; emit `COLLISION_IMPULSE`, `SENSOR_INVALID`, and runtime `TIMEOUT`; persist `tokens` and `wall_clock_s` in `runs/budget.json`.
+  - `scoop_sim/scenarios.py` & `scenarios/exit_check/`: Validate food-physics parameters against literature bounds (`food_physics_research.md`) in `check_scenario_feasibility()`; add `K=3` hidden-preset Phase 1 → 2 exit-check scenario YAMLs (`particle_diameter_scale` `0.75` and `1.0`).
+  - `scoop_sim/eval.py`: Check `solver_converged` in Class 0; store `min_rim_clearance_m` on `TrialEval` and contrastive diffs; hash all files in `assets/` for `compute_reanchor_hash()`; expand `_paired_mean_regressed()` to cover `spilled_g`, `peak_impulse_ns`, `mechanical_work_j`, and `reflex_triggered` rate; add `run_canary_screen()`.
+  - `scoop_sim/exp.py` & `scoop_sim/cli.py`: Extract actual `(file, symbol)` diffs for `check_oscillation_lock()` in `promote`; wire `--eval-json` / `--pinned-eval-json` / `--holdout-eval-json`, `select_anomaly_clips()`, `Next-Wave Plan`, and `check_escalation_triggers()` (including `calibration_wave_cadence`) into `promote`; wire `--canary` and `needs_reanchor()` into `eval`.
+- **Verification Gate (`pytest`)**: Full `simulation/tests/` suite passes with new unit tests for every remediated drift item.
 
 ---
 

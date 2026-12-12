@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -90,6 +91,7 @@ def _atomic_update_budget(
     llm_calls: int,
     llm_calls_per_scoop: float,
     tokens: int = 0,
+    wall_clock_s: float = 0.0,
 ) -> dict[str, Any]:
     budget_path.parent.mkdir(parents=True, exist_ok=True)
     data: dict[str, Any] = {}
@@ -105,6 +107,7 @@ def _atomic_update_budget(
     data["total_scoops"] = int(data.get("total_scoops", 0)) + int(scoops)
     data["total_llm_calls"] = int(data.get("total_llm_calls", 0)) + int(llm_calls)
     data["total_tokens"] = int(data.get("total_tokens", 0)) + int(tokens)
+    data["wall_clock_s"] = float(data.get("wall_clock_s", 0.0)) + float(wall_clock_s)
     data["last_scenario_id"] = str(scenario_id)
     data["last_llm_calls_per_scoop"] = float(llm_calls_per_scoop)
 
@@ -595,6 +598,7 @@ class PolicyHarness:
         save_archival: bool = False,
     ) -> EpisodeResult:
         """Execute a single episode with 0-call fast-path first and guarded LLM escalation."""
+        t_ep_start = time.perf_counter()
         env = ScoopEnv(obs_adapter=self._obs_adapter, dr_config=self._dr_config)
         env.reset(spec, seed=seed)
         toolkit = ScoopToolkit(
@@ -608,6 +612,7 @@ class PolicyHarness:
         multi_scoop_k = max(1, int(spec.multi_scoop_k))
         max_strokes = toolkit.max_strokes_per_scoop
         llm_calls = 0
+        tokens = 0
 
         for scoop_idx in range(multi_scoop_k):
             if toolkit.halted:
@@ -656,7 +661,11 @@ class PolicyHarness:
                 while not toolkit.halted and strokes_this_scoop < max_strokes:
                     esc_belief = toolkit.get_belief_state()
                     before_strokes = toolkit.total_strokes
-                    self._llm_callback(self._objective_prompt, esc_belief, toolkit)
+                    cb_ret = self._llm_callback(self._objective_prompt, esc_belief, toolkit)
+                    if isinstance(cb_ret, dict):
+                        cb_tokens = cb_ret.get("tokens")
+                        if isinstance(cb_tokens, int) and not isinstance(cb_tokens, bool):
+                            tokens += cb_tokens
                     llm_calls += 1
                     delta_strokes = max(0, toolkit.total_strokes - before_strokes)
                     strokes_this_scoop += delta_strokes
@@ -678,15 +687,24 @@ class PolicyHarness:
                         break
 
         llm_calls_per_scoop = float(llm_calls) / float(multi_scoop_k)
+        wall_clock_s = time.perf_counter() - t_ep_start
         _atomic_update_budget(
             self._budget_path,
             scenario_id=spec.scenario_id,
             scoops=multi_scoop_k,
             llm_calls=llm_calls,
             llm_calls_per_scoop=llm_calls_per_scoop,
+            tokens=tokens,
+            wall_clock_s=wall_clock_s,
         )
 
         metrics = dict(env.get_ground_truth_metrics())
+        rec: dict[str, Any] | None = None
+        if hasattr(env, "get_rollout_recording"):
+            rec = env.get_rollout_recording()
+            from scoop_sim.eval import compute_dlj
+
+            metrics["dlj"] = float(compute_dlj(rec))
         metrics["llm_calls_per_scoop"] = llm_calls_per_scoop
         metrics["llm_calls"] = llm_calls
         metrics["halted"] = toolkit.halted
@@ -727,8 +745,7 @@ class PolicyHarness:
             )
             trace_path = save_trace(manifest, out_path)
 
-            if save_archival and hasattr(env, "get_rollout_recording") and hasattr(env, "get_resolved_xml"):
-                rec = env.get_rollout_recording()
+            if save_archival and rec is not None and hasattr(env, "get_resolved_xml"):
                 archive_path = save_archive(
                     out_path / "archive.npz",
                     rec["t"],
@@ -939,7 +956,7 @@ def session_step(
     if state.get("halted"):
         return {"status": "already_halted", "llm_steps": state["llm_steps"]}
 
-    env, toolkit, _ = _replay_session_env(state)
+    _, toolkit, _ = _replay_session_env(state)
     kwargs = dict(tool_args or {})
     if tool_name == "get_belief_state":
         raw_out = toolkit.get_belief_state()
@@ -986,7 +1003,7 @@ def session_finish(session_dir: Path | str, save_archival: bool = True) -> dict[
     """Finalize an agentic episode session, saving trace.json, summary.json, archive.npz & contact_sheet.png."""
     sdir = Path(session_dir)
     state = json.loads((sdir / "session.json").read_text(encoding="utf-8"))
-    env, toolkit, spec = _replay_session_env(state)
+    env, _, spec = _replay_session_env(state)
     metrics = env.get_ground_truth_metrics()
     llm_steps = int(state.get("llm_steps", 0))
     llm_calls_per_scoop = float(llm_steps) / max(1, int(spec.multi_scoop_k))

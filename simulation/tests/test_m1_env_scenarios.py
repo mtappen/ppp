@@ -614,3 +614,92 @@ def test_scoop_env_execute_stroke_and_shake() -> None:
     assert np.all(np.isfinite(data.qpos))
     assert np.all(np.isfinite(data.qvel))
     assert float(np.max(np.abs(data.qvel))) < 10.0
+
+
+def test_scoop_env_telemetry_timeout_snapshot_and_sensor_invalid() -> None:
+    """Verify Phase 1 telemetry keys, snapshot preservation, T_max timeout, and SENSOR_INVALID."""
+    spec = ScenarioSpec(
+        scenario_id="telemetry_and_timeout_unit",
+        wave=1,
+        food_preset="dry_beans",
+        n_particles=48,
+        fill_profile="uniform",
+        scrape_remaining=True,
+        multi_scoop_k=1,
+    )
+    env = ScoopEnv()
+    env.reset(spec, seed=42)
+
+    gt0 = env.get_ground_truth_metrics()
+    for key in (
+        "peak_non_scrape_impulse_ns",
+        "mechanical_work_j",
+        "abort_cause",
+        "max_penetration_m",
+        "min_rim_clearance_m",
+        "solver_converged",
+    ):
+        assert key in gt0, f"Missing ground-truth metric key: {key}"
+    assert gt0["mechanical_work_j"] == pytest.approx(0.0)
+    assert gt0["abort_cause"] == AbortCause.NONE.value
+    assert gt0["solver_converged"] is True
+
+    # Run a short stroke and check telemetry accumulation + snapshot/restore preservation
+    res = env.execute_scoop_stroke(
+        entry_x=0.0,
+        entry_y=-0.37,
+        entry_z=0.130,
+        approach_pitch=-0.20,
+        drag_len=0.05,
+        lift_pitch_rate=0.40,
+        drop_x=0.0,
+        drop_y=-0.115,
+        drop_z=0.195,
+        pour_angle=0.70,
+    )
+    assert res.mechanical_work_j > 0.0
+    gt1 = env.get_ground_truth_metrics()
+    assert gt1["mechanical_work_j"] == pytest.approx(res.mechanical_work_j, rel=1e-6)
+    assert gt1["max_penetration_m"] >= 0.0
+    assert gt1["min_rim_clearance_m"] >= 0.0
+    assert gt1["solver_converged"] is True
+
+    snap = env.snapshot()
+    env._total_mechanical_work_j = 999.0
+    env._max_penetration_m = 0.999
+    env._solver_converged = False
+    env.restore(snap)
+    gt_restored = env.get_ground_truth_metrics()
+    assert gt_restored["mechanical_work_j"] == pytest.approx(gt1["mechanical_work_j"])
+    assert gt_restored["max_penetration_m"] == pytest.approx(gt1["max_penetration_m"])
+    assert gt_restored["solver_converged"] is True
+
+    # Enforce runtime T_max timeout (T_max_single_s = 25.0)
+    env._elapsed_s = 24.95
+    timeout_res = env.execute_scoop_stroke(
+        entry_x=0.0,
+        entry_y=-0.37,
+        entry_z=0.130,
+        approach_pitch=-0.20,
+        drag_len=0.05,
+        lift_pitch_rate=0.40,
+        drop_x=0.0,
+        drop_y=-0.115,
+        drop_z=0.195,
+        pour_angle=0.70,
+    )
+    assert timeout_res.abort_cause == AbortCause.TIMEOUT
+    assert timeout_res.belief.abort_cause == AbortCause.TIMEOUT
+    assert env.get_ground_truth_metrics()["abort_cause"] == AbortCause.TIMEOUT.value
+
+    # All-invalid pan_valid_mask surfaces AbortCause.SENSOR_INVALID
+    class _BlackoutAdapter(OracleBeliefAdapter):
+        def _compute_heightmap(self, data, pan_grid_bounds_m, pan_floor_z_m, particle_body_ids, particle_radius_m):
+            hm = np.full(self._grid_shape, np.nan, dtype=np.float32)
+            mask = np.zeros(self._grid_shape, dtype=np.bool_)
+            return hm, mask
+
+    env_blackout = ScoopEnv(adapter=_BlackoutAdapter())
+    b_invalid = env_blackout.reset(spec, seed=42)
+    assert not np.any(b_invalid.pan_valid_mask)
+    assert b_invalid.abort_cause == AbortCause.SENSOR_INVALID

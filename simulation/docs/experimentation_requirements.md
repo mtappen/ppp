@@ -152,3 +152,32 @@ Activated only when Phase 2/3 begins or if Phase 1 diagnostics show real gaming/
 - **Perception & Calibration Primitives**: `clear_camera_view()`, `inspect_spoon()`, `recalibrate_gantry()`, `tare_bowl_scale()`, RGB-D noise/DR, Tier A/B fault injection.
 - **Judge Hardening**: Full 3D VARP trajectory-ribbon overlays, 10–15 clip Golden Anchor Bank (pre-seeded from Phase 1's passive `anchors.jsonl`), bracketed pairwise anchor scoring, formal $\ge 85\%$ concordance freeze gate.
 - **Meta-Search & Scale**: Multi-lineage Behavioral Archive, automated Stepping-Stone Bridge scenario synthesis, 1,500-particle full-pan cross-fidelity DEM milestone gates, full TOPP-RA/MPC trajectory optimization.
+
+---
+
+## 8. Implementation File Map (`simulation/`)
+
+Direct links to all implementation, policy, configuration, scenario, and asset files governed by or related to these requirements (maintained for automated drift detection):
+
+### Core Simulation & Control (`scoop_sim/`)
+- [`scoop_sim/cohesion.py`](../scoop_sim/cohesion.py) — Cohesive DEM force kernel, `FoodPreset` loader, and deterministic bond-latch state serialization (§5).
+- [`scoop_sim/control.py`](../scoop_sim/control.py) — `RobotConfig`, `AbortCause`, singularity-damped IK (`solve_ik`, `is_reachable`), `C²` `QuinticTrajectory`, and 50 Hz scrape-tolerant `SafeRetractReflex` (§3.1).
+- [`scoop_sim/env.py`](../scoop_sim/env.py) — `ScoopEnv`, frozen `BeliefState`, `ObservationAdapter`, `OracleBeliefAdapter` (Phase 1), `RgbdBeliefAdapter` & `DomainRandomizationConfig` (Phase 2), and `EnvSnapshot` (§3.2, §3.3, §5).
+- [`scoop_sim/scenarios.py`](../scoop_sim/scenarios.py) — `ScenarioSpec`, in-memory MJCF scene builder, and 4-point Automated Feasibility Gate (`check_scenario_feasibility`) (§4).
+- [`scoop_sim/tracing.py`](../scoop_sim/tracing.py) — Level 1 `trace.json` / `summary.json`, Level 2 `archive.npz`, and zero-physics 10-tile `contact_sheet.png` / MP4 renderers (§5, §6.2).
+- [`scoop_sim/tools.py`](../scoop_sim/tools.py) — `ScoopToolkit`, tamper-proof `PolicyHarness`, stdio MCP server wrapper, and stateful `session_*` CLI helpers (§3.1).
+- [`scoop_sim/eval.py`](../scoop_sim/eval.py) — Class 0 / Class 1 `evaluate_trial`, `compute_dlj`, Auto `RE-ANCHOR` hashing, two-stage paired CRN gate (`decide_promotion`), isolated git-worktree CRN runner, and `compute_contrastive_diffs` (§2.1, §2.2, §2.3, §6.2).
+- [`scoop_sim/judge.py`](../scoop_sim/judge.py) — Blinded order-swapped VLM Judge, stratified sampling (`select_judge_sample`), passive `anchors.jsonl` logger, and external Sealed Holdout helper (§2.2, §2.3, §6.2).
+- [`scoop_sim/exp.py`](../scoop_sim/exp.py) — Write-scope guard, Compression Gate, Evidence Quorum, 3-wave oscillation lock, provisional quarantine/triage, `rewind_and_probe`, typed human feedback router, adversarial next-wave generator, budget cap check, and Wave Report generator (§2.2, §2.3, §6.3).
+- [`scoop_sim/cli.py`](../scoop_sim/cli.py) — `scoop-sim` CLI entry point (`run`, `tune`, `viewer`, `render`, `mcp`, `run-suite`, `eval`, `promote`, `quorum`, `rewind-probe`, `feedback`, `triage`, `session`).
+- [`scoop_sim/milestone1_scoop.py`](../scoop_sim/milestone1_scoop.py) — Legacy M1 baseline scoop demo script (`scoop-sim run`, referenced in §3.1).
+- [`scoop_sim/tuner.py`](../scoop_sim/tuner.py) — Interactive 3D viewer and browser food-parameter tuning UI (`scoop-sim viewer` / `tune`).
+
+### Policy, Configs, Scenarios & Assets
+- [`policy/core_tools/router.py`](../policy/core_tools/router.py) & [`policy/core_tools/baseline_scoop.py`](../policy/core_tools/baseline_scoop.py) — 0-LLM-call fast-path router and pure `BeliefState`-only baseline scoop planner (§2.1, §3.1, §3.2).
+- [`configs/experimentation.yaml`](../configs/experimentation.yaml) — Reflex, Class 0/1, feasibility, CRN, and per-wave budget thresholds (§2, §3.1, §4, §6.2, §6.3).
+- [`configs/objective_prompt.md`](../configs/objective_prompt.md) — Locked v1 natural-language policy objective prompt (§6.1).
+- [`configs/food_presets.yaml`](../configs/food_presets.yaml) — Calibrated granular food physical presets (§4).
+- [`scenarios/pinned/`](../scenarios/pinned/) & [`scenarios/active/`](../scenarios/active/) — Pinned Regression Set and Active Wave scenario YAMLs (§2.2, §4).
+- [`assets/gantry_scoop.xml`](../assets/gantry_scoop.xml), [`tools/sc_to_mjcf.py`](../tools/sc_to_mjcf.py), [`tools/mit_cad_to_mjcf.py`](../tools/mit_cad_to_mjcf.py) — Compiled Gantry Scoop Robot MJCF scene and CAD-to-MJCF compilers (§1, §4).
+- [`pyproject.toml`](../pyproject.toml) — Package dependencies and `scoop-sim` CLI entry point.

@@ -1,0 +1,13 @@
+scenario_id: "p1_exit_k3_hidden_fine"
+wave: 1
+food_preset: "cooked_black_beans"
+particle_diameter_scale: 0.75
+n_particles: 480
+fill_profile: "uniform"
+pan_mode: "partitioned_active_bed"
+scrape_remaining: false
+target_mass_g: 25.0
+tolerance_g: 5.0
+multi_scoop_k: 3
+hidden_food_preset: true
+disturbances: []

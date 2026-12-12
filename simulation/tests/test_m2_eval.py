@@ -22,11 +22,13 @@ import yaml
 from scoop_sim.eval import (
     PromotionDecision,
     TrialEval,
+    _paired_mean_regressed,
     compute_contrastive_diffs,
     compute_reanchor_hash,
     decide_promotion,
     evaluate_trial,
     needs_reanchor,
+    run_canary_screen,
     run_ref_in_worktree,
     run_suite_crn,
 )
@@ -834,3 +836,207 @@ def test_worktree_older_ref_without_eval_module(tmp_path: Path) -> None:
     assert len(res) == 1
     payloads = "\n".join(p.read_text(encoding="utf-8") for p in sorted(out_dir.rglob("*.json")))
     assert "marker=LEGACY_CHAMP_W0|omp=1|blas=1|gl=egl" in payloads
+
+
+# ---------------------------------------------------------------------------
+# 5. Phase 1 Drift Fixes: solver_converged, DLJ fallback, min_rim_clearance_m,
+#    assets/ reanchor hash, paired-mean secondary metrics, and canary screen
+# ---------------------------------------------------------------------------
+
+
+def test_solver_converged_false_is_class0_failure() -> None:
+    """solver_converged=False triggers a Class 0 violation and fails the trial; True/absent does not."""
+    cfg = _load_exp_cfg()
+    spec = _make_spec()
+
+    gt_fail = _make_gt(in_bowl_g=50.0)
+    gt_fail["solver_converged"] = False
+    ev_fail = evaluate_trial(gt_fail, _make_smooth_recording(), spec, cfg)
+    assert ev_fail.passed is False
+    assert any("solver_converged=False" in v for v in ev_fail.class0_violations)
+
+    gt_ok = _make_gt(in_bowl_g=50.0)
+    gt_ok["solver_converged"] = True
+    ev_ok = evaluate_trial(gt_ok, _make_smooth_recording(), spec, cfg)
+    assert ev_ok.passed is True
+    assert ev_ok.class0_violations == []
+
+
+def test_dlj_fallback_from_ground_truth_when_recording_none() -> None:
+    """evaluate_trial falls back to ground_truth['dlj'] when recording is None, and prefers recording when present."""
+    cfg = _load_exp_cfg()
+    spec = _make_spec()
+
+    gt = _make_gt(in_bowl_g=50.0)
+    gt["dlj"] = -42.5
+    ev_no_rec = evaluate_trial(gt, None, spec, cfg)
+    assert ev_no_rec.dlj == pytest.approx(-42.5)
+
+    # When recording is present, compute_dlj(recording) takes precedence over ground_truth['dlj']
+    rec = _make_smooth_recording(jerk_spike=0.0)
+    ev_with_rec = evaluate_trial(gt, rec, spec, cfg)
+    assert ev_with_rec.dlj != pytest.approx(-42.5)
+    assert math.isfinite(ev_with_rec.dlj)
+
+
+def test_min_rim_clearance_in_trial_eval_and_contrastive_diffs() -> None:
+    """min_rim_clearance_m populates from ground_truth or recording, round-trips safely, and appears in contrastive diffs."""
+    cfg = _load_exp_cfg()
+    spec = _make_spec()
+
+    # From ground_truth
+    gt_best = _make_gt(in_bowl_g=49.5, total_spilled_g=0.2, elapsed_s=8.0, peak_non_scrape_impulse_ns=0.3)
+    gt_best["min_rim_clearance_m"] = 0.045
+    ev_best = evaluate_trial(gt_best, None, spec, cfg)
+    assert ev_best.min_rim_clearance_m == pytest.approx(0.045)
+
+    # From recording kinematics_summary when absent in ground_truth
+    rec_worst = _make_smooth_recording(jerk_spike=0.2, max_impulse=2.8)
+    rec_worst["kinematics_summary"]["min_rim_clearance"] = 0.012
+    gt_worst = _make_gt(in_bowl_g=38.0, total_spilled_g=4.0, elapsed_s=18.0, peak_non_scrape_impulse_ns=2.8)
+    ev_worst = evaluate_trial(gt_worst, rec_worst, spec, cfg)
+    assert ev_worst.min_rim_clearance_m == pytest.approx(0.012)
+
+    # Backward-compatible from_dict when min_rim_clearance_m key is missing
+    legacy_dict = ev_best.to_dict()
+    assert legacy_dict["min_rim_clearance_m"] == pytest.approx(0.045)
+    legacy_dict.pop("min_rim_clearance_m")
+    restored = TrialEval.from_dict(legacy_dict)
+    assert restored.min_rim_clearance_m == pytest.approx(0.0)
+
+    # Contrastive diffs include delta and driver
+    diff = compute_contrastive_diffs([ev_worst, ev_best])
+    assert diff["deltas"]["min_rim_clearance_m"] == pytest.approx(0.012 - 0.045)
+    assert "rim clearance" in diff["takeaway"].lower()
+
+
+def test_reanchor_hash_covers_all_assets(tmp_path: Path) -> None:
+    """compute_reanchor_hash changes when any file under simulation/assets/ is added or modified."""
+    mock_repo = tmp_path / "mock_repo"
+    _init_mock_reanchor_repo(mock_repo)
+    h0 = compute_reanchor_hash(mock_repo)
+
+    # Adding a new mesh/asset file in simulation/assets/ must change hash
+    mesh_file = mock_repo / "simulation" / "assets" / "meshes" / "spoon_v1.stl"
+    mesh_file.parent.mkdir(parents=True, exist_ok=True)
+    mesh_file.write_bytes(b"solid spoon\nendsolid spoon\n")
+    h1 = compute_reanchor_hash(mock_repo)
+    assert h1 != h0
+
+    # Modifying that asset file must change hash again
+    mesh_file.write_bytes(b"solid spoon_v2\nendsolid spoon_v2\n")
+    h2 = compute_reanchor_hash(mock_repo)
+    assert h2 != h1
+
+    # __pycache__ / *.pyc inside assets/ must be ignored
+    pycache = mock_repo / "simulation" / "assets" / "__pycache__"
+    pycache.mkdir(parents=True, exist_ok=True)
+    (pycache / "ignore.pyc").write_bytes(b"\x00\x01")
+    assert compute_reanchor_hash(mock_repo) == h2
+
+
+def test_paired_mean_regressed_secondary_metrics() -> None:
+    """_paired_mean_regressed catches spilled_g, peak_impulse_ns, mechanical_work_j, and reflex_triggered regressions."""
+    cfg = _load_exp_cfg()
+    seeds = [101, 202, 303]
+    champ = [
+        _eval_trial(
+            cfg,
+            seed=s,
+            in_bowl_g=49.0,
+            total_spilled_g=0.5,
+            peak_impulse_ns=0.4,
+            mechanical_work_j=1.2,
+            reflex_count=0,
+        )
+        for s in seeds
+    ]
+
+    # Identical challenger -> no regression
+    reg_none, _ = _paired_mean_regressed(list(zip(champ, champ)), eps=0.05)
+    assert reg_none is False
+
+    # 1. spilled_g regression (0.5 -> 0.8 > 0.525)
+    chal_spill = [_eval_trial(cfg, seed=s, in_bowl_g=49.0, total_spilled_g=0.8) for s in seeds]
+    reg_spill, msg_spill = _paired_mean_regressed(list(zip(champ, chal_spill)), eps=0.05)
+    assert reg_spill is True and "spilled_g" in msg_spill
+
+    # 2. peak_impulse_ns regression (0.4 -> 0.6 > 0.42)
+    chal_imp = [_eval_trial(cfg, seed=s, in_bowl_g=49.0, peak_impulse_ns=0.6) for s in seeds]
+    reg_imp, msg_imp = _paired_mean_regressed(list(zip(champ, chal_imp)), eps=0.05)
+    assert reg_imp is True and "peak_impulse_ns" in msg_imp
+
+    # 3. mechanical_work_j regression (1.2 -> 1.5 > 1.26)
+    chal_work = [_eval_trial(cfg, seed=s, in_bowl_g=49.0, mechanical_work_j=1.5) for s in seeds]
+    reg_work, msg_work = _paired_mean_regressed(list(zip(champ, chal_work)), eps=0.05)
+    assert reg_work is True and "mechanical_work_j" in msg_work
+
+    # 4. reflex_triggered rate regression (0.0 -> 0.333 > 0.05)
+    chal_reflex = [
+        _eval_trial(cfg, seed=s, in_bowl_g=49.0, reflex_count=(1 if i == 0 else 0))
+        for i, s in enumerate(seeds)
+    ]
+    reg_ref, msg_ref = _paired_mean_regressed(list(zip(champ, chal_reflex)), eps=0.05)
+    assert reg_ref is True and "reflex_triggered" in msg_ref
+
+
+def test_run_canary_screen_selects_active_plus_pinned_canaries(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """run_canary_screen runs 1 seed over all Active YAMLs + up to n_canaries sorted Pinned YAMLs with save_archival=False."""
+    active_dir = tmp_path / "active"
+    pinned_dir = tmp_path / "pinned"
+    active_dir.mkdir()
+    pinned_dir.mkdir()
+
+    for name in ("a2.yaml", "a1.yaml"):
+        (active_dir / name).write_text("scenario_id: active\n", encoding="utf-8")
+    for idx in range(1, 8):
+        (pinned_dir / f"p{idx}.yaml").write_text(f"scenario_id: p{idx}\n", encoding="utf-8")
+
+    captured: dict[str, Any] = {}
+
+    def _fake_run_suite_crn(
+        suite_dir: Any,
+        seeds: Any,
+        *,
+        policy_root: Any = None,
+        out_dir: Any = None,
+        cfg: Any = None,
+        save_archival: bool = False,
+    ) -> list[TrialEval]:
+        captured["yamls"] = [Path(p).name for p in suite_dir]
+        captured["seeds"] = list(seeds)
+        captured["save_archival"] = save_archival
+        captured["policy_root"] = policy_root
+        captured["out_dir"] = out_dir
+        return [
+            TrialEval(
+                scenario_id=Path(p).stem,
+                seed=int(seeds[0]),
+                passed=True,
+                class0_violations=[],
+                portion_err_g=1.0,
+                spilled_g=0.2,
+                cycle_time_s=8.0,
+                dlj=-10.0,
+                mechanical_work_j=1.0,
+                peak_impulse_ns=0.3,
+                reflex_triggered=False,
+                llm_calls_per_scoop=0.0,
+            )
+            for p in suite_dir
+        ]
+
+    monkeypatch.setattr("scoop_sim.eval.run_suite_crn", _fake_run_suite_crn)
+
+    out_dir = tmp_path / "canary_out"
+    evals = run_canary_screen(active_dir, pinned_dir, seed=202, n_canaries=5, out_dir=out_dir)
+
+    assert captured["yamls"] == ["a1.yaml", "a2.yaml", "p1.yaml", "p2.yaml", "p3.yaml", "p4.yaml", "p5.yaml"]
+    assert captured["seeds"] == [202]
+    assert captured["save_archival"] is False
+    assert captured["out_dir"] == out_dir
+    assert len(evals) == 7
+    assert [ev.scenario_id for ev in evals] == ["a1", "a2", "p1", "p2", "p3", "p4", "p5"]

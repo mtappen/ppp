@@ -122,6 +122,90 @@ def check_write_scope(
     )
 
 
+def extract_git_changed_symbols(
+    repo_root: Path | str,
+    base_ref: str,
+    head_ref: str = "HEAD",
+) -> list[tuple[str, str]]:
+    """Extract changed/added top-level Python (file, symbol) tuples between git refs.
+
+    Inspects `git diff --name-only <base_ref>..<head_ref>` for `.py` files and compares
+    top-level function/class AST definitions between `base_ref` and `head_ref`.
+    Falls back to `(rel_path, "<module>")` if a file is deleted, unparseable, or has
+    only module-level changes.
+    """
+    repo = Path(repo_root).resolve()
+    proc = subprocess.run(
+        ["git", "diff", "--name-only", f"{base_ref}..{head_ref}"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    py_files = [
+        line.strip().replace("\\", "/")
+        for line in proc.stdout.splitlines()
+        if line.strip().endswith(".py")
+    ]
+
+    def _git_show(ref: str, rel_path: str) -> str | None:
+        show = subprocess.run(
+            ["git", "show", f"{ref}:{rel_path}"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if show.returncode != 0:
+            return None
+        return show.stdout
+
+    def _top_level_defs(source: str) -> dict[str, str] | None:
+        try:
+            tree = ast.parse(source)
+        except SyntaxError:
+            return None
+        defs: dict[str, str] = {}
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                defs[node.name] = ast.dump(node, include_attributes=False)
+        return defs
+
+    results: list[tuple[str, str]] = []
+    for rel in py_files:
+        head_src = _git_show(head_ref, rel)
+        if head_src is None:
+            results.append((rel, "<module>"))
+            continue
+
+        head_defs = _top_level_defs(head_src)
+        if head_defs is None:
+            results.append((rel, "<module>"))
+            continue
+
+        base_src = _git_show(base_ref, rel)
+        base_defs: dict[str, str] = {}
+        if base_src is not None:
+            parsed_base = _top_level_defs(base_src)
+            if parsed_base is not None:
+                base_defs = parsed_base
+
+        changed_names: list[str] = [
+            name for name, dump in head_defs.items() if base_defs.get(name) != dump
+        ]
+        for name in base_defs:
+            if name not in head_defs:
+                changed_names.append(name)
+
+        if changed_names:
+            for name in changed_names:
+                results.append((rel, name))
+        else:
+            results.append((rel, "<module>"))
+
+    return results
+
+
 # ---------------------------------------------------------------------------
 # 2. Compression Gate (AST Lint, Scratch Cap & 2-Wave Survival)
 # ---------------------------------------------------------------------------
@@ -1044,6 +1128,179 @@ def _format_scorecard_row(
     )
 
 
+def select_anomaly_clips(
+    trial_evals: Sequence[TrialEval],
+    *,
+    judge_disagreements: Sequence[str] = (),
+    max_clips: int = 3,
+) -> list[str]:
+    """Select up to `max_clips` descriptive anomaly clip identifiers in priority order:
+
+    1. Judge disagreements
+    2. Passing trials with `reflex_triggered=True`
+    3. Passing trials with worst `|dlj|` or `peak_impulse_ns`
+    4. Failing trials
+
+    Returns strings formatted as `"{scenario_id}/seed_{seed} ({reason})"`.
+    """
+    limit = int(max_clips)
+    if limit <= 0:
+        return []
+
+    selected: list[str] = []
+    seen_keys: set[str] = set()
+
+    def _trial_key(ev: TrialEval) -> str:
+        return f"{ev.scenario_id}/seed_{int(ev.seed)}"
+
+    def _add(key: str, reason: str) -> bool:
+        if len(selected) >= limit or key in seen_keys:
+            return False
+        seen_keys.add(key)
+        selected.append(f"{key} ({reason})")
+        return True
+
+    eval_by_key: dict[str, TrialEval] = {_trial_key(ev): ev for ev in trial_evals}
+    eval_by_scenario: dict[str, list[TrialEval]] = defaultdict(list)
+    for ev in trial_evals:
+        eval_by_scenario[ev.scenario_id].append(ev)
+
+    # Priority 1: Judge disagreements
+    for item in judge_disagreements:
+        if len(selected) >= limit:
+            break
+        raw = str(item).strip()
+        if not raw:
+            continue
+        if raw in eval_by_key:
+            _add(raw, "judge_disagreement")
+        elif raw in eval_by_scenario:
+            ev = eval_by_scenario[raw][0]
+            _add(_trial_key(ev), "judge_disagreement")
+        else:
+            _add(raw, "judge_disagreement")
+
+    if len(selected) >= limit:
+        return selected
+
+    # Priority 2: Passing trials with reflex_triggered=True
+    passing_reflex = sorted(
+        (ev for ev in trial_evals if ev.passed and ev.reflex_triggered),
+        key=lambda ev: (-int(ev.reflex_count), -float(ev.peak_impulse_ns), ev.scenario_id, int(ev.seed)),
+    )
+    for ev in passing_reflex:
+        if len(selected) >= limit:
+            break
+        _add(_trial_key(ev), "reflex_triggered")
+
+    if len(selected) >= limit:
+        return selected
+
+    # Priority 3: Passing trials with worst |dlj| or peak_impulse_ns
+    remaining_passing = [
+        ev
+        for ev in trial_evals
+        if ev.passed
+        and _trial_key(ev) not in seen_keys
+        and (abs(float(ev.dlj)) > 0.0 or float(ev.peak_impulse_ns) > 0.0)
+    ]
+    if remaining_passing:
+        worst_dlj = max(
+            remaining_passing,
+            key=lambda ev: (abs(float(ev.dlj)), float(ev.peak_impulse_ns), ev.scenario_id, int(ev.seed)),
+        )
+        if abs(float(worst_dlj.dlj)) > 0.0:
+            _add(_trial_key(worst_dlj), f"worst_dlj={float(worst_dlj.dlj):.1f}")
+
+    if len(selected) < limit:
+        remaining_passing = [
+            ev
+            for ev in remaining_passing
+            if _trial_key(ev) not in seen_keys
+        ]
+        if remaining_passing:
+            worst_imp = max(
+                remaining_passing,
+                key=lambda ev: (float(ev.peak_impulse_ns), abs(float(ev.dlj)), ev.scenario_id, int(ev.seed)),
+            )
+            if float(worst_imp.peak_impulse_ns) > 0.0:
+                _add(_trial_key(worst_imp), f"worst_impulse={float(worst_imp.peak_impulse_ns):.2f}Ns")
+
+    if len(selected) < limit:
+        remaining_passing = sorted(
+            (ev for ev in remaining_passing if _trial_key(ev) not in seen_keys),
+            key=lambda ev: (-abs(float(ev.dlj)), -float(ev.peak_impulse_ns), ev.scenario_id, int(ev.seed)),
+        )
+        for ev in remaining_passing:
+            if len(selected) >= limit:
+                break
+            _add(_trial_key(ev), f"worst_dlj={float(ev.dlj):.1f}")
+
+    if len(selected) >= limit:
+        return selected
+
+    # Priority 4: Failing trials
+    failing = sorted(
+        (ev for ev in trial_evals if not ev.passed),
+        key=lambda ev: (
+            -len(ev.class0_violations),
+            -float(ev.portion_err_g),
+            -float(ev.spilled_g),
+            -float(ev.peak_impulse_ns),
+            ev.scenario_id,
+            int(ev.seed),
+        ),
+    )
+    for ev in failing:
+        if len(selected) >= limit:
+            break
+        reason = "class0_violation" if ev.class0_violations else "failed"
+        _add(_trial_key(ev), reason)
+
+    return selected
+
+
+def check_escalation_triggers(
+    *,
+    wave: int,
+    budget_result: BudgetCheckResult | None = None,
+    oscillation_result: OscillationResult | None = None,
+    prompt_edit_proposed: bool = False,
+    stalled_attempts: int = 0,
+    pending_quarantine_count: int = 0,
+    cfg: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Evaluate all human-escalation pause triggers for the current wave."""
+    resolved_cfg = dict(cfg) if cfg is not None else load_experimentation_config()
+    budgets = (
+        resolved_cfg.get("budgets", {})
+        if isinstance(resolved_cfg.get("budgets"), Mapping)
+        else {}
+    )
+    cadence = int(budgets.get("calibration_wave_cadence", 3))
+
+    reasons: list[str] = []
+    if budget_result is not None and not budget_result.ok:
+        detail = "; ".join(budget_result.exceeded) if budget_result.exceeded else "budget exceeded"
+        reasons.append(f"budget_cap_exceeded: {detail}")
+    if oscillation_result is not None and not oscillation_result.ok:
+        detail = "; ".join(oscillation_result.conflicts) if oscillation_result.conflicts else "oscillation conflict"
+        reasons.append(f"oscillation_lock_conflict: {detail}")
+    if prompt_edit_proposed:
+        reasons.append("objective_prompt_edit_proposed")
+    if int(stalled_attempts) >= 3:
+        reasons.append(f"stalled_attempts={int(stalled_attempts)} (>= 3)")
+    if int(pending_quarantine_count) > 0:
+        reasons.append(f"pending_quarantine_triage={int(pending_quarantine_count)}")
+    if int(wave) > 0 and cadence > 0 and int(wave) % cadence == 0:
+        reasons.append(f"calibration_wave_cadence (wave={int(wave)}, cadence={cadence})")
+
+    return {
+        "escalate": len(reasons) > 0,
+        "reasons": reasons,
+    }
+
+
 def generate_wave_report(
     *,
     wave: int,
@@ -1055,9 +1312,10 @@ def generate_wave_report(
     tool_diff: str = "",
     anomaly_clips: Sequence[str | Path] = (),
     pending_quarantine_count: int = 0,
+    next_wave_plan: str = "",
 ) -> str:
     """Emit a markdown Wave Report with CRN scorecards, llm_calls_per_scoop trend,
-    policy tool diff, and anomaly/disagreement clips.
+    policy tool diff, anomaly/disagreement clips, and next-wave plan.
     """
     lines: list[str] = [
         f"# Wave {int(wave)} Report",
@@ -1096,5 +1354,8 @@ def generate_wave_report(
             lines.append(f"- `{clip}`")
     else:
         lines.append("- None")
+
+    lines.extend(["", "## Next-Wave Plan", ""])
+    lines.append(next_wave_plan.strip() if next_wave_plan.strip() else "No next-wave plan recorded.")
 
     return "\n".join(lines) + "\n"

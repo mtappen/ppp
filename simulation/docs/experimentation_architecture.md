@@ -56,12 +56,12 @@ simulation/
 │   ├── env.py                        # Plain ScoopEnv + frozen BeliefState + ObservationAdapter (Oracle -> RGB-D)
 │   ├── scenarios.py                  # ScenarioSpec, in-memory XML builder (from milestone1), 4-pt feasibility, wave gen
 │   ├── tracing.py                    # ~1 KB trace.json, float32+XML .npz archive, 10-tile contact_sheet & MP4 render
-│   ├── tools.py                      # ScoopToolkit, tamper-proof PolicyHarness, thin stdio MCP wrapper (`scoop-sim mcp`)
-│   ├── eval.py                       # Class 0/1 metrics, git-worktree CRN runner (K=3->7), Auto RE-ANCHOR, contrastive diffs
+│   ├── tools.py                      # ScoopToolkit, tamper-proof PolicyHarness, thin stdio MCP wrapper (`scoop-sim mcp`), stateful `session` CLI
+│   ├── eval.py                       # Class 0/1 metrics, Canary screen, git-worktree CRN runner (K=3->7), Auto RE-ANCHOR, contrastive diffs
 │   ├── judge.py                      # Blinded order-swapped Champion-vs-Challenger VLM Judge + passive anchors.jsonl
-│   ├── exp.py                        # Stateless CLI guardrails: promote, quorum, rewind-probe, feedback, triage, report
+│   ├── exp.py                        # Stateless CLI guardrails: promote, quorum, rewind-probe, feedback, triage, escalation, report
 │   ├── milestone1_scoop.py           # Thin caller over scenarios.py + tracing.py (backward compatible)
-│   └── cli.py                        # Extended `scoop-sim`: run, tune, viewer, eval, render, mcp, promote, quorum, rewind-probe, feedback, triage
+│   └── cli.py                        # Extended `scoop-sim`: run, tune, viewer, eval, render, mcp, promote, quorum, rewind-probe, feedback, triage, session
 ├── scenarios/                        # [READ-ONLY to Builder]
 │   ├── active/                       # Current wave scenarios (5-8 YAML)
 │   ├── pinned/                       # Failure-mode stratified regression set (5-8 YAML)
@@ -154,7 +154,7 @@ disturbances: []                      # Phase 2/3 container nudge, stir, propert
 ## 4. Control Stack, Robot Abstraction & Runtime Safety (`scoop_sim/control.py`)
 
 - **`RobotConfig` Dataclass**: Isolates joint names, limits, safe hover height (`z_clear = 0.185 m`), and `forcerange` (read directly from `model.actuator_forcerange`) so future CAD designs in `cad/` plug in cleanly without rewriting control logic.
-- **Verified Singularity-Damped IK**: Refactors `milestone1_scoop.py:solve_scoop_ik()` (`L162-224`) to: (a) verify and reconcile spoon-cup facing direction (`Arm_Twist` nominal orientation vs. `milestone1_scoop.py`'s `180°` cable-stop flip) while enforcing a `5°` soft margin from cable stops (`±175°`), (b) apply adaptive damping $\lambda = \lambda_0 + \lambda_s / (\sigma_{\min}^2 + \epsilon)$ (`λ_0=0.01`, `λ_s=0.05`, `ik_cond_max=50.0`) near `Wrist_Pitch = 0`, and (c) expose `is_reachable(xyz, pitch, roll)` for the Feasibility Gate.
+- **Verified Singularity-Damped IK**: Replaces the legacy `milestone1_scoop.py` IK prototype to: (a) verify and reconcile spoon-cup facing direction (`Arm_Twist` nominal orientation vs. `milestone1_scoop.py`'s `180°` cable-stop flip) while enforcing a `5°` soft margin from cable stops (`±175°`), (b) apply adaptive damping $\lambda = \lambda_0 + \lambda_s / (\sigma_{\min}^2 + \epsilon)$ (`λ_0=0.01`, `λ_s=0.05`, `ik_cond_max=50.0`) near `Wrist_Pitch = 0`, and (c) expose `is_reachable(xyz, pitch, roll)` for the Feasibility Gate.
 - **Lightweight `C²` Quintic Blending**: ~40 LOC closed-form quintic polynomial generator `(q0, dq0, ddq0) -> (q1, dq1, ddq1, T)` shared by nominal macro primitives and safe-retract splices.
 - **50 Hz Safe-Retract Reflex**:
   - Monitors pan-rim/wall force (`F_slam_max = 12.0 N` for `> 10 ms`), sustained torque saturation (`|q_cmd - q_actual| > e_max = 0.05 rad/m` for `> 150 ms` at `≥ 95%` `model.actuator_forcerange`), IK condition (`> 50.0`), and joint margins.
@@ -174,7 +174,9 @@ disturbances: []                      # Phase 2/3 container nudge, stir, propert
   - `run_policy_tool(zone="core"|"scratch", name, kwargs)` → executes `policy/core_tools/` (always) or `policy/scratch_skills/` (inner sprints only; blocked at promotion).
 - **Tamper-Proof `PolicyHarness`** (lives in read-only `scoop_sim/tools.py`):
   - **Fast-Path-First Execution**: Invokes `policy/core_tools/router.py` (0 LLM calls) first; escalates to the Antigravity policy sub-instance (passing read-only `configs/objective_prompt.md` + 1:1 ephemeral stdio MCP server with hard `SIGTERM`/`SIGKILL` timeout) **only** on `abort_cause != NONE`, post-stroke mass outside `tolerance_g`, or `NotImplementedError`.
-  - Logs `llm_calls_per_scoop` and token spend directly into `runs/budget.json` so Builder code cannot spoof metrics.
+  - Logs `llm_calls_per_scoop`, `total_tokens`, and `wall_clock_s` directly into `runs/budget.json` so Builder code cannot spoof metrics.
+- **Ground-Truth Telemetry Propagation**: `ScoopEnv.get_ground_truth_metrics()` emits `peak_non_scrape_impulse_ns`, `mechanical_work_j`, `abort_cause`, `max_penetration_m`, `min_rim_clearance_m`, and `solver_converged`; `PolicyHarness.run_episode()` attaches `dlj` (computed from the rollout recording even when `save_archival=False`) so Tier A Class 0/1 gates and contrastive diffs never silently default to `0.0`.
+- **Stateful Episode Session CLI (`scoop-sim session start|step|finish`)**: Deterministic replay-backed step-by-step CLI over `ScoopToolkit` for live agentic policy sub-instances.
 - **Dependencies (`simulation/pyproject.toml`)**: Add optional group `exp = ["mcp>=1.0.0", "httpx>=0.27.0"]` (provider-agnostic HTTP/VLM client + MCP server).
 
 ---
@@ -203,7 +205,8 @@ disturbances: []                      # Phase 2/3 container nudge, stir, propert
 ### 7.2 Isolated `git worktree` CRN Runner & Promotion Decision Table
 - **Process & Git Isolation**: Champion (`champ-wN`) and Challenger (`HEAD`) execute in isolated **`git worktree`** checkouts (`.worktrees/<ref>`) inside **fresh worker subprocesses** with `PYTHONPATH` pinned to that worktree—preventing checkout races and stale `sys.modules`.
 - **Auto `RE-ANCHOR`**: Whenever the combined hash of `scoop_sim/`, `assets/`, `configs/food_presets.yaml`, or `configs/experimentation.yaml` differs from Champion's last eval, automatically re-evaluate Champion head-to-head on the exact same CRN seeds.
-- **Two-Stage Paired CRN Gate (`K=3 → K=7`)**: At `K=3`, advance on `3/3`, reject on `0/3` or `1/3`, expand to **fixed `K=7`** only on `2/3` or when `3/3` regresses paired mean `|Δm|` or `DLJ` vs. Champion (requiring $\ge 6/7$ and non-inferior paired CRN mean within `ε = 5%`).
+- **Two-Stage Paired CRN Gate (`K=3 → K=7`)**: At `K=3`, advance on `3/3`, reject on `0/3` or `1/3`, expand to **fixed `K=7`** only on `2/3` or when `3/3` regresses paired mean Class 1 metrics (`|Δm|`, `|DLJ|`, `spilled_g`, `peak_impulse_ns`, `mechanical_work_j`, `reflex_triggered` rate) vs. Champion (requiring $\ge 6/7$ and non-inferior paired CRN mean within `ε = 5%`).
+- **Canary Screen (`run_canary_screen`)**: Fast 1-seed headless Tier A screen over Active Wave + 5 high-leverage regression canaries from `scenarios/pinned/` (`scoop-sim eval --canary`).
 
 | Branch Type | Internal Sandbox | Promotion Requirements |
 | :--- | :--- | :--- |
@@ -222,7 +225,7 @@ Runs **only** at Wave Promotion on a **15–20% stratified sample** (~3–4 scen
 ## 8. Stateless Experimentation Guardrails (`scoop_sim/exp.py`)
 
 Rather than building a stateful mini-CI daemon, `exp.py` exposes deterministic CLI primitives invoked by the Antigravity workflow:
-- `scoop-sim promote`: Runs `git diff` write-scope guard, Compression Gate (AST check banning `scenario_id` literals in `core_tools/`, verifies 2-wave survival in `runs/skill_registry.json`, checks `scratch_skills/` ≤ 5 files), Auto `RE-ANCHOR`, worktree CRN eval, blinded Judge, 3-Wave Oscillation Lock (`runs/wave_history.json` checking `(file, symbol)` reversals or params returning within 10% of `w-2`/`w-3`), budget check (`runs/budget.json`), and emits the markdown Wave Report with 2–3 anomaly clips.
+- `scoop-sim promote`: Runs `git diff` write-scope guard, Compression Gate (AST check banning `scenario_id` literals in `core_tools/`, verifies 2-wave survival in `runs/skill_registry.json`, checks `scratch_skills/` ≤ 5 files), Auto `RE-ANCHOR`, worktree CRN eval, blinded Judge, 3-Wave Oscillation Lock (`runs/wave_history.json` checking AST-extracted `(file, symbol)` reversals from `git diff` or params returning within 10% of `w-2`/`w-3`), budget check (`runs/budget.json`), escalation checks (including `calibration_wave_cadence`), and emits the markdown Wave Report with real CRN scorecards, 2–3 auto-selected anomaly clips, and a Next-Wave Plan section.
 - `scoop-sim quorum`: Aggregates recurring failure signatures ($\ge 2$ scenarios or $\ge 2$ seeds; Class 0 exempt) into 1–2 Sprint Bottlenecks + Self-Contrastive Kinematic Diffs.
 - `scoop-sim rewind-probe --trace <path>`: Deterministically replays `trace.json` up to `t_rewind = max(0, t_peak_event - 0.5 s)` to capture `(qpos, qvel, ctrl, time, bond_state, rng_state)` on demand (zero normal-run RAM overhead), then runs a 6-point local perturbation grid on `[lift_pitch_rate, drag_len, entry_z, pour_angle]`: `>= 1` passing probe → local `Exploit` fix; `0` passing → structural failure → taboo `Explore` fork.
 - `scoop-sim feedback --type {hint|anchor|scenario_defect|global_principle} --text ...`: Routes typed human feedback without global whipsaw.

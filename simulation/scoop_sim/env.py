@@ -51,7 +51,6 @@ from scoop_sim.scenarios import (
 )
 
 HEIGHTMAP_SHAPE: tuple[int, int] = (24, 24)
-PAN_POSE_M: tuple[float, float, float, float] = (0.0, -0.34, 0.118, 0.0)
 BOWL_POSE_M: tuple[float, float, float, float] = (0.0, -0.115, 0.094, 0.0)
 
 _FLOOR_GEOM_NAMES: frozenset[str] = frozenset({"pan_floor", "pan_false_bottom"})
@@ -901,6 +900,9 @@ class ScoopEnv:
         self._last_scoop_delta_g: float | None = None
         self._abort_cause: AbortCause = AbortCause.NONE
         self._reflex_count: int = 0
+        self._total_mechanical_work_j: float = 0.0
+        self._max_penetration_m: float = 0.0
+        self._solver_converged: bool = True
 
         # Command log & ~15 Hz rollout recording (for Level 1 trace.json & Level 2 archive.npz)
         self._command_log: list[dict[str, Any]] = []
@@ -1090,6 +1092,9 @@ class ScoopEnv:
         self._last_scoop_delta_g = None
         self._abort_cause = AbortCause.NONE
         self._reflex_count = 0
+        self._total_mechanical_work_j = 0.0
+        self._max_penetration_m = 0.0
+        self._solver_converged = True
         self._bowl_mass_g = self._measure_bowl_mass_g()
         self._bowl_tare_offset_g = 0.0
 
@@ -1193,7 +1198,7 @@ class ScoopEnv:
             reported_bowl_g = None
             reported_delta_g = None
 
-        return self._adapter.observe(
+        belief = self._adapter.observe(
             self._model,
             self._data,
             pan_grid_bounds_m=bounds,
@@ -1215,6 +1220,9 @@ class ScoopEnv:
             elapsed_s=self._elapsed_s,
             abort_cause=self._abort_cause,
         )
+        if not np.any(belief.pan_valid_mask) and belief.abort_cause == AbortCause.NONE:
+            return replace(belief, abort_cause=AbortCause.SENSOR_INVALID)
+        return belief
 
     def clear_camera_view(self) -> BeliefState:
         """Move arm to non-occluding clear-view hover pose and capture a fresh BeliefState."""
@@ -1429,6 +1437,26 @@ class ScoopEnv:
         peak_joint_err = 0.0
         work_j = 0.0
 
+        class0_cfg = self._exp_cfg.get("class0", {}) if isinstance(self._exp_cfg, dict) else {}
+        multi_k = int(self._spec.multi_scoop_k) if self._spec is not None else 1
+        if multi_k <= 1:
+            t_max = float(class0_cfg.get("T_max_single_s", 25.0))
+        else:
+            t_max = float(class0_cfg.get("T_max_per_scoop_s", 20.0)) * float(multi_k)
+
+        if self._elapsed_s > t_max:
+            return (
+                AbortCause.TIMEOUT,
+                False,
+                None,
+                0.0,
+                0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+            )
+
         while t_local < active_traj.duration - 1e-9:
             q_cmd, _, _ = active_traj.evaluate(t_local)
 
@@ -1451,6 +1479,18 @@ class ScoopEnv:
             n_substeps += 1
             self._rec_step_counter += 1
 
+            if data.ncon > 0:
+                step_pen = float(np.max(-data.contact.dist))
+                if step_pen > self._max_penetration_m:
+                    self._max_penetration_m = step_pen
+
+            if not (
+                np.all(np.isfinite(data.qacc))
+                and np.all(np.isfinite(data.qpos))
+                and np.all(np.isfinite(data.qvel))
+            ):
+                self._solver_converged = False
+
             q_act = self._get_active_q()
             dq_act = self._get_active_dq()
             act_f = data.actuator_force[:6].copy()
@@ -1458,6 +1498,13 @@ class ScoopEnv:
             if err > peak_joint_err:
                 peak_joint_err = err
             work_j += float(np.sum(np.abs(act_f * dq_act))) * dt
+
+            if self._elapsed_s + total_dur > t_max:
+                if abort_cause == AbortCause.NONE:
+                    abort_cause = AbortCause.TIMEOUT
+                self._record_frame(self._elapsed_s + total_dur, interval_impulse_ns)
+                interval_impulse_ns = 0.0
+                break
 
             if (not in_retract) and (n_substeps % reflex_stride == 0):
                 fn, vn, is_floor = self._sense_spoon_obstacle_contact()
@@ -1479,6 +1526,7 @@ class ScoopEnv:
                     contact_normal_vel_mps=vn,
                     is_floor_contact=is_floor,
                     ik_cond=ik_cond,
+                    cumulative_impulse_ns=non_scrape_impulse_ns,
                     dt=dt * reflex_stride,
                 )
                 if res.triggered:
@@ -1499,6 +1547,7 @@ class ScoopEnv:
                 self._record_frame(self._elapsed_s + total_dur, interval_impulse_ns)
                 interval_impulse_ns = 0.0
 
+        self._total_mechanical_work_j += work_j
         return (
             abort_cause,
             reflex_triggered,
@@ -1861,6 +1910,9 @@ class ScoopEnv:
                 "last_scoop_delta_g": self._last_scoop_delta_g,
                 "abort_cause": self._abort_cause,
                 "reflex_count": self._reflex_count,
+                "total_mechanical_work_j": self._total_mechanical_work_j,
+                "max_penetration_m": self._max_penetration_m,
+                "solver_converged": self._solver_converged,
                 "adapter_cache": adapter_cache,
             },
         )
@@ -1892,6 +1944,9 @@ class ScoopEnv:
         self._last_scoop_delta_g = c["last_scoop_delta_g"]
         self._abort_cause = c["abort_cause"]
         self._reflex_count = int(c["reflex_count"])
+        self._total_mechanical_work_j = float(c.get("total_mechanical_work_j", 0.0))
+        self._max_penetration_m = float(c.get("max_penetration_m", 0.0))
+        self._solver_converged = bool(c.get("solver_converged", True))
 
         if isinstance(self._adapter, (OracleBeliefAdapter, RgbdBeliefAdapter)):
             hm, mask = c.get("adapter_cache", (None, None))
@@ -1919,6 +1974,14 @@ class ScoopEnv:
         stats["reflex_count"] = int(self._reflex_count)
         stats["stroke_index"] = int(self._stroke_index)
         stats["elapsed_s"] = float(self._elapsed_s)
+        stats["peak_non_scrape_impulse_ns"] = float(self._rec_max_impulse)
+        stats["mechanical_work_j"] = float(self._total_mechanical_work_j)
+        stats["abort_cause"] = self._abort_cause.value
+        stats["max_penetration_m"] = float(self._max_penetration_m)
+        stats["min_rim_clearance_m"] = (
+            float(min(self._rec_rim_clearance)) if self._rec_rim_clearance else 0.0
+        )
+        stats["solver_converged"] = bool(self._solver_converged)
         return stats
 
     def get_command_log(self) -> list[dict[str, Any]]:

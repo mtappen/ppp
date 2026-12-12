@@ -561,7 +561,9 @@ class SafeRetractReflex:
         self._fk_data = mujoco.MjData(model)
 
         yaml_path = config_path if config_path is not None else _DEFAULT_EXP_YAML
-        reflex_cfg = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))["reflex"]
+        full_cfg = yaml.safe_load(yaml_path.read_text(encoding="utf-8")) or {}
+        reflex_cfg = full_cfg["reflex"]
+        class1_cfg = full_cfg.get("class1", {}) or {}
 
         self.F_slam_max: float = float(overrides.get("F_slam_max", reflex_cfg["F_slam_max"]))
         self.F_slam_duration_s: float = float(
@@ -580,6 +582,9 @@ class SafeRetractReflex:
         )
         self.ik_cond_max: float = float(overrides.get("ik_cond_max", reflex_cfg["ik_cond_max"]))
         self.z_clear_m: float = float(overrides.get("z_clear_m", reflex_cfg["z_clear_m"]))
+        self.C_max_ns: float = float(
+            overrides.get("C_max_ns", class1_cfg.get("C_max_ns", 2.5))
+        )
 
         self.buffer_maxlen: int = int(buffer_maxlen)
         self.joint_buffer: deque[np.ndarray] = deque(maxlen=self.buffer_maxlen)
@@ -688,6 +693,7 @@ class SafeRetractReflex:
         contact_normal_vel_mps: float = 0.0,
         is_floor_contact: bool = False,
         ik_cond: float = 1.0,
+        cumulative_impulse_ns: float = 0.0,
         dt: float = 0.02,
     ) -> ReflexStepResult:
         """Evaluate one 50 Hz safety step and return retract trajectory if triggered."""
@@ -738,6 +744,17 @@ class SafeRetractReflex:
             return ReflexStepResult(
                 triggered=True,
                 abort_cause=AbortCause.FORCE_LIMIT,
+                strategy=strategy,
+                retract_trajectory=traj,
+                scrape_exempt=scrape_exempt,
+            )
+
+        # 3b. Cumulative non-scrape collision impulse (> C_max_ns) -> vertical-first retract
+        if cumulative_impulse_ns > self.C_max_ns:
+            strategy, traj = self._build_vertical_first_retract(q_act, dq_act, ddq_act)
+            return ReflexStepResult(
+                triggered=True,
+                abort_cause=AbortCause.COLLISION_IMPULSE,
                 strategy=strategy,
                 retract_trajectory=traj,
                 scrape_exempt=scrape_exempt,

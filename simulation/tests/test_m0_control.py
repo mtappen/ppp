@@ -674,3 +674,51 @@ def test_safe_retract_reflex_torque_saturation_and_joint_limit(
     assert jlim_res.abort_cause == AbortCause.JOINT_LIMIT
     assert jlim_res.strategy == "joint_space_reverse"
     assert isinstance(jlim_res.retract_trajectory, QuinticTrajectory)
+
+
+def test_safe_retract_reflex_collision_impulse_threshold(
+    gantry_model: mujoco.MjModel,
+    robot_config: RobotConfig,
+) -> None:
+    """SafeRetractReflex loads C_max_ns from class1.C_max_ns and triggers COLLISION_IMPULSE."""
+    full_cfg = yaml.safe_load(EXP_YAML.read_text(encoding="utf-8"))
+    reflex = SafeRetractReflex(gantry_model, config=robot_config)
+    assert reflex.C_max_ns == pytest.approx(full_cfg["class1"]["C_max_ns"])
+
+    reflex_override = SafeRetractReflex(gantry_model, config=robot_config, C_max_ns=1.25)
+    assert reflex_override.C_max_ns == pytest.approx(1.25)
+
+    in_pan_xyz = np.array([0.0, -0.35, 0.130], dtype=np.float64)
+    ik_in_pan = solve_ik(
+        gantry_model, in_pan_xyz, target_pitch=math.radians(-10.0), config=robot_config
+    )
+    assert ik_in_pan.converged
+    q_in_pan = ik_in_pan.q
+
+    # Below or at C_max_ns -> does not trigger
+    ok_res = reflex_override.step(
+        q_actual=q_in_pan,
+        dq_actual=np.zeros(6),
+        ddq_actual=np.zeros(6),
+        q_cmd=q_in_pan,
+        actuator_force=np.zeros(6),
+        cumulative_impulse_ns=1.25,
+        dt=0.02,
+    )
+    assert ok_res.triggered is False
+    assert ok_res.abort_cause == AbortCause.NONE
+
+    # Exceeding C_max_ns -> triggers vertical-first retract with COLLISION_IMPULSE
+    imp_res = reflex_override.step(
+        q_actual=q_in_pan,
+        dq_actual=np.zeros(6),
+        ddq_actual=np.zeros(6),
+        q_cmd=q_in_pan,
+        actuator_force=np.zeros(6),
+        cumulative_impulse_ns=1.30,
+        dt=0.02,
+    )
+    assert imp_res.triggered is True
+    assert imp_res.abort_cause == AbortCause.COLLISION_IMPULSE
+    assert imp_res.strategy == "vertical_first"
+    assert isinstance(imp_res.retract_trajectory, QuinticTrajectory)

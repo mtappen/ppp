@@ -63,6 +63,13 @@ def main() -> None:
         help="Branch type for promotion gate",
     )
     p_eval.add_argument("--archive", action="store_true", help="Save Level 2 archive.npz + 10-tile contact_sheet.png")
+    p_eval.add_argument("--canary", action="store_true", help="Run fast K=1 canary screen on active + pinned suites")
+    p_eval.add_argument(
+        "--pinned-suite",
+        type=Path,
+        default=Path("scenarios/pinned"),
+        help="Pinned suite path used with --canary",
+    )
 
     p_promote = sub.add_parser(
         "promote",
@@ -74,6 +81,31 @@ def main() -> None:
     p_promote.add_argument("--policy-root", type=Path, default=Path("policy"), help="Path to policy/ root")
     p_promote.add_argument("--runs-dir", type=Path, default=Path("runs"), help="Path to runs/ directory")
     p_promote.add_argument("--out", type=Path, default=Path("runs/promote"), help="Output directory for report")
+    p_promote.add_argument("--repo-root", type=Path, default=None, help="Optional git repository root override")
+    p_promote.add_argument(
+        "--eval-json",
+        type=Path,
+        default=None,
+        help="Optional path to active eval_results.json or eval_summary.json",
+    )
+    p_promote.add_argument(
+        "--pinned-eval-json",
+        type=Path,
+        default=None,
+        help="Optional path to pinned eval_results.json or eval_summary.json",
+    )
+    p_promote.add_argument(
+        "--holdout-eval-json",
+        type=Path,
+        default=None,
+        help="Optional path to holdout eval_results.json or eval_summary.json",
+    )
+    p_promote.add_argument(
+        "--next-wave-plan",
+        type=str,
+        default="",
+        help="Optional next-wave plan text appended to wave_report.md",
+    )
 
     p_quorum = sub.add_parser(
         "quorum",
@@ -248,6 +280,7 @@ def main() -> None:
             compute_contrastive_diffs,
             compute_reanchor_hash,
             decide_promotion,
+            needs_reanchor,
             run_ref_in_worktree,
             run_suite_crn,
         )
@@ -260,6 +293,25 @@ def main() -> None:
         out_dir = Path(args.out)
         out_dir.mkdir(parents=True, exist_ok=True)
 
+        if args.canary:
+            from scoop_sim.eval import run_canary_screen
+
+            canary_res = run_canary_screen(
+                args.suite,
+                args.pinned_suite,
+                seed=seeds[0],
+                out_dir=out_dir / "canary",
+            )
+            canary_payload = (
+                dataclasses.asdict(canary_res)
+                if dataclasses.is_dataclass(canary_res)
+                else canary_res
+            )
+            text = json.dumps(canary_payload, indent=2, allow_nan=False)
+            (out_dir / "canary_summary.json").write_text(text, encoding="utf-8")
+            print(text)
+            return
+
         try:
             repo_root = Path(
                 subprocess.check_output(
@@ -271,6 +323,21 @@ def main() -> None:
             )
         except Exception:
             repo_root = SIM_ROOT.parent
+
+        summary_path = out_dir / "eval_summary.json"
+        prior_hash: str | None = None
+        if summary_path.is_file():
+            try:
+                prior_raw = json.loads(summary_path.read_text(encoding="utf-8"))
+                if isinstance(prior_raw, dict) and isinstance(prior_raw.get("reanchor_hash"), str):
+                    prior_hash = prior_raw["reanchor_hash"]
+            except Exception:
+                prior_hash = None
+
+        current_hash = compute_reanchor_hash(repo_root)
+        reanchor_triggered = (
+            bool(needs_reanchor(prior_hash, current_hash)) if prior_hash is not None else False
+        )
 
         if args.challenger_ref == "working-tree":
             challenger_evals = run_suite_crn(
@@ -290,7 +357,8 @@ def main() -> None:
             )
 
         summary: dict[str, object] = {
-            "reanchor_hash": compute_reanchor_hash(repo_root),
+            "reanchor_hash": current_hash,
+            "reanchor_triggered": reanchor_triggered,
             "seeds": seeds,
             "challenger_ref": args.challenger_ref,
             "challenger": [ev.to_dict() for ev in challenger_evals],
@@ -316,7 +384,7 @@ def main() -> None:
             summary["champion"] = [ev.to_dict() for ev in champion_evals]
             summary["decision"] = dataclasses.asdict(decision)
 
-        (out_dir / "eval_summary.json").write_text(
+        summary_path.write_text(
             json.dumps(summary, indent=2, allow_nan=False),
             encoding="utf-8",
         )
@@ -324,26 +392,45 @@ def main() -> None:
         import dataclasses
         import subprocess
 
+        from scoop_sim.eval import TrialEval
         from scoop_sim.exp import (
             check_budget_cap,
             check_compression_gate,
+            check_escalation_triggers,
             check_oscillation_lock,
             check_write_scope,
+            extract_git_changed_symbols,
             generate_wave_report,
+            select_anomaly_clips,
         )
         from scoop_sim.scenarios import SIM_ROOT
 
-        try:
-            repo_root = Path(
-                subprocess.check_output(
-                    ["git", "rev-parse", "--show-toplevel"],
-                    cwd=SIM_ROOT,
-                    text=True,
-                    stderr=subprocess.DEVNULL,
-                ).strip()
-            )
-        except Exception:
-            repo_root = SIM_ROOT.parent
+        def _load_eval_json(path: Path | None) -> list[TrialEval]:
+            if path is None:
+                return []
+            raw = json.loads(Path(path).read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and "challenger" in raw:
+                items = raw["challenger"]
+            elif isinstance(raw, list):
+                items = raw
+            else:
+                parser.error(f"Eval JSON must be a list of TrialEval dicts or an eval_summary.json dict: {path}")
+            return [TrialEval.from_dict(item) for item in items]
+
+        if args.repo_root is not None:
+            repo_root = Path(args.repo_root).resolve()
+        else:
+            try:
+                repo_root = Path(
+                    subprocess.check_output(
+                        ["git", "rev-parse", "--show-toplevel"],
+                        cwd=SIM_ROOT,
+                        text=True,
+                        stderr=subprocess.DEVNULL,
+                    ).strip()
+                )
+            except Exception:
+                repo_root = SIM_ROOT.parent
 
         runs_dir = Path(args.runs_dir)
         out_dir = Path(args.out)
@@ -351,8 +438,23 @@ def main() -> None:
 
         ws = check_write_scope(repo_root, args.base_ref, args.head_ref)
         cg = check_compression_gate(args.policy_root, runs_dir / "skill_registry.json")
-        osc = check_oscillation_lock(runs_dir / "wave_history.json", current_changes=[])
+        changed_symbols = extract_git_changed_symbols(repo_root, args.base_ref, args.head_ref)
+        osc = check_oscillation_lock(
+            runs_dir / "wave_history.json",
+            current_changes=changed_symbols,
+        )
         bcap = check_budget_cap(runs_dir / "budget.json")
+        escalation = check_escalation_triggers(
+            wave=args.wave,
+            budget_result=bcap,
+            oscillation_result=osc,
+            prompt_edit_proposed=ws.prompt_edit_proposed,
+        )
+
+        active_evals = _load_eval_json(args.eval_json)
+        pinned_evals = _load_eval_json(args.pinned_eval_json)
+        holdout_evals = _load_eval_json(args.holdout_eval_json) if args.holdout_eval_json is not None else None
+        anomaly_clips = select_anomaly_clips(active_evals)
 
         payload = {
             "ok": bool(ws.ok and cg.ok and osc.ok and bcap.ok),
@@ -360,6 +462,7 @@ def main() -> None:
             "compression_gate": dataclasses.asdict(cg),
             "oscillation_lock": dataclasses.asdict(osc),
             "budget_cap": dataclasses.asdict(bcap),
+            "escalation": escalation,
         }
         (out_dir / "promote_gates.json").write_text(
             json.dumps(payload, indent=2, allow_nan=False),
@@ -367,8 +470,12 @@ def main() -> None:
         )
         report_md = generate_wave_report(
             wave=args.wave,
-            active_evals=[],
+            active_evals=active_evals,
+            pinned_evals=pinned_evals,
+            holdout_evals=holdout_evals,
             tool_diff="\n".join(ws.changed_files),
+            anomaly_clips=anomaly_clips,
+            next_wave_plan=args.next_wave_plan,
         )
         (out_dir / "wave_report.md").write_text(report_md, encoding="utf-8")
         print(json.dumps(payload, indent=2, allow_nan=False))
