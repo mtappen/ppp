@@ -8579,6 +8579,36 @@
         "rb": "driven_r"
       },
       "offset": "d468"
+    },
+    {
+      "uid": "F252",
+      "name": "Wrist_Top_Mount",
+      "component": "C2",
+      "visible": false,
+      "type": "joint_origin",
+      "geometry": {
+        "body": "F5.b0",
+        "face": "F5:top"
+      },
+      "mount": {
+        "name": "Wrist_Top_Mount",
+        "kind": "face"
+      }
+    },
+    {
+      "uid": "F253",
+      "name": "Wrist_Output_Mount",
+      "component": "C5",
+      "visible": false,
+      "type": "joint_origin",
+      "geometry": {
+        "body": "F106.b0",
+        "face": "F106:bottom"
+      },
+      "mount": {
+        "name": "Wrist_Output_Mount",
+        "kind": "face"
+      }
     }
   ],
   "bodies": [
@@ -8844,7 +8874,7 @@
   },
   "statistics": {
     "created": "2026-12-08T00:56:01Z",
-    "last_saved": "2026-12-12T23:42:23Z",
+    "last_saved": "2026-12-13T00:31:50Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },

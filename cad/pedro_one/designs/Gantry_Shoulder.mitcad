@@ -23737,6 +23737,21 @@
       "participants": [
         "F108.b0"
       ]
+    },
+    {
+      "uid": "F428",
+      "name": "Tube_Bottom_Mount",
+      "component": "C21",
+      "visible": false,
+      "type": "joint_origin",
+      "geometry": {
+        "body": "F108.b0",
+        "face": "F108:bottom"
+      },
+      "mount": {
+        "name": "Tube_Bottom_Mount",
+        "kind": "face"
+      }
     }
   ],
   "bodies": [
@@ -24147,7 +24162,7 @@
   ],
   "statistics": {
     "created": "2026-12-06T23:53:53Z",
-    "last_saved": "2026-12-13T00:16:14Z",
+    "last_saved": "2026-12-13T00:31:50Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },
