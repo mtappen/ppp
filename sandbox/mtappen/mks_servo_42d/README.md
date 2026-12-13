@@ -100,6 +100,8 @@ Omit `--enter-boot 0x01` if you already put the board into bootloader mode manua
 
 ## 4. Recovery & Re-entering Bootloader Mode
 
+See [NOTES.md](./NOTES.md) for full bare-metal bring-up notes, verified `N32L403KBQ7` pinout, and live flashing observations with the **DSD TECH SH-C31G** (`gs_usb`).
+
 Because CAN IAP never touches `0x08000000..0x08002FFF`, you cannot brick the bootloader by flashing bad application firmware over CAN.
 
 1. **IAP Mode 1 — Hardware Button (always works, even if custom firmware crashes):**
@@ -107,6 +109,8 @@ Because CAN IAP never touches `0x08000000..0x08002FFF`, you cannot brick the boo
    - Hold the **Menu** button while applying 12V–24V power.
    - The resident bootloader stays in IAP mode before jumping to `0x08003000`.
    - Run `python3 mks_iap_tool.py flash <firmware.bin> --channel can0` (without `--enter-boot`) to flash new custom firmware or restore the stock `IAP_S42&57D_20260822.bin`.
+   - *(Note: On our stock `v1.0.9` unit, `Menu`+Power booted the stock app, `Next`+Power triggered `reload ok reboot`, and `Enter`+Power blanked the screen without 500 kbps CAN ACK. Software CAN trigger via IAP Mode 2 worked reliably once calibrated.)*
 2. **IAP Mode 2 — Software CAN Trigger (optional for buttonless updates):**
    - On stock firmware, sending CAN command `[0x50, 0x01, crc8]` to the motor's CAN ID (which `--enter-boot <id>` does automatically) erases the bootloader flag page at `0x08002800`, writes a boot flag (`!= 2`) at `0x08002800` (with CAN config at `0x08002810`), and calls `NVIC_SystemReset()`.
+   - **Gotcha on stock `v1.0.9`:** `0x50 0x01` is acknowledged (`50 01 52`) but does **not** reboot into the bootloader while the motor is in `phase line error` (no stepper connected) or `not cal`. Plugging in a stepper and running CAN calibration (`[0x80, 0x00, 0x81]`) cleared `not cal` so `0x50 0x01` rebooted into IAP mode.
    - If you have multiple motors on the same CAN bus, broadcast `[0x50, 0x02, 0x52]` to CAN ID `0x000` to silence other motors first, and `[0x50, 0x03, 0x53]` afterward to wake them.
