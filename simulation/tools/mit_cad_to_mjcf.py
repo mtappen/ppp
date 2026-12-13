@@ -727,11 +727,16 @@ def _add_serving_spoon_geoms(
     n_arc = 8
     arc_half_len = 0.5 * (math.pi * r_mid / n_arc) + 0.001
     # Front arc around (cx, y1): theta in [pi, 2*pi]
+    # Taper front-arc lip smoothly from full rim height at sides down to a thin leading edge at nose
+    # so the spoon slices under food beds instead of bulldozing with a 14 mm vertical wall.
     for i in range(n_arc):
         theta = math.pi + (i + 0.5) * math.pi / n_arc
         px = cx + r_mid * math.cos(theta)
         py = y1 + r_mid * math.sin(theta)
-        cup_boxes.append(((px, py, rim_cz), (0.5 * wall, arc_half_len, rim_hz), theta))
+        side_weight = abs(math.cos(theta))  # 1.0 at sides, 0.0 at front nose (-Y)
+        lip_hz = floor_hz + (side_weight ** 1.5) * (rim_hz - floor_hz)
+        lip_cz = (z_bot - oz) + lip_hz
+        cup_boxes.append(((px, py, lip_cz), (0.5 * wall, arc_half_len, lip_hz), theta))
     # Back arc around (cx, y2): theta in [0, pi]
     for i in range(n_arc):
         theta = (i + 0.5) * math.pi / n_arc

@@ -308,13 +308,14 @@ def solve_ik(
     lambda_s: float = 0.05,
     eps: float = 1e-4,
     ik_cond_max: float = 50.0,
+    lock_shoulder_sign: bool = False,
 ) -> IKResult:
     """Singularity-damped least-squares IK for the 6-DOF gantry scoop robot."""
     cfg = config if config is not None else RobotConfig.from_mujoco(model)
     target_xyz = np.asarray(target_pos, dtype=np.float64).reshape(3)
     j_qpos, j_dof, tip_id = _joint_indices(model, cfg)
-    soft_lo = cfg.soft_joint_limits[:, 0]
-    soft_hi = cfg.soft_joint_limits[:, 1]
+    soft_lo = cfg.soft_joint_limits[:, 0].copy()
+    soft_hi = cfg.soft_joint_limits[:, 1].copy()
     d_ik = mujoco.MjData(model)
 
     # Analytical warm-start seeds avoiding the Shoulder_Pitch == 0 singularity
@@ -322,6 +323,11 @@ def solve_ik(
     seeds: list[np.ndarray] = []
     if q_init is not None:
         q_init_arr = np.asarray(q_init, dtype=np.float64).reshape(6)
+        if lock_shoulder_sign and abs(float(q_init_arr[2])) > 0.05:
+            if float(q_init_arr[2]) < 0.0:
+                soft_hi[2] = min(float(soft_hi[2]), -0.05)
+            else:
+                soft_lo[2] = max(float(soft_lo[2]), 0.05)
         seeds.append(q_init_arr)
 
     gx_guess = float(np.clip(target_xyz[0], soft_lo[0], soft_hi[0]))
@@ -690,9 +696,12 @@ class SafeRetractReflex:
     ) -> tuple[str, QuinticTrajectory]:
         start_pos, start_mat = self._fk_tip(q_actual)
         start_pitch = _spoon_pitch_rad(start_mat)
-        curl_rad = math.radians(10.0)
+        # Keep pitch <= min(start_pitch, 0.0) so the +Y handle does not swing down into rims,
+        # and preserve current Arm_Twist roll during vertical extraction.
+        safe_pitch = min(float(start_pitch), 0.0)
+        cur_roll = float(q_actual[3])
 
-        z_target = max(float(start_pos[2]), self.z_clear_m) + 0.005
+        z_target = max(float(start_pos[2]) + 0.02, self.z_clear_m, 0.210)
         z_mid = 0.5 * (float(start_pos[2]) + z_target)
 
         mid_xyz = np.array([start_pos[0], start_pos[1], z_mid], dtype=np.float64)
@@ -701,18 +710,20 @@ class SafeRetractReflex:
         ik_mid = solve_ik(
             self.model,
             mid_xyz,
-            target_pitch=start_pitch + 0.5 * curl_rad,
-            target_roll=0.0,
+            target_pitch=safe_pitch,
+            target_roll=cur_roll,
             q_init=q_actual,
             config=self.config,
+            lock_shoulder_sign=True,
         )
         ik_top = solve_ik(
             self.model,
             top_xyz,
-            target_pitch=start_pitch + curl_rad,
-            target_roll=0.0,
+            target_pitch=safe_pitch,
+            target_roll=cur_roll,
             q_init=ik_mid.q if ik_mid.converged else q_actual,
             config=self.config,
+            lock_shoulder_sign=True,
         )
 
         if ik_top.converged:

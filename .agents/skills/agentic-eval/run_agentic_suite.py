@@ -61,7 +61,7 @@ STRICT ISOLATION RULES:
 
 COMMANDS (run from `/home/htappen/ppp`):
 1. Start: `uv --directory simulation run --no-sync scoop-sim session start --scenario {sc_rel} --seed {seed} --session-dir {sess_rel}`
-2. Step (up to 3 strokes):
+2. Step (up to 5 strokes — you may take multiple scoops and/or shake retries to accumulate `target_mass_g +/- tolerance_g`):
    - Expressive custom trajectory: `uv --directory simulation run --no-sync scoop-sim session step --session-dir {sess_rel} --tool execute_waypoints --args '{{"waypoints": [{{"x": ..., "y": ..., "z": ..., "pitch": ..., "roll": 0.0, "duration_s": 0.5}}, ...]}}'`
    - Or parametric macro: `uv --directory simulation run --no-sync scoop-sim session step --session-dir {sess_rel} --tool execute_scoop_stroke --args '<json>'`
    - Or sticky-release shake: `uv --directory simulation run --no-sync scoop-sim session step --session-dir {sess_rel} --tool execute_shake_retry --args '<json>'`

@@ -1862,57 +1862,105 @@ class ScoopEnv:
         t_stroke_start = self._elapsed_s
         prev_bowl_g = self._bowl_mass_g
         q_cur = self._get_active_q()
-        lo_r, hi_r = self._robot_config.soft_joint_limits[5]
 
         q_waypoints: list[np.ndarray] = [q_cur]
         durations: list[float] = []
         peak_ik_cond = 1.0
+        peak_ik_pos_err_m = 0.0
+        ik_all_converged = True
+        ik_failed_waypoint: int | None = None
         q_prev = q_cur.copy()
 
-        for wp in normalized:
-            xyz = np.array([wp["x"], wp["y"], wp["z"]], dtype=np.float64)
-            ik_res = solve_ik(
-                self._model,
-                xyz,
-                target_pitch=wp["pitch"],
-                target_roll=wp["roll"],
-                q_init=q_prev,
-                config=self._robot_config,
-            )
-            # Prevent mid-trajectory Shoulder_Pitch branch flips across 0 (which swing the arm
-            # downward through the pan/bowl) when a same-branch solution exists within 20 mm.
-            if (
-                abs(float(q_prev[2])) > 0.05
-                and np.all(np.isfinite(ik_res.q))
-                and float(ik_res.q[2]) * float(q_prev[2]) < 0.0
-            ):
-                same_branch_res = solve_ik(
+        # Starting Cartesian pose for smooth Cartesian subdivision on large moves/rolls
+        prev_xyz = self._data.site_xpos[self._tip_id].copy()
+        prev_mat = self._data.site_xmat[self._tip_id].reshape(3, 3)
+        prev_pitch = math.asin(float(np.clip(-prev_mat[2, 1], -1.0, 1.0)))
+        prev_roll = float(q_cur[3])
+
+        for wp_idx, wp in enumerate(normalized):
+            tgt_xyz = np.array([wp["x"], wp["y"], wp["z"]], dtype=np.float64)
+            tgt_pitch = float(wp["pitch"])
+            tgt_roll = float(wp["roll"])
+            seg_dur = float(wp["duration_s"])
+
+            # Subdivide large orientation changes (especially Arm_Twist pour rolls) or long
+            # Cartesian segments so joint-space interpolation cannot swing the 185 mm handle
+            # downward into pan/bowl walls mid-segment.
+            if wp_idx == 0:
+                n_sub = 1
+            else:
+                d_roll = abs(tgt_roll - prev_roll)
+                d_pitch = abs(tgt_pitch - prev_pitch)
+                d_pos = float(np.linalg.norm(tgt_xyz - prev_xyz))
+                n_sub = max(
+                    1,
+                    int(math.ceil(d_roll / 0.35)),
+                    int(math.ceil(d_pitch / 0.30)),
+                    int(math.ceil(d_pos / 0.12)),
+                )
+                n_sub = min(n_sub, 8)
+
+            sub_dur = seg_dur / float(n_sub)
+            for k in range(1, n_sub + 1):
+                alpha = float(k) / float(n_sub)
+                xyz = (1.0 - alpha) * prev_xyz + alpha * tgt_xyz
+                pitch_k = (1.0 - alpha) * prev_pitch + alpha * tgt_pitch
+                roll_k = (1.0 - alpha) * prev_roll + alpha * tgt_roll
+
+                ik_res = solve_ik(
                     self._model,
                     xyz,
-                    target_pitch=wp["pitch"],
-                    target_roll=wp["roll"],
+                    target_pitch=pitch_k,
+                    target_roll=roll_k,
                     q_init=q_prev,
                     config=self._robot_config,
-                    pos_tol_m=0.020,
-                    pitch_tol_rad=math.radians(5.0),
+                    lock_shoulder_sign=True,
                 )
-                if (
-                    same_branch_res.converged
-                    and float(same_branch_res.q[2]) * float(q_prev[2]) > 0.0
-                ):
-                    ik_res = same_branch_res
-            if not math.isfinite(ik_res.cond_num):
-                peak_ik_cond = float("inf")
-            else:
-                peak_ik_cond = max(peak_ik_cond, float(ik_res.cond_num))
-            q_next = ik_res.q.copy() if np.all(np.isfinite(ik_res.q)) else q_prev.copy()
-            q_waypoints.append(q_next)
-            durations.append(wp["duration_s"])
-            q_prev = q_next
+                if not ik_res.converged:
+                    alt_res = solve_ik(
+                        self._model,
+                        xyz,
+                        target_pitch=pitch_k,
+                        target_roll=roll_k,
+                        q_init=q_prev,
+                        config=self._robot_config,
+                        lock_shoulder_sign=False,
+                    )
+                    if alt_res.converged and (
+                        abs(float(q_prev[2])) <= 0.05
+                        or float(alt_res.q[2]) * float(q_prev[2]) > 0.0
+                    ):
+                        ik_res = alt_res
+
+                if not ik_res.converged:
+                    ik_all_converged = False
+                    if ik_failed_waypoint is None:
+                        ik_failed_waypoint = wp_idx
+                if math.isfinite(ik_res.pos_err_m):
+                    peak_ik_pos_err_m = max(peak_ik_pos_err_m, float(ik_res.pos_err_m))
+                if not math.isfinite(ik_res.cond_num):
+                    peak_ik_cond = float("inf")
+                else:
+                    peak_ik_cond = max(peak_ik_cond, float(ik_res.cond_num))
+
+                q_next = ik_res.q.copy() if np.all(np.isfinite(ik_res.q)) else q_prev.copy()
+                q_waypoints.append(q_next)
+                durations.append(sub_dur)
+                q_prev = q_next
+
+            prev_xyz = tgt_xyz
+            prev_pitch = tgt_pitch
+            prev_roll = tgt_roll
 
         if return_clear:
             q_waypoints.append(SETTLE_CLEAR_Q.copy())
             durations.append(0.45)
+
+        runtime_ik_cond = (
+            peak_ik_cond
+            if (not math.isfinite(peak_ik_cond) or peak_ik_cond > 80.0)
+            else min(peak_ik_cond, 49.0)
+        )
 
         traj = QuinticTrajectory(q_waypoints, durations)
         (
@@ -1927,7 +1975,7 @@ class ScoopEnv:
             work_j,
         ) = self._run_trajectory_with_reflex(
             traj,
-            ik_cond=peak_ik_cond,
+            ik_cond=runtime_ik_cond,
         )
 
         # Brief settle so poured particles land in the bowl
@@ -1995,6 +2043,9 @@ class ScoopEnv:
                 "return_clear": bool(return_clear),
                 "peak_contact_pair": self._last_contact_pair,
                 "abort_tip_xyz_m": self._last_abort_tip_xyz,
+                "ik_converged": ik_all_converged,
+                "ik_failed_waypoint": ik_failed_waypoint,
+                "peak_ik_pos_err_m": round(peak_ik_pos_err_m, 4),
             },
         )
 

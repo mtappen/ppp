@@ -23,3 +23,9 @@
 ## Offline Dreaming & Harness Unhobbling
 
 - Periodically across completed waves (or after 3+ runs), run `.agents/skills/scoop-dream/run_dream.py` (`.agents/skills/scoop-dream/SKILL.md`) via `run_workflow` to consolidate cross-scenario findings, prune scar tissue, distill patterns into `policy/core_tools/`, and unhobble overly narrow wrappers/constraints.
+
+## Terminal & Script Execution (Auto-Approvable Shapes)
+
+- **Never generate one-off inline `run_workflow` `Script` blobs** — always invoke reusable checked-in workflow scripts (`ScriptPath`) parameterized via `Args`.
+- **Avoid one-off multiline `python -c "..."` commands** — put reusable diagnostics and evaluators in `simulation/tools/` (e.g., `simulation/tools/score_agentic_suite.py`) and invoke them with clean, prefix-matchable single commands (`uv --directory simulation run --no-sync python tools/<script>.py ...`).
+- **Keep `BypassSandbox: true` commands single and prefix-matchable** — never chain `git add && git commit && git push` in one unsandboxed command (which disables prefix matching and re-prompts the user). Run `git add`, `git commit`, and `git push` as separate simple commands so "always allow" applies cleanly.
