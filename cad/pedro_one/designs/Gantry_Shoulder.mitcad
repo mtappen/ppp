@@ -1139,9 +1139,9 @@
     },
     {
       "name": "d158",
-      "expression": "-(arm_wrist_z - 22.5 mm - 104 mm)",
+      "expression": "-(arm_wrist_z - 181 mm)",
       "unit": "mm",
-      "value": -273.5,
+      "value": -219.0,
       "comment": "ArmTubeOuter height",
       "owner": "F108"
     },
@@ -1171,9 +1171,9 @@
     },
     {
       "name": "d178",
-      "expression": "d158 - 2 mm",
+      "expression": "-(arm_wrist_z - 181 mm) - 2 mm",
       "unit": "mm",
-      "value": -275.5,
+      "value": -221.0,
       "comment": "ArmTubeInnerBore height",
       "owner": "F117"
     },
@@ -7283,6 +7283,38 @@
       "value": 85.0,
       "comment": "Y_Carriage_Slide max",
       "owner": "F425"
+    },
+    {
+      "name": "d813",
+      "expression": "4.2 mm",
+      "unit": "mm",
+      "value": 4.2,
+      "comment": "ArmTubeWristBoltTop diameter",
+      "owner": "F426"
+    },
+    {
+      "name": "d814",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "ArmTubeWristBoltTop height",
+      "owner": "F426"
+    },
+    {
+      "name": "d815",
+      "expression": "4.2 mm",
+      "unit": "mm",
+      "value": 4.2,
+      "comment": "ArmTubeWristBoltBot diameter",
+      "owner": "F427"
+    },
+    {
+      "name": "d816",
+      "expression": "36 mm",
+      "unit": "mm",
+      "value": 36.0,
+      "comment": "ArmTubeWristBoltBot height",
+      "owner": "F427"
     }
   ],
   "components": [
@@ -23669,6 +23701,42 @@
           "max": "d165"
         }
       }
+    },
+    {
+      "uid": "F426",
+      "name": "ArmTubeWristBoltTop",
+      "component": "C21",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        302.0,
+        0.0
+      ],
+      "diameter": "d813",
+      "height": "d814",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F108.b0"
+      ]
+    },
+    {
+      "uid": "F427",
+      "name": "ArmTubeWristBoltBot",
+      "component": "C21",
+      "type": "cylinder",
+      "plane": "yz",
+      "center": [
+        314.0,
+        0.0
+      ],
+      "diameter": "d815",
+      "height": "d816",
+      "symmetric": true,
+      "operation": "cut",
+      "participants": [
+        "F108.b0"
+      ]
     }
   ],
   "bodies": [
@@ -24079,7 +24147,7 @@
   ],
   "statistics": {
     "created": "2026-12-06T23:53:53Z",
-    "last_saved": "2026-12-12T23:33:26Z",
+    "last_saved": "2026-12-13T00:16:14Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },
