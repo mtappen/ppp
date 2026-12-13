@@ -111,7 +111,7 @@
 #define OLED_PAGES          5u
 
 #define PWM_ARR             640u  /* 32 MHz TIM3CLK / (2 * 640) = 25.000 kHz */
-#define PWM_MAX_DELTA       200   /* +/-31% max duty */
+#define PWM_MAX_DELTA       450   /* +/-70% max duty (keeps 30% low-side window) */
 #define POLE_PAIRS          50    /* 1.8 deg stepper = 50 pole pairs */
 
 /* =========================================================================
@@ -571,14 +571,17 @@ static volatile uint8_t  enc_err     = 0u;
 static volatile int32_t  vel_filt    = 0;    /* Q8 counts per ms */
 static volatile int16_t  rpm_x10     = 0;
 
-/* Calibration parameters */
+/* Calibration parameters (full-revolution 256-bin linearity LUT) */
 static volatile uint8_t  cal_done    = 0u;
 static volatile int8_t   enc_dir     = 1;
 static volatile int32_t  elec_zero   = 0;    /* raw14 offset at elec_angle = 0 */
+static int16_t           cal_err[256];
+static int32_t           cal_bin_sum[256];
+static uint8_t           cal_bin_cnt[256];
 static volatile uint16_t cal_step    = 0u;
 static volatile uint16_t cal_timer   = 0u;
-static volatile int32_t  cal_start_raw = 0;
-static volatile int64_t  cal_sum_err = 0;
+static volatile int32_t  cal_unwrapped = 0;
+static volatile uint16_t cal_last_raw  = 0u;
 
 /* Velocity PI state */
 static volatile int16_t  target_rpm_x10 = 0;
@@ -608,11 +611,15 @@ static void can_poll_rx(void) {
             ctrl_mode = b1;
             ctrl_arg  = (int16_t)(((uint16_t)b2 << 8) | b3);
         } else if (id == 0x01u && dlc >= 1u && b0 == 0x20u) {
-            /* Start calibration */
+            /* Start full-revolution 256-bin calibration */
             cal_done   = 0u;
             cal_step   = 0u;
             cal_timer  = 0u;
-            cal_sum_err = 0;
+            for (int i = 0; i < 256; i++) {
+                cal_err[i] = 0;
+                cal_bin_sum[i] = 0;
+                cal_bin_cnt[i] = 0;
+            }
             ctrl_mode  = 4u;
         } else if (id == 0x01u && dlc >= 3u && b0 == 0x21u) {
             /* Closed-loop velocity control: target_rpm_x10 */
@@ -671,40 +678,90 @@ void SysTick_Handler(void) {
         pwm_set_phases(da, db);
         spin_phase = (uint16_t)(spin_phase + 1u);
     } else if (ctrl_mode == 4u) {
-        /* Calibration: step through 1 electrical cycle forward (256 steps @ 500 Hz) */
-        const int16_t cal_amp = 80; /* ~12.5% duty (~1.5V on 12V) */
-        if (cal_timer < 1200u) {
-            /* Hold at theta_e = 0 for 300 ms to settle */
-            pwm_set_phases(0, cal_amp); /* sin(0)=0, cos(0)=1 -> align B+ */
+        /* Smooth microstep full-rev calibration: 1600 microsteps CW + 1600 CCW (~4.0 s) */
+        const int16_t cal_amp = 130; /* ~20% duty */
+        if (cal_timer < 800u) {
+            /* Settle at theta_e = 0 for 200 ms */
+            pwm_set_phases(0, cal_amp);
             cal_timer++;
-            if (cal_timer == 1200u) {
-                cal_start_raw = (int32_t)enc_raw;
+            if (cal_timer == 800u) {
+                cal_last_raw  = enc_raw;
+                cal_unwrapped = (int32_t)enc_raw;
+                elec_zero     = (int32_t)enc_raw;
+                cal_step      = 0u;
             }
         } else {
-            /* Step 4000 ticks (1s) over 256*4 = 1024 microsteps (4 electrical cycles) */
-            uint16_t sub = (uint16_t)(cal_timer - 1200u);
-            uint8_t idx = (uint8_t)(sub >> 2); /* 1000 ticks = 1 electrical cycle (256 steps) */
-            int16_t da = (int16_t)(((int32_t)sin256[idx] * cal_amp) >> 7);
-            int16_t db = (int16_t)(((int32_t)sin256[(uint8_t)(idx + 64u)] * cal_amp) >> 7);
-            pwm_set_phases(da, db);
-            cal_timer++;
+            uint16_t sub = (uint16_t)(cal_timer - 800u);
+            /* Advance 1 microstep (1/32 elec cycle = 8 LUT steps) every 5 ticks (1.25 ms) */
+            /* 1600 microsteps CW (sub 0..7999), then 1600 microsteps CCW (sub 8000..15999) */
+            if ((sub % 5u) == 4u) {
+                int32_t d = (int32_t)enc_raw - (int32_t)cal_last_raw;
+                if (d >  8192) d -= 16384;
+                if (d < -8192) d += 16384;
+                cal_unwrapped += d;
+                cal_last_raw   = enc_raw;
 
-            if (sub == 1024u) {
-                /* 1 electrical cycle complete (~328 encoder counts) */
-                int32_t delta = (int32_t)enc_raw - cal_start_raw;
-                if (delta >  8192) delta -= 16384;
-                if (delta < -8192) delta += 16384;
-                enc_dir   = (delta >= 0) ? 1 : -1;
-                elec_zero = cal_start_raw;
-                cal_done  = 1u;
-                ctrl_mode = 0u;
-                pwm_set_phases(0, 0);
+                int32_t mstep = (cal_step < 1600u) ? (int32_t)cal_step : (3200 - (int32_t)cal_step);
+                if (cal_step == 32u) {
+                    enc_dir = ((cal_unwrapped - elec_zero) >= 0) ? 1 : -1;
+                }
+                if (cal_step >= 32u && (cal_step & 3u) == 0u) {
+                    int32_t expected = elec_zero + (int32_t)enc_dir * ((mstep * 16384) / 1600);
+                    int32_t err = expected - cal_unwrapped;
+                    uint8_t bin = (uint8_t)(enc_raw >> 6);
+                    cal_bin_sum[bin] += err;
+                    cal_bin_cnt[bin]++;
+                }
+
+                cal_step++;
+                if (cal_step >= 3200u) {
+                    int32_t mean_err = 0;
+                    int valid = 0;
+                    for (int i = 0; i < 256; i++) {
+                        if (cal_bin_cnt[i] > 0u) {
+                            cal_err[i] = (int16_t)(cal_bin_sum[i] / (int32_t)cal_bin_cnt[i]);
+                            mean_err += cal_err[i];
+                            valid++;
+                        }
+                    }
+                    if (valid > 0) mean_err /= valid;
+                    for (int i = 0; i < 256; i++) {
+                        if (cal_bin_cnt[i] == 0u) {
+                            int prev = (i - 1) & 255, next = (i + 1) & 255;
+                            int dp = 1, dn = 1;
+                            while (dp < 256 && cal_bin_cnt[prev] == 0u) { prev = (prev - 1) & 255; dp++; }
+                            while (dn < 256 && cal_bin_cnt[next] == 0u) { next = (next + 1) & 255; dn++; }
+                            cal_err[i] = (int16_t)((cal_err[prev] * dn + cal_err[next] * dp) / (dp + dn));
+                        }
+                    }
+                    for (int i = 0; i < 256; i++) {
+                        cal_err[i] = (int16_t)(cal_err[i] - mean_err);
+                    }
+                    elec_zero -= mean_err;
+
+                    cal_done  = 1u;
+                    ctrl_mode = 0u;
+                    pwm_set_phases(0, 0);
+                }
+            }
+            if (ctrl_mode == 4u) {
+                int32_t mstep = (cal_step < 1600u) ? (int32_t)cal_step : (3200 - (int32_t)cal_step);
+                uint8_t idx = (uint8_t)((mstep * 8) & 255);
+                int16_t da = (int16_t)(((int32_t)sin256[idx] * cal_amp) >> 7);
+                int16_t db = (int16_t)(((int32_t)sin256[(uint8_t)(idx + 64u)] * cal_amp) >> 7);
+                pwm_set_phases(da, db);
+                cal_timer++;
             }
         }
     } else if (ctrl_mode == 5u) {
-        /* Closed-loop FOC Velocity Control */
-        /* Electrical angle: 0..16383 mech * 50 pole_pairs -> 0..255 LUT index */
-        int32_t mech_diff = ((int32_t)enc_raw - elec_zero) * (int32_t)enc_dir;
+        /* Closed-loop FOC Velocity Control with interpolated 256-bin LUT */
+        uint8_t  bin0 = (uint8_t)(enc_raw >> 6);
+        uint8_t  bin1 = (uint8_t)(bin0 + 1u);
+        int32_t  frac = (int32_t)(enc_raw & 63u);
+        int32_t  corr = (int32_t)cal_err[bin0] + (((int32_t)cal_err[bin1] - (int32_t)cal_err[bin0]) * frac >> 6);
+        int32_t  corr_raw = (int32_t)enc_raw + corr;
+
+        int32_t mech_diff = (corr_raw - elec_zero) * (int32_t)enc_dir;
         int32_t e_raw = (mech_diff * POLE_PAIRS) & 16383;
         uint8_t theta_e = (uint8_t)(e_raw >> 6);
 
