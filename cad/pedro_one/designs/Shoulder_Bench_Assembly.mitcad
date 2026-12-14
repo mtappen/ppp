@@ -125,6 +125,22 @@
       "value": 85.0,
       "comment": "Y_Carriage_Slide max",
       "owner": "F56"
+    },
+    {
+      "name": "d16",
+      "expression": "1.5 mm",
+      "unit": "mm",
+      "value": 1.5,
+      "comment": "Bench_Mount_To_Bull_Screw y_offset",
+      "owner": "F61"
+    },
+    {
+      "name": "d17",
+      "expression": "-12.060265565904604 mm",
+      "unit": "mm",
+      "value": -12.060265565904604,
+      "comment": "Bench_Mount_To_Bull_Screw offset",
+      "owner": "F61"
     }
   ],
   "components": [
@@ -1134,67 +1150,6 @@
       "bodies": [],
       "source": "Shoulder_Bench_Mount.mitcad",
       "linked_tree": true
-    },
-    {
-      "uid": "F3",
-      "name": "Position1",
-      "type": "capture_position",
-      "positions": [
-        {
-          "occurrence": "O2",
-          "transform": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              80.0
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "uid": "F4",
-      "name": "RigidGroup1",
-      "type": "rigid_group",
-      "occurrences": [
-        "O1",
-        "O2"
-      ],
-      "relative": [
-        [
-          [
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            1.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            1.0,
-            80.0
-          ]
-        ]
-      ]
     },
     {
       "uid": "F5",
@@ -13209,6 +13164,28 @@
           ]
         ]
       ]
+    },
+    {
+      "uid": "F61",
+      "name": "Bench_Mount_To_Bull_Screw",
+      "type": "joint",
+      "kind": "rigid",
+      "a": {
+        "occurrence": "O2/O42",
+        "geometry": {
+          "body": "F57.b1",
+          "face": "F57:import(10)"
+        }
+      },
+      "b": {
+        "occurrence": "O1/O26/O27/O3",
+        "geometry": {
+          "body": "F6.b0",
+          "face": "F6:import(124)"
+        }
+      },
+      "y_offset": "d16",
+      "offset": "d17"
     }
   ],
   "bodies": [
@@ -13765,7 +13742,7 @@
   },
   "statistics": {
     "created": "2026-12-09T05:04:14Z",
-    "last_saved": "2026-12-14T17:57:53Z",
+    "last_saved": "2026-12-14T18:09:27Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },
