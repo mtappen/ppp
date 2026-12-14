@@ -136,9 +136,9 @@
     },
     {
       "name": "z_carriage_bot",
-      "expression": "80 mm",
+      "expression": "65 mm",
       "unit": "mm",
-      "value": 80.0,
+      "value": 65.0,
       "comment": "Y-carriage tray bottom Z above shoulder pivot"
     },
     {
@@ -235,9 +235,9 @@
     },
     {
       "name": "d12",
-      "expression": "66 mm",
+      "expression": "z_carriage_bot - 14 mm",
       "unit": "mm",
-      "value": 66.0,
+      "value": 51.0,
       "comment": "BullGantryNeck length",
       "owner": "F13"
     },
@@ -1971,7 +1971,7 @@
       "name": "d14",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "BullGantryNeck x",
       "owner": "F13"
     },
@@ -2324,7 +2324,7 @@
       "name": "d16",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedUForkSketch p2 x",
       "owner": "F209"
     },
@@ -2340,7 +2340,7 @@
       "name": "d18",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p3 x",
       "owner": "F209"
     },
@@ -2356,7 +2356,7 @@
       "name": "d20",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p6 x",
       "owner": "F209"
     },
@@ -2372,7 +2372,7 @@
       "name": "d22",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p7 x",
       "owner": "F209"
     },
@@ -2388,7 +2388,7 @@
       "name": "d24",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p9 x",
       "owner": "F209"
     },
@@ -2404,7 +2404,7 @@
       "name": "d260",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "TaperedUForkSketch p10 x",
       "owner": "F209"
     },
@@ -2420,7 +2420,7 @@
       "name": "d262",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "TaperedUForkSketch p12 x",
       "owner": "F209"
     },
@@ -2436,7 +2436,7 @@
       "name": "d264",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "TaperedUForkSketch p13 x",
       "owner": "F209"
     },
@@ -2444,7 +2444,7 @@
       "name": "d265",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "TaperedUForkSketch p15 x",
       "owner": "F209"
     },
@@ -2452,7 +2452,7 @@
       "name": "d266",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p16 x",
       "owner": "F209"
     },
@@ -2460,7 +2460,7 @@
       "name": "d267",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p18 x",
       "owner": "F209"
     },
@@ -2468,7 +2468,7 @@
       "name": "d268",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p19 x",
       "owner": "F209"
     },
@@ -2476,7 +2476,7 @@
       "name": "d269",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedUForkSketch p21 x",
       "owner": "F209"
     },
@@ -2484,7 +2484,7 @@
       "name": "d270",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedUForkSketch p22 x",
       "owner": "F209"
     },
@@ -2492,7 +2492,7 @@
       "name": "d271",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedUForkSketch p24 x",
       "owner": "F209"
     },
@@ -2500,7 +2500,7 @@
       "name": "d272",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedUForkSketch p25 x",
       "owner": "F209"
     },
@@ -2524,7 +2524,7 @@
       "name": "d275",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "BullPosXBevelCutSketch p2 y",
       "owner": "F210"
     },
@@ -2540,7 +2540,7 @@
       "name": "d277",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "BullPosXBevelCutSketch p3 y",
       "owner": "F210"
     },
@@ -2556,7 +2556,7 @@
       "name": "d279",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "BullPosXBevelCutSketch p6 y",
       "owner": "F210"
     },
@@ -2572,7 +2572,7 @@
       "name": "d281",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "BullPosXBevelCutSketch p7 y",
       "owner": "F210"
     },
@@ -2588,7 +2588,7 @@
       "name": "d283",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "BullPosXBevelCutSketch p9 y",
       "owner": "F210"
     },
@@ -2604,7 +2604,7 @@
       "name": "d285",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "BullPosXBevelCutSketch p10 y",
       "owner": "F210"
     },
@@ -2620,7 +2620,7 @@
       "name": "d287",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "BullPosXBevelCutSketch p12 y",
       "owner": "F210"
     },
@@ -2636,7 +2636,7 @@
       "name": "d289",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "BullPosXBevelCutSketch p13 y",
       "owner": "F210"
     },
@@ -2652,7 +2652,7 @@
       "name": "d291",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibEarSketch p2 y",
       "owner": "F211"
     },
@@ -2668,7 +2668,7 @@
       "name": "d293",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibEarSketch p3 y",
       "owner": "F211"
     },
@@ -2684,7 +2684,7 @@
       "name": "d295",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibEarSketch p6 y",
       "owner": "F211"
     },
@@ -2700,7 +2700,7 @@
       "name": "d297",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "CrushRibEarSketch p7 y",
       "owner": "F211"
     },
@@ -2716,7 +2716,7 @@
       "name": "d299",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "CrushRibEarSketch p9 y",
       "owner": "F211"
     },
@@ -2732,7 +2732,7 @@
       "name": "d301",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "CrushRibEarSketch p10 y",
       "owner": "F211"
     },
@@ -2748,7 +2748,7 @@
       "name": "d303",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "CrushRibEarSketch p12 y",
       "owner": "F211"
     },
@@ -2764,7 +2764,7 @@
       "name": "d305",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibEarSketch p13 y",
       "owner": "F211"
     },
@@ -2780,7 +2780,7 @@
       "name": "d307",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibCtrSketch p2 y",
       "owner": "F212"
     },
@@ -2796,7 +2796,7 @@
       "name": "d309",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibCtrSketch p3 y",
       "owner": "F212"
     },
@@ -2812,7 +2812,7 @@
       "name": "d311",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibCtrSketch p6 y",
       "owner": "F212"
     },
@@ -2828,7 +2828,7 @@
       "name": "d313",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "CrushRibCtrSketch p7 y",
       "owner": "F212"
     },
@@ -2844,7 +2844,7 @@
       "name": "d315",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "CrushRibCtrSketch p9 y",
       "owner": "F212"
     },
@@ -2860,7 +2860,7 @@
       "name": "d317",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "CrushRibCtrSketch p10 y",
       "owner": "F212"
     },
@@ -2876,7 +2876,7 @@
       "name": "d319",
       "expression": "-(z_carriage_bot + bridge_z_top)",
       "unit": "mm",
-      "value": -105.0,
+      "value": -90.0,
       "comment": "CrushRibCtrSketch p12 y",
       "owner": "F212"
     },
@@ -2892,7 +2892,7 @@
       "name": "d321",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "CrushRibCtrSketch p13 y",
       "owner": "F212"
     },
@@ -2900,7 +2900,7 @@
       "name": "d322",
       "expression": "-(z_carriage_bot + x_screw_hi_z - z_slot_travel / 2)",
       "unit": "mm",
-      "value": -126.5,
+      "value": -111.5,
       "comment": "BullXM4ZSlotsSketch p5 x",
       "owner": "F213"
     },
@@ -2916,7 +2916,7 @@
       "name": "d324",
       "expression": "-(z_carriage_bot + x_screw_hi_z + z_slot_travel / 2)",
       "unit": "mm",
-      "value": -129.5,
+      "value": -114.5,
       "comment": "BullXM4ZSlotsSketch p6 x",
       "owner": "F213"
     },
@@ -2932,7 +2932,7 @@
       "name": "d326",
       "expression": "-(z_carriage_bot + x_screw_hi_z - z_slot_travel / 2)",
       "unit": "mm",
-      "value": -126.5,
+      "value": -111.5,
       "comment": "BullXM4ZSlotsSketch p17 x",
       "owner": "F213"
     },
@@ -2940,7 +2940,7 @@
       "name": "d327",
       "expression": "-(z_carriage_bot + x_screw_hi_z + z_slot_travel / 2)",
       "unit": "mm",
-      "value": -129.5,
+      "value": -114.5,
       "comment": "BullXM4ZSlotsSketch p18 x",
       "owner": "F213"
     },
@@ -2948,7 +2948,7 @@
       "name": "d328",
       "expression": "-(z_carriage_bot + x_screw_lo_z - z_slot_travel / 2)",
       "unit": "mm",
-      "value": -94.5,
+      "value": -79.5,
       "comment": "BullXM4ZSlotsSketch p28 x",
       "owner": "F213"
     },
@@ -2964,7 +2964,7 @@
       "name": "d330",
       "expression": "-(z_carriage_bot + x_screw_lo_z + z_slot_travel / 2)",
       "unit": "mm",
-      "value": -97.5,
+      "value": -82.5,
       "comment": "BullXM4ZSlotsSketch p29 x",
       "owner": "F213"
     },
@@ -3044,7 +3044,7 @@
       "name": "d340",
       "expression": "-(z_carriage_bot + screw_lo_z)",
       "unit": "mm",
-      "value": -98.0,
+      "value": -83.0,
       "comment": "BullM4Pilot_FrontLo y",
       "owner": "F220"
     },
@@ -3060,7 +3060,7 @@
       "name": "d342",
       "expression": "-(z_carriage_bot + screw_hi_z)",
       "unit": "mm",
-      "value": -142.0,
+      "value": -127.0,
       "comment": "BullM4Pilot_FrontHi y",
       "owner": "F221"
     },
@@ -3076,7 +3076,7 @@
       "name": "d344",
       "expression": "-(z_carriage_bot + screw_lo_z)",
       "unit": "mm",
-      "value": -98.0,
+      "value": -83.0,
       "comment": "BullM4Pilot_RearLo y",
       "owner": "F222"
     },
@@ -3092,7 +3092,7 @@
       "name": "d346",
       "expression": "-(z_carriage_bot + screw_hi_z)",
       "unit": "mm",
-      "value": -142.0,
+      "value": -127.0,
       "comment": "BullM4Pilot_RearHi y",
       "owner": "F223"
     },
@@ -3124,7 +3124,7 @@
       "name": "d160",
       "expression": "z_carriage_bot + rail_z_bot",
       "unit": "mm",
-      "value": 90.0,
+      "value": 75.0,
       "comment": "Plane_Z_RailBot distance",
       "owner": "F224"
     },
@@ -3132,7 +3132,7 @@
       "name": "d161",
       "expression": "z_carriage_bot + rail_z_top",
       "unit": "mm",
-      "value": 110.0,
+      "value": 95.0,
       "comment": "Plane_Z_RailTop distance",
       "owner": "F225"
     },
@@ -3140,7 +3140,7 @@
       "name": "d350",
       "expression": "z_carriage_bot + bridge_z_top",
       "unit": "mm",
-      "value": 105.0,
+      "value": 90.0,
       "comment": "Plane_Z_BridgeTop distance",
       "owner": "F226"
     },
@@ -3324,7 +3324,7 @@
       "name": "d373",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p2 x",
       "owner": "F239"
     },
@@ -3340,7 +3340,7 @@
       "name": "d375",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p3 x",
       "owner": "F239"
     },
@@ -3356,7 +3356,7 @@
       "name": "d377",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p6 x",
       "owner": "F239"
     },
@@ -3372,7 +3372,7 @@
       "name": "d379",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p7 x",
       "owner": "F239"
     },
@@ -3388,7 +3388,7 @@
       "name": "d381",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p9 x",
       "owner": "F239"
     },
@@ -3404,7 +3404,7 @@
       "name": "d383",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p10 x",
       "owner": "F239"
     },
@@ -3420,7 +3420,7 @@
       "name": "d385",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p12 x",
       "owner": "F239"
     },
@@ -3436,7 +3436,7 @@
       "name": "d387",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p13 x",
       "owner": "F239"
     },
@@ -3452,7 +3452,7 @@
       "name": "d389",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p15 x",
       "owner": "F239"
     },
@@ -3460,7 +3460,7 @@
       "name": "d390",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p16 x",
       "owner": "F239"
     },
@@ -3468,7 +3468,7 @@
       "name": "d391",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p18 x",
       "owner": "F239"
     },
@@ -3476,7 +3476,7 @@
       "name": "d392",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p19 x",
       "owner": "F239"
     },
@@ -3484,7 +3484,7 @@
       "name": "d393",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "TaperedBulkheadsSketch p21 x",
       "owner": "F239"
     },
@@ -3492,7 +3492,7 @@
       "name": "d394",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p22 x",
       "owner": "F239"
     },
@@ -3500,7 +3500,7 @@
       "name": "d395",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p24 x",
       "owner": "F239"
     },
@@ -3508,7 +3508,7 @@
       "name": "d396",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "TaperedBulkheadsSketch p25 x",
       "owner": "F239"
     },
@@ -3524,7 +3524,7 @@
       "name": "d398",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "PosXTaperedAbutmentSketch p2 y",
       "owner": "F240"
     },
@@ -3532,7 +3532,7 @@
       "name": "d399",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "PosXTaperedAbutmentSketch p3 y",
       "owner": "F240"
     },
@@ -3540,7 +3540,7 @@
       "name": "d400",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "PosXTaperedAbutmentSketch p6 y",
       "owner": "F240"
     },
@@ -3548,7 +3548,7 @@
       "name": "d401",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "PosXTaperedAbutmentSketch p7 y",
       "owner": "F240"
     },
@@ -3556,7 +3556,7 @@
       "name": "d402",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "PosXTaperedAbutmentSketch p9 y",
       "owner": "F240"
     },
@@ -3572,7 +3572,7 @@
       "name": "d404",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "PosXTaperedAbutmentSketch p10 y",
       "owner": "F240"
     },
@@ -3588,7 +3588,7 @@
       "name": "d406",
       "expression": "-(z_carriage_bot + fork_z_top)",
       "unit": "mm",
-      "value": -148.0,
+      "value": -133.0,
       "comment": "PosXTaperedAbutmentSketch p12 y",
       "owner": "F240"
     },
@@ -3604,7 +3604,7 @@
       "name": "d408",
       "expression": "-z_carriage_bot",
       "unit": "mm",
-      "value": -80.0,
+      "value": -65.0,
       "comment": "PosXTaperedAbutmentSketch p13 y",
       "owner": "F240"
     },
@@ -3612,7 +3612,7 @@
       "name": "d409",
       "expression": "-(z_carriage_bot + screw_lo_z - z_slot_travel / 2)",
       "unit": "mm",
-      "value": -96.5,
+      "value": -81.5,
       "comment": "BulkheadM4ZSlotsSketch p5 y",
       "owner": "F241"
     },
@@ -3620,7 +3620,7 @@
       "name": "d410",
       "expression": "-(z_carriage_bot + screw_lo_z + z_slot_travel / 2)",
       "unit": "mm",
-      "value": -99.5,
+      "value": -84.5,
       "comment": "BulkheadM4ZSlotsSketch p6 y",
       "owner": "F241"
     },
@@ -3628,7 +3628,7 @@
       "name": "d411",
       "expression": "-(z_carriage_bot + screw_hi_z - z_slot_travel / 2)",
       "unit": "mm",
-      "value": -140.5,
+      "value": -125.5,
       "comment": "BulkheadM4ZSlotsSketch p17 y",
       "owner": "F241"
     },
@@ -3636,7 +3636,7 @@
       "name": "d412",
       "expression": "-(z_carriage_bot + screw_hi_z + z_slot_travel / 2)",
       "unit": "mm",
-      "value": -143.5,
+      "value": -128.5,
       "comment": "BulkheadM4ZSlotsSketch p18 y",
       "owner": "F241"
     },
@@ -3740,7 +3740,7 @@
       "name": "d425",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_Pocket_FL x",
       "owner": "F246"
     },
@@ -3764,7 +3764,7 @@
       "name": "d428",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_Pocket_BL x",
       "owner": "F247"
     },
@@ -3780,7 +3780,7 @@
       "name": "d430",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_Pocket_FR x",
       "owner": "F248"
     },
@@ -3812,7 +3812,7 @@
       "name": "d434",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_Pocket_BR x",
       "owner": "F249"
     },
@@ -3836,7 +3836,7 @@
       "name": "d437",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Shaft_Bore_FL x",
       "owner": "F250"
     },
@@ -3868,7 +3868,7 @@
       "name": "d441",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Shaft_Bore_BL x",
       "owner": "F251"
     },
@@ -3892,7 +3892,7 @@
       "name": "d444",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Shaft_Bore_FR x",
       "owner": "F252"
     },
@@ -3924,7 +3924,7 @@
       "name": "d448",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Shaft_Bore_BR x",
       "owner": "F253"
     },
@@ -3948,7 +3948,7 @@
       "name": "d451",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Motor_Pilot_Bore x",
       "owner": "F254"
     },
@@ -3972,7 +3972,7 @@
       "name": "d454",
       "expression": "-(z_carriage_bot + z_axle + nema_pcd / 2)",
       "unit": "mm",
-      "value": -144.5,
+      "value": -129.5,
       "comment": "Motor_M3_1 x",
       "owner": "F255"
     },
@@ -4004,7 +4004,7 @@
       "name": "d458",
       "expression": "-(z_carriage_bot + z_axle + nema_pcd / 2)",
       "unit": "mm",
-      "value": -144.5,
+      "value": -129.5,
       "comment": "Motor_M3_2 x",
       "owner": "F256"
     },
@@ -4036,7 +4036,7 @@
       "name": "d462",
       "expression": "-(z_carriage_bot + z_axle - nema_pcd / 2)",
       "unit": "mm",
-      "value": -113.5,
+      "value": -98.5,
       "comment": "Motor_M3_3 x",
       "owner": "F257"
     },
@@ -4068,7 +4068,7 @@
       "name": "d466",
       "expression": "-(z_carriage_bot + z_axle - nema_pcd / 2)",
       "unit": "mm",
-      "value": -113.5,
+      "value": -98.5,
       "comment": "Motor_M3_4 x",
       "owner": "F258"
     },
@@ -4124,7 +4124,7 @@
       "name": "d473",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "XDriverAccess_Front x",
       "owner": "F261"
     },
@@ -4148,7 +4148,7 @@
       "name": "d476",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "XDriverAccess_Rear x",
       "owner": "F262"
     },
@@ -4164,7 +4164,7 @@
       "name": "d478",
       "expression": "-(z_carriage_bot + x_screw_lo_z)",
       "unit": "mm",
-      "value": -96.0,
+      "value": -81.0,
       "comment": "XDriverAccess_Center x",
       "owner": "F263"
     },
@@ -4188,7 +4188,7 @@
       "name": "d481",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "CarriageXM4Hole_Front x",
       "owner": "F264"
     },
@@ -4212,7 +4212,7 @@
       "name": "d484",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "CarriageXM4Hole_Rear x",
       "owner": "F265"
     },
@@ -4228,7 +4228,7 @@
       "name": "d486",
       "expression": "-(z_carriage_bot + x_screw_lo_z)",
       "unit": "mm",
-      "value": -96.0,
+      "value": -81.0,
       "comment": "CarriageXM4Hole_Center x",
       "owner": "F266"
     },
@@ -4252,7 +4252,7 @@
       "name": "d489",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "CarriageXM4Pilot_Front x",
       "owner": "F267"
     },
@@ -4276,7 +4276,7 @@
       "name": "d492",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "CarriageXM4Pilot_Rear x",
       "owner": "F268"
     },
@@ -4292,7 +4292,7 @@
       "name": "d494",
       "expression": "-(z_carriage_bot + x_screw_lo_z)",
       "unit": "mm",
-      "value": -96.0,
+      "value": -81.0,
       "comment": "CarriageXM4Pilot_Center x",
       "owner": "F269"
     },
@@ -4322,9 +4322,9 @@
     },
     {
       "name": "d5",
-      "expression": "18 deg",
+      "expression": "5 deg",
       "unit": "deg",
-      "value": 0.3141592653589793,
+      "value": 0.08726646259971647,
       "comment": "Shoulder_Pitch max_angle",
       "owner": "F270"
     },
@@ -4380,7 +4380,7 @@
       "name": "d497",
       "expression": "z_carriage_bot + rail_z_bot",
       "unit": "mm",
-      "value": 90.0,
+      "value": 75.0,
       "comment": "Plane_Rails_ZBot distance",
       "owner": "F277"
     },
@@ -4388,7 +4388,7 @@
       "name": "d498",
       "expression": "z_carriage_bot + rail_z_top",
       "unit": "mm",
-      "value": 110.0,
+      "value": 95.0,
       "comment": "Plane_Rails_ZTop distance",
       "owner": "F278"
     },
@@ -4596,7 +4596,7 @@
       "name": "d524",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_6001_FL x",
       "owner": "F287"
     },
@@ -4612,7 +4612,7 @@
       "name": "d526",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_6001_BL x",
       "owner": "F288"
     },
@@ -4620,7 +4620,7 @@
       "name": "d527",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_6001_FR x",
       "owner": "F289"
     },
@@ -4644,7 +4644,7 @@
       "name": "d530",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Bearing_6001_BR x",
       "owner": "F290"
     },
@@ -4668,7 +4668,7 @@
       "name": "d533",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Axle_Front_12mm x",
       "owner": "F292"
     },
@@ -4692,7 +4692,7 @@
       "name": "d536",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Axle_Rear_12mm x",
       "owner": "F293"
     },
@@ -4708,7 +4708,7 @@
       "name": "d538",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Axle_Front_M6Bore x",
       "owner": "F294"
     },
@@ -4732,7 +4732,7 @@
       "name": "d541",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Axle_Rear_M6Bore x",
       "owner": "F295"
     },
@@ -4748,7 +4748,7 @@
       "name": "d543",
       "expression": "-(z_carriage_bot + z_axle) + shaft_d / 2 - 1.5 mm",
       "unit": "mm",
-      "value": -124.5,
+      "value": -109.5,
       "comment": "Axle_Front_PrintFlat x",
       "owner": "F296"
     },
@@ -4788,7 +4788,7 @@
       "name": "d548",
       "expression": "-(z_carriage_bot + z_axle) + shaft_d / 2 - 1.5 mm",
       "unit": "mm",
-      "value": -124.5,
+      "value": -109.5,
       "comment": "Axle_Rear_PrintFlat x",
       "owner": "F297"
     },
@@ -4956,7 +4956,7 @@
       "name": "d569",
       "expression": "-(z_carriage_bot + z_axle) - nema_w / 2",
       "unit": "mm",
-      "value": -150.15,
+      "value": -135.15,
       "comment": "Motor_Y_NEMA17 x",
       "owner": "F304"
     },
@@ -4980,7 +4980,7 @@
       "name": "d572",
       "expression": "-(z_carriage_bot + z_axle) - nema_w / 2",
       "unit": "mm",
-      "value": -150.15,
+      "value": -135.15,
       "comment": "Servo42C_Y x",
       "owner": "F305"
     },
@@ -5004,7 +5004,7 @@
       "name": "d575",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Motor_Shaft_5mm x",
       "owner": "F306"
     },
@@ -5108,7 +5108,7 @@
       "name": "d588",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_FL_Master x",
       "owner": "F316"
     },
@@ -5132,7 +5132,7 @@
       "name": "d591",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_BL_Master x",
       "owner": "F317"
     },
@@ -5148,7 +5148,7 @@
       "name": "d593",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_FR_Slave x",
       "owner": "F318"
     },
@@ -5172,7 +5172,7 @@
       "name": "d596",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_BR_Slave x",
       "owner": "F319"
     },
@@ -5188,7 +5188,7 @@
       "name": "d598",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_FL_GuideRidge x",
       "owner": "F320"
     },
@@ -5212,7 +5212,7 @@
       "name": "d601",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_BL_GuideRidge x",
       "owner": "F321"
     },
@@ -5228,7 +5228,7 @@
       "name": "d603",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_FL_Bore x",
       "owner": "F322"
     },
@@ -5260,7 +5260,7 @@
       "name": "d607",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_BL_Bore x",
       "owner": "F323"
     },
@@ -5284,7 +5284,7 @@
       "name": "d610",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_FR_Bore x",
       "owner": "F324"
     },
@@ -5316,7 +5316,7 @@
       "name": "d614",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "Wheel_BR_Bore x",
       "owner": "F325"
     },
@@ -5340,7 +5340,7 @@
       "name": "d617",
       "expression": "-(z_carriage_bot + vwheel_z)",
       "unit": "mm",
-      "value": -79.5,
+      "value": -64.5,
       "comment": "VWheel_FL x",
       "owner": "F326"
     },
@@ -5356,7 +5356,7 @@
       "name": "d619",
       "expression": "-(z_carriage_bot + vwheel_z)",
       "unit": "mm",
-      "value": -79.5,
+      "value": -64.5,
       "comment": "VWheel_BL x",
       "owner": "F327"
     },
@@ -5364,7 +5364,7 @@
       "name": "d620",
       "expression": "-(z_carriage_bot + vwheel_z)",
       "unit": "mm",
-      "value": -79.5,
+      "value": -64.5,
       "comment": "VWheel_FR x",
       "owner": "F328"
     },
@@ -5380,7 +5380,7 @@
       "name": "d622",
       "expression": "-(z_carriage_bot + vwheel_z)",
       "unit": "mm",
-      "value": -79.5,
+      "value": -64.5,
       "comment": "VWheel_BR x",
       "owner": "F329"
     },
@@ -5388,7 +5388,7 @@
       "name": "d623",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_FL_Out x",
       "owner": "F330"
     },
@@ -5404,7 +5404,7 @@
       "name": "d625",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_FL_In x",
       "owner": "F331"
     },
@@ -5420,7 +5420,7 @@
       "name": "d627",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_BL_Out x",
       "owner": "F332"
     },
@@ -5428,7 +5428,7 @@
       "name": "d628",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_BL_In x",
       "owner": "F333"
     },
@@ -5436,7 +5436,7 @@
       "name": "d629",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_FR_In x",
       "owner": "F334"
     },
@@ -5452,7 +5452,7 @@
       "name": "d631",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_FR_Out x",
       "owner": "F335"
     },
@@ -5468,7 +5468,7 @@
       "name": "d633",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_BR_In x",
       "owner": "F336"
     },
@@ -5476,7 +5476,7 @@
       "name": "d634",
       "expression": "-(z_carriage_bot + z_axle)",
       "unit": "mm",
-      "value": -129.0,
+      "value": -114.0,
       "comment": "ORing_BR_Out x",
       "owner": "F337"
     },
@@ -5500,7 +5500,7 @@
       "name": "d637",
       "expression": "-(z_carriage_bot + screw_lo_z)",
       "unit": "mm",
-      "value": -98.0,
+      "value": -83.0,
       "comment": "Screw_FrontLo_Shaft y",
       "owner": "F341"
     },
@@ -5524,7 +5524,7 @@
       "name": "d640",
       "expression": "-(z_carriage_bot + screw_lo_z)",
       "unit": "mm",
-      "value": -98.0,
+      "value": -83.0,
       "comment": "Screw_FrontLo_Head y",
       "owner": "F342"
     },
@@ -5548,7 +5548,7 @@
       "name": "d643",
       "expression": "-(z_carriage_bot + screw_hi_z)",
       "unit": "mm",
-      "value": -142.0,
+      "value": -127.0,
       "comment": "Screw_FrontHi_Shaft y",
       "owner": "F343"
     },
@@ -5572,7 +5572,7 @@
       "name": "d646",
       "expression": "-(z_carriage_bot + screw_hi_z)",
       "unit": "mm",
-      "value": -142.0,
+      "value": -127.0,
       "comment": "Screw_FrontHi_Head y",
       "owner": "F344"
     },
@@ -5596,7 +5596,7 @@
       "name": "d649",
       "expression": "-(z_carriage_bot + screw_lo_z)",
       "unit": "mm",
-      "value": -98.0,
+      "value": -83.0,
       "comment": "Screw_RearLo_Shaft y",
       "owner": "F345"
     },
@@ -5620,7 +5620,7 @@
       "name": "d652",
       "expression": "-(z_carriage_bot + screw_lo_z)",
       "unit": "mm",
-      "value": -98.0,
+      "value": -83.0,
       "comment": "Screw_RearLo_Head y",
       "owner": "F346"
     },
@@ -5644,7 +5644,7 @@
       "name": "d655",
       "expression": "-(z_carriage_bot + screw_hi_z)",
       "unit": "mm",
-      "value": -142.0,
+      "value": -127.0,
       "comment": "Screw_RearHi_Shaft y",
       "owner": "F347"
     },
@@ -5668,7 +5668,7 @@
       "name": "d658",
       "expression": "-(z_carriage_bot + screw_hi_z)",
       "unit": "mm",
-      "value": -142.0,
+      "value": -127.0,
       "comment": "Screw_RearHi_Head y",
       "owner": "F348"
     },
@@ -5692,7 +5692,7 @@
       "name": "d661",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "Screw_X_Front_Shaft x",
       "owner": "F349"
     },
@@ -5724,7 +5724,7 @@
       "name": "d665",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "Screw_X_Front_Head x",
       "owner": "F350"
     },
@@ -5756,7 +5756,7 @@
       "name": "d669",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "Screw_X_Rear_Shaft x",
       "owner": "F351"
     },
@@ -5780,7 +5780,7 @@
       "name": "d672",
       "expression": "-(z_carriage_bot + x_screw_hi_z)",
       "unit": "mm",
-      "value": -128.0,
+      "value": -113.0,
       "comment": "Screw_X_Rear_Head x",
       "owner": "F352"
     },
@@ -5804,7 +5804,7 @@
       "name": "d675",
       "expression": "-(z_carriage_bot + x_screw_lo_z)",
       "unit": "mm",
-      "value": -96.0,
+      "value": -81.0,
       "comment": "Screw_X_Center_Shaft x",
       "owner": "F353"
     },
@@ -5836,7 +5836,7 @@
       "name": "d679",
       "expression": "-(z_carriage_bot + x_screw_lo_z)",
       "unit": "mm",
-      "value": -96.0,
+      "value": -81.0,
       "comment": "Screw_X_Center_Head x",
       "owner": "F354"
     },

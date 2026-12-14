@@ -21,12 +21,12 @@ All coordinates below are in `Gantry_Shoulder` / `Gantry_Arm_Assembly` home pose
 
 - **`+X`**: Right (rotation axis for `Shoulder_Pitch` and wrist `Pitch_YZ`)
 - **`+Y`**: Rear (pitch motor counterweight & twist motor side); **`-Y`**: Forward (scooping reach toward hotel pan `Z_rim = 160 mm` and bowl `Z_rim = 170 mm`)
-- **`+Z`**: Up (`Gantry_Rails` centered at `Z = +100 mm`, carriage tray bottom `z_carriage_bot = +80 mm`, shoulder pitch pivot at **`Z = 0`**, wrist pitch axis at **`Z = -400.0 mm`**)
+- **`+Z`**: Up (`Gantry_Rails` centered at `Z = +85 mm`, carriage tray bottom `z_carriage_bot = +65 mm`, shoulder pitch pivot at **`Z = 0`**, wrist pitch axis at **`Z = -400.0 mm`**)
 
 | Joint | Design | Type / Axis | Ratio / Drive | CAD Limits | Motion Study (`Scoop_and_Dump`) |
 |---|---|---|---|---|---|
 | `Y_Carriage_Slide` | `Gantry_Shoulder` | Slider (`Y`) | 2:1 spur + NEMA 17 + SERVO42C | `±85 mm` (on 320 mm rails) | Y translation over pan/bowl |
-| `Shoulder_Pitch` | `Gantry_Shoulder` | Revolute (`X`) | 9:1 (3:1 × 3:1 `m=2`), dual NEMA 17 + SERVO42C | **`-45° .. +18°`** | **`-39.4° .. 0°`** |
+| `Shoulder_Pitch` | `Gantry_Shoulder` | Revolute (`X`) | 9:1 (3:1 × 3:1 `m=2`), dual NEMA 17 + SERVO42C | **`-45° .. +5°`** | **`-39.4° .. 0°`** |
 | `Arm_Twist` | `Gantry_Shoulder` | Revolute (`Z` tube) | 4:1 (`14T→56T`, `m=1.25`, `±0.25` shift), NEMA 17 + SERVO42D CAN | **`±180°`** | **`0° .. +98.9°`** |
 | `Pitch_YZ` | `Differential_Motor_Placement` | Revolute (`X`) | 4:1 spur + 1:1 bevel diff, dual 23 mm NEMA 17 + SERVO42C | `±105°` | Wrist pitch |
 | `Twist_Z` | `Differential_Motor_Placement` | Revolute (`Z` output) | Differential bevel output | Continuous | Wrist roll/dump |
@@ -63,7 +63,7 @@ Z = -438.0 mm   Wrist_Output_Mount (Output_Base bottom face)
 Reviewers should **not** flag these as regressions unless requirements change:
 
 1. **Pitch motors at `Y = +144 mm` (rear of pivot):** Because `Scoop_and_Dump` pitches **negative** (`-39.4°`, arm swinging forward toward `-Y`), the rear pitch motors act as a **`~0.9–1.0 N·m` counterbalance**, reducing peak scooping gravity torque from `~5.2 N·m` down to `~4.2 N·m` (including wrist + 0.5 kg scoop payload).
-2. **`+18°` positive pitch limit:** Constrained by `Layshaft_Main` (`Ø112 mm` 54T gear) approaching `Carriage_Chassis` (`Z = +80 mm`, hits at `+19.5°`). Leaves `1.75 mm` clearance and keeps the 18T Stage-2 pinion fully engaged on the 54T bull sector (`~-70°..+30°`), while covering the `-39.4°..0°` scoop trajectory with margin.
+2. **`+5°` positive pitch limit & `65 mm` mast height (`z_carriage_bot = 65 mm`):** Shortened the `Bull_Gear_Mount` mast by `15 mm` (`80 → 65 mm`, `d12 = z_carriage_bot - 14 mm`) for higher bending stiffness. Constrained by `Layshaft_Main` (`Ø112 mm` 54T gear) approaching `Carriage_Chassis` (`Z = +65 mm`, reaches `62.3 mm` at `+5°`, leaving `2.7 mm` clearance and `9.0 mm` at `0°`), while covering the `-39.4°..0°` scoop trajectory with comfortable homing overshoot margin.
 3. **Dual closed-loop pitch servos on one layshaft:** Firmware must synchronize them (e.g., master position / slave torque-current follower or matched open-loop step-dir) so the two SERVO42C units do not fight across gear backlash.
 4. **Stage-2 print material:** `Bull_Gear_Mount` and `Layshaft_Main` (`m = 2, 18 mm` face) carry ~80–100 N tangential tooth load. Print in **PETG / PETG-CF / PA-CF** (modeled with `pla` density `1.24 g/cm³`, which matches PETG closely).
 5. **Compact printed 4:1 spur twist drive (no belt / no OTS planetary):** Chosen to keep the `Ø27 mm` hollow aluminum tube bore clear for wrist wiring, avoid belt tensioning, and save ~$40 vs. an OTS NEMA 17 planetary. Uses `m = 1.25 mm`, `14T/56T` with **`±0.25` profile shift** (`undercut: false`, `cd = 43.75 mm`, `±1.2 mm` slotted motor mount for backlash tuning).
