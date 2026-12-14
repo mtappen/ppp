@@ -764,46 +764,6 @@
       "owner": "F29"
     },
     {
-      "name": "d73",
-      "expression": "-x_screw_hi_z",
-      "unit": "mm",
-      "value": -48.0,
-      "comment": "BenchXM4Clear_Front x",
-      "owner": "F30"
-    },
-    {
-      "name": "d74",
-      "expression": "-x_screw_hi_y",
-      "unit": "mm",
-      "value": -30.0,
-      "comment": "BenchXM4Clear_Front y",
-      "owner": "F30"
-    },
-    {
-      "name": "d75",
-      "expression": "negx_wall_t + 2 mm",
-      "unit": "mm",
-      "value": 7.0,
-      "comment": "BenchXM4Clear_Front height",
-      "owner": "F30"
-    },
-    {
-      "name": "d76",
-      "expression": "-x_screw_hi_z",
-      "unit": "mm",
-      "value": -48.0,
-      "comment": "BenchXM4Clear_Rear x",
-      "owner": "F31"
-    },
-    {
-      "name": "d77",
-      "expression": "negx_wall_t + 2 mm",
-      "unit": "mm",
-      "value": 7.0,
-      "comment": "BenchXM4Clear_Rear height",
-      "owner": "F31"
-    },
-    {
       "name": "d78",
       "expression": "-x_screw_lo_z",
       "unit": "mm",
@@ -818,46 +778,6 @@
       "value": 7.0,
       "comment": "BenchXM4Clear_Center height",
       "owner": "F32"
-    },
-    {
-      "name": "d80",
-      "expression": "-x_screw_hi_z",
-      "unit": "mm",
-      "value": -48.0,
-      "comment": "BenchXM4Pilot_Front x",
-      "owner": "F33"
-    },
-    {
-      "name": "d81",
-      "expression": "-x_screw_hi_y",
-      "unit": "mm",
-      "value": -30.0,
-      "comment": "BenchXM4Pilot_Front y",
-      "owner": "F33"
-    },
-    {
-      "name": "d82",
-      "expression": "w_s2 / 2 + posx_wall_out + 2 mm",
-      "unit": "mm",
-      "value": 25.0,
-      "comment": "BenchXM4Pilot_Front height",
-      "owner": "F33"
-    },
-    {
-      "name": "d83",
-      "expression": "-x_screw_hi_z",
-      "unit": "mm",
-      "value": -48.0,
-      "comment": "BenchXM4Pilot_Rear x",
-      "owner": "F34"
-    },
-    {
-      "name": "d84",
-      "expression": "w_s2 / 2 + posx_wall_out + 2 mm",
-      "unit": "mm",
-      "value": 25.0,
-      "comment": "BenchXM4Pilot_Rear height",
-      "owner": "F34"
     },
     {
       "name": "d85",
@@ -1106,6 +1026,53 @@
       "value": 8.0,
       "comment": "Base_Lightening_Slot_R height",
       "owner": "F47"
+    },
+    {
+      "name": "socket_h",
+      "expression": "35 mm",
+      "unit": "mm",
+      "value": 35.0,
+      "comment": "Trimmed bench socket height (keeps exact taper + lower +-Y & center X screws)"
+    },
+    {
+      "name": "d10",
+      "expression": "-30 mm",
+      "unit": "mm",
+      "value": -30.0,
+      "comment": "Socket_Top_Trim_Cut x",
+      "owner": "F49"
+    },
+    {
+      "name": "d73",
+      "expression": "-50 mm",
+      "unit": "mm",
+      "value": -50.0,
+      "comment": "Socket_Top_Trim_Cut y",
+      "owner": "F49"
+    },
+    {
+      "name": "d74",
+      "expression": "60 mm",
+      "unit": "mm",
+      "value": 60.0,
+      "comment": "Socket_Top_Trim_Cut length",
+      "owner": "F49"
+    },
+    {
+      "name": "d75",
+      "expression": "100 mm",
+      "unit": "mm",
+      "value": 100.0,
+      "comment": "Socket_Top_Trim_Cut width",
+      "owner": "F49"
+    },
+    {
+      "name": "d76",
+      "expression": "fork_z_top - socket_h + 5 mm",
+      "unit": "mm",
+      "value": 38.0,
+      "comment": "Socket_Top_Trim_Cut height",
+      "owner": "F49"
     }
   ],
   "components": [
@@ -2396,34 +2363,6 @@
       "operation": "cut"
     },
     {
-      "uid": "F30",
-      "name": "BenchXM4Clear_Front",
-      "component": "C1",
-      "type": "cylinder",
-      "plane": "F3",
-      "center": [
-        "d73",
-        "d74"
-      ],
-      "diameter": "m4_clear",
-      "height": "d75",
-      "operation": "cut"
-    },
-    {
-      "uid": "F31",
-      "name": "BenchXM4Clear_Rear",
-      "component": "C1",
-      "type": "cylinder",
-      "plane": "F3",
-      "center": [
-        "d76",
-        "x_screw_hi_y"
-      ],
-      "diameter": "m4_clear",
-      "height": "d77",
-      "operation": "cut"
-    },
-    {
       "uid": "F32",
       "name": "BenchXM4Clear_Center",
       "component": "C1",
@@ -2435,34 +2374,6 @@
       ],
       "diameter": "m4_clear",
       "height": "d79",
-      "operation": "cut"
-    },
-    {
-      "uid": "F33",
-      "name": "BenchXM4Pilot_Front",
-      "component": "C1",
-      "type": "cylinder",
-      "plane": "F4",
-      "center": [
-        "d80",
-        "d81"
-      ],
-      "diameter": "m4_pilot",
-      "height": "d82",
-      "operation": "cut"
-    },
-    {
-      "uid": "F34",
-      "name": "BenchXM4Pilot_Rear",
-      "component": "C1",
-      "type": "cylinder",
-      "plane": "F4",
-      "center": [
-        "d83",
-        "x_screw_hi_y"
-      ],
-      "diameter": "m4_pilot",
-      "height": "d84",
       "operation": "cut"
     },
     {
@@ -2677,6 +2588,36 @@
       "participants": [
         "F7.b0"
       ]
+    },
+    {
+      "uid": "F48",
+      "name": "Plane_Z_SocketTopTrim",
+      "component": "C2",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "socket_h"
+      }
+    },
+    {
+      "uid": "F49",
+      "name": "Socket_Top_Trim_Cut",
+      "component": "C2",
+      "type": "box",
+      "plane": "F48",
+      "corner": [
+        "d10",
+        "d73"
+      ],
+      "length": "d74",
+      "width": "d75",
+      "height": "d76",
+      "operation": "cut",
+      "participants": [
+        "F7.b0"
+      ]
     }
   ],
   "bodies": [
@@ -2710,7 +2651,7 @@
   },
   "statistics": {
     "created": "2026-12-13T00:55:55Z",
-    "last_saved": "2026-12-14T17:22:40Z",
+    "last_saved": "2026-12-14T17:41:36Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },
