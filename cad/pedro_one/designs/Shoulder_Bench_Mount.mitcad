@@ -43,16 +43,16 @@
     },
     {
       "name": "plate_l",
-      "expression": "104 mm",
+      "expression": "64 mm",
       "unit": "mm",
-      "value": 104.0,
+      "value": 64.0,
       "comment": "Adapter base plate total Y length"
     },
     {
       "name": "plate_t",
-      "expression": "8 mm",
+      "expression": "6 mm",
       "unit": "mm",
-      "value": 8.0,
+      "value": 6.0,
       "comment": "Adapter base plate thickness"
     },
     {
@@ -99,16 +99,16 @@
     },
     {
       "name": "negx_wall_t",
-      "expression": "6 mm",
+      "expression": "5 mm",
       "unit": "mm",
-      "value": 6.0,
+      "value": 5.0,
       "comment": "-X enclosed socket wall thickness"
     },
     {
       "name": "posx_wall_out",
-      "expression": "20 mm",
+      "expression": "14 mm",
       "unit": "mm",
-      "value": 20.0,
+      "value": 14.0,
       "comment": "+X tapered abutment outer vertical X face"
     },
     {
@@ -183,23 +183,23 @@
     },
     {
       "name": "rib_h",
-      "expression": "16 mm",
+      "expression": "10 mm",
       "unit": "mm",
-      "value": 16.0,
+      "value": 10.0,
       "comment": "Stiffening gusset rib height above base plate"
     },
     {
       "name": "rib_t",
-      "expression": "6 mm",
+      "expression": "4.5 mm",
       "unit": "mm",
-      "value": 6.0,
+      "value": 4.5,
       "comment": "Stiffening gusset rib thickness along Y"
     },
     {
       "name": "d1",
       "expression": "plate_t + uch_wall",
       "unit": "mm",
-      "value": 10.5,
+      "value": 8.5,
       "comment": "Plane_Z_UChFloor distance",
       "owner": "F2"
     },
@@ -207,7 +207,7 @@
       "name": "d2",
       "expression": "-(w_s2 / 2 + negx_wall_t)",
       "unit": "mm",
-      "value": -15.0,
+      "value": -14.0,
       "comment": "Plane_X_NegXWallOut distance",
       "owner": "F3"
     },
@@ -239,7 +239,7 @@
       "name": "d6",
       "expression": "-plate_l / 2",
       "unit": "mm",
-      "value": -52.0,
+      "value": -32.0,
       "comment": "AdapterBasePlate y",
       "owner": "F7"
     },
@@ -247,7 +247,7 @@
       "name": "d7",
       "expression": "-(w_s2 / 2 + negx_wall_t)",
       "unit": "mm",
-      "value": -15.0,
+      "value": -14.0,
       "comment": "NegX_Socket_Wall x",
       "owner": "F8"
     },
@@ -268,14 +268,6 @@
       "owner": "F8"
     },
     {
-      "name": "d10",
-      "expression": "fork_z_top - plate_t",
-      "unit": "mm",
-      "value": 60.0,
-      "comment": "NegX_Socket_Wall height",
-      "owner": "F8"
-    },
-    {
       "name": "d11",
       "expression": "-(uch_x_off - uch_w / 2 - 1 mm)",
       "unit": "mm",
@@ -285,9 +277,9 @@
     },
     {
       "name": "d12",
-      "expression": "-bulkhead_y_out",
+      "expression": "-plate_l / 2",
       "unit": "mm",
-      "value": -46.0,
+      "value": -32.0,
       "comment": "Rib_Front_L y",
       "owner": "F9"
     },
@@ -295,7 +287,7 @@
       "name": "d13",
       "expression": "(uch_x_off - uch_w / 2 - 1 mm) - (w_s2 / 2 + negx_wall_t)",
       "unit": "mm",
-      "value": 20.0,
+      "value": 21.0,
       "comment": "Rib_Front_L length",
       "owner": "F9"
     },
@@ -309,9 +301,9 @@
     },
     {
       "name": "d15",
-      "expression": "bulkhead_y_out - rib_t",
+      "expression": "plate_l / 2 - rib_t",
       "unit": "mm",
-      "value": 40.0,
+      "value": 27.5,
       "comment": "Rib_Rear_L y",
       "owner": "F10"
     },
@@ -319,15 +311,15 @@
       "name": "d16",
       "expression": "(uch_x_off - uch_w / 2 - 1 mm) - (w_s2 / 2 + negx_wall_t)",
       "unit": "mm",
-      "value": 20.0,
+      "value": 21.0,
       "comment": "Rib_Rear_L length",
       "owner": "F10"
     },
     {
       "name": "d17",
-      "expression": "-bulkhead_y_out",
+      "expression": "-plate_l / 2",
       "unit": "mm",
-      "value": -46.0,
+      "value": -32.0,
       "comment": "Rib_Front_R y",
       "owner": "F11"
     },
@@ -335,15 +327,15 @@
       "name": "d18",
       "expression": "(uch_x_off - uch_w / 2 - 1 mm) - posx_wall_out",
       "unit": "mm",
-      "value": 15.0,
+      "value": 21.0,
       "comment": "Rib_Front_R length",
       "owner": "F11"
     },
     {
       "name": "d19",
-      "expression": "bulkhead_y_out - rib_t",
+      "expression": "plate_l / 2 - rib_t",
       "unit": "mm",
-      "value": 40.0,
+      "value": 27.5,
       "comment": "Rib_Rear_R y",
       "owner": "F12"
     },
@@ -351,7 +343,7 @@
       "name": "d20",
       "expression": "(uch_x_off - uch_w / 2 - 1 mm) - posx_wall_out",
       "unit": "mm",
-      "value": 15.0,
+      "value": 21.0,
       "comment": "Rib_Rear_R length",
       "owner": "F12"
     },
@@ -383,7 +375,7 @@
       "name": "d24",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "Base_Through_Slot height",
       "owner": "F13"
     },
@@ -397,9 +389,9 @@
     },
     {
       "name": "d26",
-      "expression": "16 mm",
+      "expression": "22 mm",
       "unit": "mm",
-      "value": 16.0,
+      "value": 22.0,
       "comment": "LeftWeightHole diameter",
       "owner": "F14"
     },
@@ -407,15 +399,15 @@
       "name": "d27",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "LeftWeightHole height",
       "owner": "F14"
     },
     {
       "name": "d28",
-      "expression": "16 mm",
+      "expression": "22 mm",
       "unit": "mm",
-      "value": 16.0,
+      "value": 22.0,
       "comment": "RightWeightHole diameter",
       "owner": "F15"
     },
@@ -423,7 +415,7 @@
       "name": "d29",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "RightWeightHole height",
       "owner": "F15"
     },
@@ -439,7 +431,7 @@
       "name": "d31",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_L1 height",
       "owner": "F16"
     },
@@ -455,7 +447,7 @@
       "name": "d33",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_L2 height",
       "owner": "F17"
     },
@@ -471,7 +463,7 @@
       "name": "d35",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_L3 height",
       "owner": "F18"
     },
@@ -487,7 +479,7 @@
       "name": "d37",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_L4 height",
       "owner": "F19"
     },
@@ -503,7 +495,7 @@
       "name": "d39",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_R1 height",
       "owner": "F20"
     },
@@ -519,7 +511,7 @@
       "name": "d41",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_R2 height",
       "owner": "F21"
     },
@@ -535,7 +527,7 @@
       "name": "d43",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_R3 height",
       "owner": "F22"
     },
@@ -551,7 +543,7 @@
       "name": "d45",
       "expression": "plate_t + 2 mm",
       "unit": "mm",
-      "value": 10.0,
+      "value": 8.0,
       "comment": "GoBildaM4_R4 height",
       "owner": "F23"
     },
@@ -751,7 +743,7 @@
       "name": "d70",
       "expression": "w_s2 / 2 + negx_wall_t + posx_wall_out",
       "unit": "mm",
-      "value": 35.0,
+      "value": 28.0,
       "comment": "Tapered_Bulkheads distance",
       "owner": "F27"
     },
@@ -791,7 +783,7 @@
       "name": "d75",
       "expression": "negx_wall_t + 2 mm",
       "unit": "mm",
-      "value": 8.0,
+      "value": 7.0,
       "comment": "BenchXM4Clear_Front height",
       "owner": "F30"
     },
@@ -807,7 +799,7 @@
       "name": "d77",
       "expression": "negx_wall_t + 2 mm",
       "unit": "mm",
-      "value": 8.0,
+      "value": 7.0,
       "comment": "BenchXM4Clear_Rear height",
       "owner": "F31"
     },
@@ -823,7 +815,7 @@
       "name": "d79",
       "expression": "negx_wall_t + 2 mm",
       "unit": "mm",
-      "value": 8.0,
+      "value": 7.0,
       "comment": "BenchXM4Clear_Center height",
       "owner": "F32"
     },
@@ -847,7 +839,7 @@
       "name": "d82",
       "expression": "w_s2 / 2 + posx_wall_out + 2 mm",
       "unit": "mm",
-      "value": 31.0,
+      "value": 25.0,
       "comment": "BenchXM4Pilot_Front height",
       "owner": "F33"
     },
@@ -863,7 +855,7 @@
       "name": "d84",
       "expression": "w_s2 / 2 + posx_wall_out + 2 mm",
       "unit": "mm",
-      "value": 31.0,
+      "value": 25.0,
       "comment": "BenchXM4Pilot_Rear height",
       "owner": "F34"
     },
@@ -879,7 +871,7 @@
       "name": "d86",
       "expression": "w_s2 / 2 + posx_wall_out + 2 mm",
       "unit": "mm",
-      "value": 31.0,
+      "value": 25.0,
       "comment": "BenchXM4Pilot_Center height",
       "owner": "F35"
     },
@@ -986,6 +978,134 @@
       "value": 4.0,
       "comment": "AdapterCornerFillets radius",
       "owner": "F40"
+    },
+    {
+      "name": "d100",
+      "expression": "25 mm",
+      "unit": "mm",
+      "value": 25.0,
+      "comment": "Plane_Z_UCutBot distance",
+      "owner": "F44"
+    },
+    {
+      "name": "d101",
+      "expression": "-(w_s2 / 2 + negx_wall_t) - 1 mm",
+      "unit": "mm",
+      "value": -15.0,
+      "comment": "Socket_Center_U_Cutout x",
+      "owner": "F45"
+    },
+    {
+      "name": "d102",
+      "expression": "-20 mm",
+      "unit": "mm",
+      "value": -20.0,
+      "comment": "Socket_Center_U_Cutout y",
+      "owner": "F45"
+    },
+    {
+      "name": "d103",
+      "expression": "w_s2 / 2 + negx_wall_t + posx_wall_out + 2 mm",
+      "unit": "mm",
+      "value": 30.0,
+      "comment": "Socket_Center_U_Cutout length",
+      "owner": "F45"
+    },
+    {
+      "name": "d104",
+      "expression": "40 mm",
+      "unit": "mm",
+      "value": 40.0,
+      "comment": "Socket_Center_U_Cutout width",
+      "owner": "F45"
+    },
+    {
+      "name": "d105",
+      "expression": "fork_z_top - 25 mm + 2 mm",
+      "unit": "mm",
+      "value": 45.0,
+      "comment": "Socket_Center_U_Cutout height",
+      "owner": "F45"
+    },
+    {
+      "name": "d106",
+      "expression": "-32 mm",
+      "unit": "mm",
+      "value": -32.0,
+      "comment": "Base_Lightening_Slot_L x",
+      "owner": "F46"
+    },
+    {
+      "name": "d107",
+      "expression": "-22 mm",
+      "unit": "mm",
+      "value": -22.0,
+      "comment": "Base_Lightening_Slot_L y",
+      "owner": "F46"
+    },
+    {
+      "name": "d108",
+      "expression": "15 mm",
+      "unit": "mm",
+      "value": 15.0,
+      "comment": "Base_Lightening_Slot_L length",
+      "owner": "F46"
+    },
+    {
+      "name": "d109",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "Base_Lightening_Slot_L width",
+      "owner": "F46"
+    },
+    {
+      "name": "d110",
+      "expression": "plate_t + 2 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Base_Lightening_Slot_L height",
+      "owner": "F46"
+    },
+    {
+      "name": "d111",
+      "expression": "17 mm",
+      "unit": "mm",
+      "value": 17.0,
+      "comment": "Base_Lightening_Slot_R x",
+      "owner": "F47"
+    },
+    {
+      "name": "d112",
+      "expression": "-22 mm",
+      "unit": "mm",
+      "value": -22.0,
+      "comment": "Base_Lightening_Slot_R y",
+      "owner": "F47"
+    },
+    {
+      "name": "d113",
+      "expression": "15 mm",
+      "unit": "mm",
+      "value": 15.0,
+      "comment": "Base_Lightening_Slot_R length",
+      "owner": "F47"
+    },
+    {
+      "name": "d114",
+      "expression": "44 mm",
+      "unit": "mm",
+      "value": 44.0,
+      "comment": "Base_Lightening_Slot_R width",
+      "owner": "F47"
+    },
+    {
+      "name": "d115",
+      "expression": "plate_t + 2 mm",
+      "unit": "mm",
+      "value": 8.0,
+      "comment": "Base_Lightening_Slot_R height",
+      "owner": "F47"
     }
   ],
   "components": [
@@ -1116,14 +1236,14 @@
       "name": "NegX_Socket_Wall",
       "component": "C1",
       "type": "box",
-      "plane": "F1",
+      "plane": "xy",
       "corner": [
         "d7",
         "d8"
       ],
       "length": "negx_wall_t",
       "width": "d9",
-      "height": "d10",
+      "height": "fork_z_top",
       "operation": "join"
     },
     {
@@ -1190,6 +1310,32 @@
       "uid": "F13",
       "name": "Base_Through_Slot",
       "component": "C1",
+      "split_pieces": [
+        {
+          "body": "F7.b0",
+          "size": 203.25353625460002,
+          "pieces": [
+            {
+              "body": "F7.b0",
+              "volume": 60049.99999999998,
+              "centre": [
+                -28.69517069109076,
+                1.453979872942567e-15,
+                19.39966694421316
+              ]
+            },
+            {
+              "body": "F13.b0",
+              "volume": 30690.0,
+              "centre": [
+                45.14516129032259,
+                0.0,
+                3.4926686217008798
+              ]
+            }
+          ]
+        }
+      ],
       "type": "box",
       "plane": "xy",
       "corner": [
@@ -2465,6 +2611,72 @@
           ]
         ]
       ]
+    },
+    {
+      "uid": "F44",
+      "name": "Plane_Z_UCutBot",
+      "component": "C2",
+      "visible": false,
+      "type": "construction_plane",
+      "definition": {
+        "type": "offset",
+        "plane": "xy",
+        "distance": "d100"
+      }
+    },
+    {
+      "uid": "F45",
+      "name": "Socket_Center_U_Cutout",
+      "component": "C2",
+      "type": "box",
+      "plane": "F44",
+      "corner": [
+        "d101",
+        "d102"
+      ],
+      "length": "d103",
+      "width": "d104",
+      "height": "d105",
+      "operation": "cut",
+      "participants": [
+        "F7.b0"
+      ]
+    },
+    {
+      "uid": "F46",
+      "name": "Base_Lightening_Slot_L",
+      "component": "C2",
+      "type": "box",
+      "plane": "xy",
+      "corner": [
+        "d106",
+        "d107"
+      ],
+      "length": "d108",
+      "width": "d109",
+      "height": "d110",
+      "operation": "cut",
+      "participants": [
+        "F7.b0"
+      ]
+    },
+    {
+      "uid": "F47",
+      "name": "Base_Lightening_Slot_R",
+      "component": "C2",
+      "type": "box",
+      "plane": "xy",
+      "corner": [
+        "d111",
+        "d112"
+      ],
+      "length": "d113",
+      "width": "d114",
+      "height": "d115",
+      "operation": "cut",
+      "participants": [
+        "F7.b0"
+      ]
     }
   ],
   "bodies": [
@@ -2473,6 +2685,10 @@
       "name": "Shoulder_Bench_Adapter",
       "material": "pla",
       "appearance": "filament_orange"
+    },
+    {
+      "uid": "F13.b0",
+      "name": "Body1"
     },
     {
       "uid": "F36.b0",
@@ -2494,7 +2710,7 @@
   },
   "statistics": {
     "created": "2026-12-13T00:55:55Z",
-    "last_saved": "2026-12-13T02:51:31Z",
+    "last_saved": "2026-12-14T17:22:40Z",
     "last_saved_by": "mtappen",
     "last_saved_with": "MitCad 0.87.0"
   },
