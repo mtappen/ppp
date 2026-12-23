@@ -11,6 +11,8 @@ Shared engineering specification, mechanical interface contracts, and agent work
 | `designs/Gantry_Shoulder.mitcad` | 2020 Y-rails, Y-carriage, 9:1 dual-NEMA17 pitch drive, 4:1 compact spur twist drive, 30 mm aluminum arm tube | Hybrid | 65 | 4.55 kg |
 | `designs/Differential_Motor_Placement.mitcad` | 2-DOF bevel differential wrist (`Pitch_YZ`, `Twist_Z`), dual pancake NEMA 17 + SERVO42C | Hybrid | 34 | 0.66 kg |
 | `designs/Gantry_Arm_Assembly.mitcad` | Top-level linked assembly mating shoulder + `Arm_Wrist_Adapter` + differential wrist | Assembly | 100 | 5.26 kg |
+| `designs/Desktop_Gantry_Shoulder.mitcad` | Desktop-adapted shoulder (`arm_wrist_z = 280 mm`, `rail_len = 450 mm`, `Y_Carriage_Slide = -90..0 mm`; all printed pitch/twist/carriage parts unchanged) | Hybrid | 69 | 4.65 kg |
+| `designs/Desktop_Test_Rig.mitcad` | 528 × 450 mm 2020 V-slot X+Y desktop scooping test rig (`±130 mm` X-bridge, GN 1/6 hotel pan `176×162×100 mm`, Ø150 bowl, linked desktop shoulder + wrist) | Assembly | 151 | 15.52 kg |
 | `studies/Gantry_Scoop_Motion_Study.json` | Reference scooping/dumping motion study (`Scoop_and_Dump`) and table/pan/bowl scene | Reference | — | — |
 
 ---

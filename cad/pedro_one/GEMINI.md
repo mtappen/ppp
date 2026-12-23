@@ -18,7 +18,9 @@ cad/pedro_one/
 │   ├── Differential_Motor_Placement.mitcad# 2-DOF bevel differential wrist (Pitch_YZ, Twist_Z), dual pancake NEMA 17 + SERVO42C
 │   ├── Gantry_Arm_Assembly.mitcad         # Top-level linked assembly: Gantry_Shoulder + Arm_Wrist_Adapter + Differential_Motor_Placement
 │   ├── Shoulder_Bench_Mount.mitcad        # Bench-test adapter bolting Bull_Gear_Mount to goBilda U-channels (flat upside-down testing)
-│   └── Shoulder_Bench_Assembly.mitcad     # Linked assembly mating Gantry_Shoulder to Shoulder_Bench_Mount
+│   ├── Shoulder_Bench_Assembly.mitcad     # Linked assembly mating Gantry_Shoulder to Shoulder_Bench_Mount
+│   ├── Desktop_Gantry_Shoulder.mitcad     # Desktop-adapted shoulder (unchanged pitch/twist/carriage parts, arm_wrist_z=280 mm, rail_len=450 mm)
+│   └── Desktop_Test_Rig.mitcad            # 528×450 mm 2020 V-slot X+Y desktop test rig linking Desktop_Gantry_Shoulder + Differential_Motor_Placement + GN 1/6 hotel pan + bowl
 ├── tests/                                 # Fit checks, jigs, and standalone mechanism experiments (MitCad)
 │   ├── Shoulder_Mesh_Test_Jig.mitcad      # Single-side, 1-motor pitch mesh & bearing fit test rig (reuses unchanged Gantry_Shoulder parts + 2 tiny adapters)
 │   ├── Dovetail_Bracket_Test.mitcad       # Standalone dovetail joint tolerance coupon
@@ -39,6 +41,7 @@ cad/pedro_one/
 - **Linked Assemblies:**
   - `designs/Gantry_Arm_Assembly.mitcad` links `Gantry_Shoulder.mitcad` and `Differential_Motor_Placement.mitcad` via named `Joint Origin` mount frames (`Tube_Bottom_Mount`, `Adapter_Tube_Seat`, `Adapter_Wrist_Mount`, `Wrist_Top_Mount`, `Wrist_Output_Mount`).
   - `designs/Shoulder_Bench_Assembly.mitcad` links `Gantry_Shoulder.mitcad` and `Shoulder_Bench_Mount.mitcad`.
+  - `designs/Desktop_Test_Rig.mitcad` links `Desktop_Gantry_Shoulder.mitcad` (via `Rails_Front_Mount` and `Tube_Bottom_Mount`) and `Differential_Motor_Placement.mitcad` (via `Wrist_Top_Mount`).
   - After saving a linked subassembly, refresh its parent assembly via `mitcad-cli` (see `DESIGN_SPEC.md` §5).
 - **Single-Side Print Test Strategy (`tests/Shoulder_Mesh_Test_Jig.mitcad`):**
   - Uses unchanged production parts from `designs/Gantry_Shoulder.mitcad` (`Side_Plate_R`, `Motor_Pinion_R`, `Layshaft_Main`, `Bull_Gear_Mount`, `Dead_Axle_Pivot`, `Dead_Axle_Layshaft`, `Pivot_Axle_Spacer`, `Layshaft_Bearing_Shim`) plus two tiny test-only adapters (`Left_Axle_Keeper_Plate`, `Layshaft_Left_Bearing_Adapter`) so validated parts go straight into the final build without reprinting.
