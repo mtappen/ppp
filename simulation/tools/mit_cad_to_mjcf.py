@@ -647,6 +647,37 @@ def _add_table_bowl_geoms(
         )
 
 
+def _rotmat_to_quat(R: np.ndarray) -> tuple[float, float, float, float]:
+    """Convert a 3x3 right-handed rotation matrix into a unit quaternion (w, x, y, z)."""
+    tr = float(R[0, 0] + R[1, 1] + R[2, 2])
+    if tr > 0.0:
+        s = 2.0 * math.sqrt(tr + 1.0)
+        w = 0.25 * s
+        x = (float(R[2, 1]) - float(R[1, 2])) / s
+        y = (float(R[0, 2]) - float(R[2, 0])) / s
+        z = (float(R[1, 0]) - float(R[0, 1])) / s
+    elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
+        s = 2.0 * math.sqrt(1.0 + float(R[0, 0]) - float(R[1, 1]) - float(R[2, 2]))
+        w = (float(R[2, 1]) - float(R[1, 2])) / s
+        x = 0.25 * s
+        y = (float(R[0, 1]) + float(R[1, 0])) / s
+        z = (float(R[0, 2]) + float(R[2, 0])) / s
+    elif R[1, 1] > R[2, 2]:
+        s = 2.0 * math.sqrt(1.0 + float(R[1, 1]) - float(R[0, 0]) - float(R[2, 2]))
+        w = (float(R[0, 2]) - float(R[2, 0])) / s
+        x = (float(R[0, 1]) + float(R[1, 0])) / s
+        y = 0.25 * s
+        z = (float(R[1, 2]) + float(R[2, 1])) / s
+    else:
+        s = 2.0 * math.sqrt(1.0 + float(R[2, 2]) - float(R[0, 0]) - float(R[1, 1]))
+        w = (float(R[1, 0]) - float(R[0, 1])) / s
+        x = (float(R[0, 2]) + float(R[2, 0])) / s
+        y = (float(R[1, 2]) + float(R[2, 1])) / s
+        z = 0.25 * s
+    norm = math.sqrt(w * w + x * x + y * y + z * z)
+    return (w / norm, x / norm, y / norm, z / norm)
+
+
 def _add_serving_spoon_geoms(
     parent_el: ET.Element,
     handle_feat: dict[str, Any] | None,
@@ -655,9 +686,12 @@ def _add_serving_spoon_geoms(
     link_origin: np.ndarray,
     rgba: tuple[float, float, float, float],
 ) -> None:
-    """Emit collision handle (`spoon_handle_col`) and concave bowl (`spoon_cup_*`) geoms."""
-    rgba_str = f"{rgba[0]:.3f} {rgba[1]:.3f} {rgba[2]:.3f} {rgba[3]:.3f}"
+    """Emit collision handle (`spoon_handle_col`) and smooth concave dish (`spoon_cup_*`) geoms.
 
+    Models a stamped stainless-steel serving spoon with a smooth concave depression and
+    thin (~1.6 mm) flared edges all 360° around (no vertical side walls), enabling low-force
+    slicing from both the front (-Y) and either side (±X).
+    """
     if handle_feat is not None:
         hmin, hmax = _extract_feature_box_bounds_m(handle_feat, params_si)
         hpos = 0.5 * (hmin + hmax) - link_origin
@@ -684,74 +718,102 @@ def _add_serving_spoon_geoms(
     y1_w = bowl_spec["y1"]  # front arc center (-0.198)
     y2_w = bowl_spec["y2"]  # back arc center (-0.167)
     r_out = bowl_spec["r_out"]  # 0.027
-    r_in = bowl_spec["r_in"]  # 0.024
     z_bot = bowl_spec["z_bot"]  # 0.128
-    z_floor_top = bowl_spec["z_floor_top"]  # 0.131
     z_rim_top = bowl_spec["z_rim_top"]  # 0.142
 
     ox, oy, oz = float(link_origin[0]), float(link_origin[1]), float(link_origin[2])
     cx = cx_w - ox
-    y1 = y1_w - oy
-    y2 = y2_w - oy
+    cy = 0.5 * (y1_w + y2_w) - oy
 
-    floor_cz = 0.5 * (z_bot + z_floor_top) - oz
-    floor_hz = max(0.5 * (z_floor_top - z_bot), 0.0015)
+    rx = float(r_out)
+    ry = 0.5 * abs(y2_w - y1_w) + float(r_out)
+    body_hz = 0.0011  # 2.2 mm thin stainless-steel body
+    rim_hz = 0.0008   # 1.6 mm thin flared slicing rim all 360° around
+    z_rim_mid = (z_rim_top - oz) - rim_hz
+    z_center_mid = (z_bot - oz) + body_hz
+    depth = max(z_rim_mid - z_center_mid, 0.010)
 
-    wall = max(r_out - r_in, 0.003)
-    r_mid = 0.5 * (r_in + r_out)
-    rim_cz = 0.5 * (z_bot + z_rim_top) - oz
-    rim_hz = max(0.5 * (z_rim_top - z_bot), 0.004)
+    def dish_point(r: float, theta: float) -> np.ndarray:
+        # Teardrop oval: slightly slimmer near handle (+Y, sin>0), fuller toward front nose (-Y, sin<0)
+        taper = 1.0 - 0.12 * math.sin(theta)
+        px = cx + r * rx * taper * math.cos(theta)
+        py = cy + r * ry * math.sin(theta)
+        # Smooth stamped-spoon concavity: clear bowl depression in center, flaring smoothly to thin edge
+        rc = max(0.0, min(1.0, r))
+        prof = 0.55 * (1.0 - rc * rc) + 0.45 * 0.5 * (1.0 + math.cos(math.pi * rc))
+        pz = z_rim_mid - depth * prof
+        return np.array([px, py, pz], dtype=np.float64)
 
-    cup_boxes: list[tuple[tuple[float, float, float], tuple[float, float, float], float]] = []
+    # Tiles: (pos, size, quat_or_None, visual_rgba)
+    cup_tiles: list[
+        tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float, float] | None, str]
+    ] = []
 
-    # 1. Floor tiles (central rectangle + front/back semicircular strip approximations)
-    cup_boxes.append(
-        ((cx, 0.5 * (y1 + y2), floor_cz), (r_in, 0.5 * (y2 - y1) + 0.001, floor_hz), 0.0)
+    base_r, base_g, base_b, base_a = rgba
+
+    def shaded_rgba(scale: float) -> str:
+        return (
+            f"{min(1.0, base_r * scale):.3f} "
+            f"{min(1.0, base_g * scale):.3f} "
+            f"{min(1.0, base_b * scale):.3f} "
+            f"{base_a:.3f}"
+        )
+
+    # 1. Center oval depression floor plate (r in [0, 0.31])
+    cup_tiles.append(
+        (
+            (cx, cy, z_rim_mid - depth * 0.97),
+            (0.31 * rx, 0.31 * ry, body_hz),
+            None,
+            shaded_rgba(0.80),
+        )
     )
-    n_strips = 3
-    for sign, y_end in ((-1.0, y1), (1.0, y2)):
-        for k in range(n_strips):
-            f0 = k / n_strips
-            f1 = (k + 1) / n_strips
-            fm = 0.5 * (f0 + f1)
-            dy_c = sign * fm * r_in
-            hy = 0.5 * (f1 - f0) * r_in + 0.0005
-            hx = max(r_in * math.sqrt(max(1.0 - fm * fm, 0.05)), 0.004)
-            cup_boxes.append(((cx, y_end + dy_c, floor_cz), (hx, hy, floor_hz), 0.0))
 
-    # 2. Concave rim walls: left/right straight walls + front/back semicircular wall arcs
-    straight_hy = 0.5 * (y2 - y1) + 0.001
-    cup_boxes.append(((cx - r_mid, 0.5 * (y1 + y2), rim_cz), (0.5 * wall, straight_hy, rim_hz), 0.0))
-    cup_boxes.append(((cx + r_mid, 0.5 * (y1 + y2), rim_cz), (0.5 * wall, straight_hy, rim_hz), 0.0))
+    # 2. Three concentric rings of thin surface-tangent plates (zero vertical side walls)
+    rings = [
+        (0.24, 0.54, 16, body_hz, shaded_rgba(0.88), False),
+        (0.50, 0.78, 24, 0.0010, shaded_rgba(0.95), False),
+        (0.74, 1.00, 32, rim_hz, shaded_rgba(1.04), True),
+    ]
+    eps_r = 1e-4
+    eps_t = 1e-4
+    for r0, r1, n_seg, tile_hz, tile_rgba, is_rim in rings:
+        rm = 0.5 * (r0 + r1)
+        dtheta = 2.0 * math.pi / n_seg
+        for i in range(n_seg):
+            tm = (i + 0.5) * dtheta
+            p_mid = dish_point(rm, tm)
+            p_in = dish_point(r0, tm)
+            p_out = dish_point(r1, tm)
+            p_prev = dish_point(rm, tm - 0.5 * dtheta)
+            p_next = dish_point(rm, tm + 0.5 * dtheta)
 
-    n_arc = 8
-    arc_half_len = 0.5 * (math.pi * r_mid / n_arc) + 0.001
-    # Front arc around (cx, y1): theta in [pi, 2*pi]
-    # Taper front-arc lip smoothly from full rim height at sides down to a thin leading edge at nose
-    # so the spoon slices under food beds instead of bulldozing with a 14 mm vertical wall.
-    for i in range(n_arc):
-        theta = math.pi + (i + 0.5) * math.pi / n_arc
-        px = cx + r_mid * math.cos(theta)
-        py = y1 + r_mid * math.sin(theta)
-        side_weight = abs(math.cos(theta))  # 1.0 at sides, 0.0 at front nose (-Y)
-        lip_hz = floor_hz + (side_weight ** 1.5) * (rim_hz - floor_hz)
-        lip_cz = (z_bot - oz) + lip_hz
-        cup_boxes.append(((px, py, lip_cz), (0.5 * wall, arc_half_len, lip_hz), theta))
-    # Back arc around (cx, y2): theta in [0, pi]
-    for i in range(n_arc):
-        theta = (i + 0.5) * math.pi / n_arc
-        px = cx + r_mid * math.cos(theta)
-        py = y2 + r_mid * math.sin(theta)
-        cup_boxes.append(((px, py, rim_cz), (0.5 * wall, arc_half_len, rim_hz), theta))
+            vr = dish_point(rm + eps_r, tm) - dish_point(rm - eps_r, tm)
+            vt = dish_point(rm, tm + eps_t) - dish_point(rm, tm - eps_t)
+            ex = _normalize(vr)
+            ey = _normalize(vt - np.dot(vt, ex) * ex)
+            ez = _normalize(np.cross(ex, ey))
+            R = np.column_stack([ex, ey, ez])
 
-    for idx, (pos, size, yaw) in enumerate(cup_boxes):
-        base_attrs = {
+            half_rad = 0.5 * float(np.linalg.norm(p_out - p_in)) + 0.0008
+            half_tan = 0.5 * float(np.linalg.norm(p_next - p_prev)) + (0.0001 if is_rim else 0.0008)
+            cup_tiles.append(
+                (
+                    (float(p_mid[0]), float(p_mid[1]), float(p_mid[2])),
+                    (half_rad, half_tan, tile_hz),
+                    _rotmat_to_quat(R),
+                    tile_rgba,
+                )
+            )
+
+    for idx, (pos, size, quat, tile_rgba) in enumerate(cup_tiles):
+        base_attrs: dict[str, str] = {
             "type": "box",
             "pos": _format_vec(pos),
             "size": _format_vec(size),
         }
-        if abs(yaw) > 1e-6:
-            base_attrs["euler"] = f"0 0 {yaw:.5f}"
+        if quat is not None:
+            base_attrs["quat"] = f"{quat[0]:.5f} {quat[1]:.5f} {quat[2]:.5f} {quat[3]:.5f}"
 
         # Visual copy
         ET.SubElement(
@@ -760,7 +822,7 @@ def _add_serving_spoon_geoms(
             {
                 **base_attrs,
                 "name": f"vis_spoon_cup_{idx:02d}",
-                "rgba": rgba_str,
+                "rgba": tile_rgba,
                 "group": "0",
                 "contype": "0",
                 "conaffinity": "0",
