@@ -213,23 +213,17 @@ def _add_serving_bowl(worldbody: ET.Element) -> None:
         )
 
 
-def _rotmat_to_quat(R: np.ndarray) -> tuple[float, float, float, float]:
-    """Convert a 3x3 right-handed rotation matrix into a unit quaternion (w, x, y, z)."""
-    q = np.zeros(4, dtype=np.float64)
-    mujoco.mju_mat2Quat(q, np.asarray(R, dtype=np.float64).reshape(9))
-    return (float(q[0]), float(q[1]), float(q[2]), float(q[3]))
-
-
-def _add_tapered_spoon_geoms(spoon_body: ET.Element) -> None:
-    """Build a realistic stainless-steel serving spoon in `spoon` local frame.
+def _add_tapered_spoon_geoms(spoon_body: ET.Element, asset_el: ET.Element) -> None:
+    """Build a smooth stainless-steel serving spoon using flush inline `<mesh>` wedges.
 
     Shape (inspired by Prep Solutions Stainless Steel Serving Spoon):
       - Sleek flat-oval handle with a gentle gooseneck drop from the wrist clamp into the
         back rim of the bowl.
-      - Shallow, smoothly curved oval-teardrop paraboloid dish (~64 mm wide x 88 mm long x
-        12 mm deep) made of thin (~2.6 mm) surface-tangent plates with NO vertical side walls,
-        giving a thin flared slicing edge around the entire perimeter (front AND both sides).
-      - All dish tiles use the `spoon_cup_` prefix so `CohesiveDEMKernel` automatically
+      - Shallow, smoothly curved oval-teardrop dish (~66 mm wide x 90 mm long x 15 mm deep)
+        built from vertex-sharing trapezoidal convex `<mesh>` wedges (zero gaps, zero
+        jagged box corners, zero vertical walls), tapering from 2.2 mm at the belly to
+        1.4 mm at the outer 360° slicing rim.
+      - All dish geoms use the `spoon_cup_` prefix so `CohesiveDEMKernel` automatically
         applies spoon-food adhesion across the full dish.
     """
     # F/T sensor visual collar (non-colliding red ring at spoon neck)
@@ -259,7 +253,6 @@ def _add_tapered_spoon_geoms(spoon_body: ET.Element) -> None:
     )
 
     # 1. Sleek stainless handle + gentle gooseneck transition into the back rim
-    # Upper handle segment (z = -0.018 to -0.102, slightly arched back in -Y like a real serving spoon)
     ET.SubElement(
         spoon_body,
         "geom",
@@ -273,7 +266,6 @@ def _add_tapered_spoon_geoms(spoon_body: ET.Element) -> None:
             "solref": "0.006 1.0",
         },
     )
-    # Neck / gooseneck transition (z = -0.102 to -0.130, dipping smoothly to meet back rim y = SPOON_DISH_Y_RIM_M)
     neck_p0 = np.array([0.0, -0.006, -0.101], dtype=np.float64)
     neck_p1 = np.array([0.0, SPOON_DISH_Y_RIM_M + 0.001, SPOON_DISH_Z_CENTER_M + SPOON_DISH_RZ_M - 0.002], dtype=np.float64)
     neck_mid = 0.5 * (neck_p0 + neck_p1)
@@ -295,40 +287,87 @@ def _add_tapered_spoon_geoms(spoon_body: ET.Element) -> None:
         },
     )
 
-    # 2. Smooth shallow curved oval-teardrop paraboloid dish
+    # 2. Smooth shallow curved oval-teardrop dish from vertex-sharing convex wedges
     rx = SPOON_DISH_RX_M
     rz = SPOON_DISH_RZ_M
     depth = SPOON_DISH_DEPTH_M
-    hy = 0.5 * SPOON_DISH_THICK_M
     y_rim = SPOON_DISH_Y_RIM_M
     zc = SPOON_DISH_Z_CENTER_M
 
     def dish_point(r: float, theta: float) -> np.ndarray:
-        # Teardrop taper: slightly slimmer near handle (sin>0, +Z), slightly fuller near front nose (sin<0, -Z)
         taper = 1.0 - 0.14 * math.sin(theta)
         px = r * rx * taper * math.cos(theta)
         pz = zc + r * rz * math.sin(theta)
-        # Stamped stainless-spoon depression profile: clear 15 mm bowl cavity in center,
-        # flaring smoothly out at a low ~25° angle to a razor-thin edge all 360° around.
-        r_clamped = max(0.0, min(1.0, r))
-        prof = 0.55 * (1.0 - r_clamped * r_clamped) + 0.45 * 0.5 * (1.0 + math.cos(math.pi * r_clamped))
+        rc = max(0.0, min(1.0, r))
+        prof = 0.55 * (1.0 - rc * rc) + 0.45 * 0.5 * (1.0 + math.cos(math.pi * rc))
         py = y_rim + depth * prof
         return np.array([px, py, pz], dtype=np.float64)
 
+    def dish_normal(r: float, theta: float) -> np.ndarray:
+        """Unit surface normal pointing toward +Y (underside of dish)."""
+        if r < 1e-4:
+            return np.array([0.0, 1.0, 0.0], dtype=np.float64)
+        eps = 1e-4
+        vr = dish_point(min(1.0, r + eps), theta) - dish_point(max(0.0, r - eps), theta)
+        vt = dish_point(r, theta + eps) - dish_point(r, theta - eps)
+        n = np.cross(vt, vr)
+        norm = float(np.linalg.norm(n))
+        if norm < 1e-12:
+            return np.array([0.0, 1.0, 0.0], dtype=np.float64)
+        n /= norm
+        if n[1] < 0.0:
+            n = -n
+        return n
+
+    # Shared polar grid: all neighboring wedges share exact inner/outer vertices => 100% flush oval rim
+    n_seg = 28
+    r_levels = [0.28, 0.54, 0.78, 1.00]
+    half_thicks = [0.0011, 0.0010, 0.0009, 0.0007]  # tapers smoothly from 2.2 mm belly to 1.4 mm outer edge
+    ring_rgbas = [
+        "0.72 0.76 0.81 1.0",  # inner curve
+        "0.82 0.86 0.90 1.0",  # mid flare
+        "0.92 0.94 0.97 1.0",  # polished outer slicing rim
+    ]
+    thetas = [2.0 * math.pi * i / n_seg for i in range(n_seg)]
+
+    # Precompute inner (concave) & outer (convex) vertices at every (ring_idx, theta_idx)
+    p_in_grid: list[list[np.ndarray]] = []
+    p_out_grid: list[list[np.ndarray]] = []
+    for r_val, ht in zip(r_levels, half_thicks):
+        row_in: list[np.ndarray] = []
+        row_out: list[np.ndarray] = []
+        for th in thetas:
+            p = dish_point(r_val, th)
+            n = dish_normal(r_val, th)
+            row_in.append(p - ht * n)
+            row_out.append(p + ht * n)
+        p_in_grid.append(row_in)
+        p_out_grid.append(row_out)
+
     tile_idx = 0
 
-    def emit_tile(pos: np.ndarray, size: tuple[float, float, float], R: np.ndarray, rgba: str) -> None:
+    def emit_convex_mesh(verts: list[np.ndarray], rgba: str) -> None:
         nonlocal tile_idx
-        q = _rotmat_to_quat(R)
+        arr = np.asarray(verts, dtype=np.float64)
+        centroid = arr.mean(axis=0)
+        rel = arr - centroid
+        mesh_name = f"spoon_mesh_{tile_idx:02d}"
+        ET.SubElement(
+            asset_el,
+            "mesh",
+            {
+                "name": mesh_name,
+                "vertex": " ".join(f"{v:.5f}" for v in rel.reshape(-1)),
+            },
+        )
         ET.SubElement(
             spoon_body,
             "geom",
             {
                 "name": f"spoon_cup_{tile_idx:02d}",
-                "type": "box",
-                "pos": _fmt(pos),
-                "quat": _fmt(q),
-                "size": _fmt(size),
+                "type": "mesh",
+                "mesh": mesh_name,
+                "pos": _fmt(centroid),
                 "rgba": rgba,
                 "friction": "0.48 0.03 0.005",
                 "solref": "0.006 1.0",
@@ -337,43 +376,31 @@ def _add_tapered_spoon_geoms(spoon_body: ET.Element) -> None:
         )
         tile_idx += 1
 
-    # Center oval depression bottom plate (r in [0, 0.30], darker steel tone so cavity depth reads clearly)
-    center_pos = np.array([0.0, y_rim + depth * 0.97, zc], dtype=np.float64)
-    emit_tile(center_pos, (0.31 * rx, hy, 0.31 * rz), np.eye(3, dtype=np.float64), "0.66 0.70 0.76 1.0")
+    # Center oval bowl disk (convex polygon prism sharing exact vertices with ring 0)
+    center_verts = list(p_in_grid[0]) + list(p_out_grid[0])
+    # Include true bottom apex so the center cavity depth is preserved cleanly
+    apex = dish_point(0.0, 0.0)
+    apex_n = dish_normal(0.0, 0.0)
+    center_verts.append(apex - half_thicks[0] * apex_n)
+    center_verts.append(apex + half_thicks[0] * apex_n)
+    emit_convex_mesh(center_verts, "0.66 0.70 0.76 1.0")
 
-    # 3 concentric rings of thin surface-tangent plates: smooth bowl depression -> razor-thin 1.6 mm outer rim
-    rings = [
-        (0.24, 0.54, 16, hy, "0.74 0.78 0.83 1.0", False),     # deep inner bowl curve
-        (0.50, 0.78, 24, 0.0010, "0.84 0.87 0.91 1.0", False), # mid flare
-        (0.74, 1.00, 32, 0.0008, "0.94 0.96 0.98 1.0", True),  # thin 1.6 mm polished outer slicing rim
-    ]
-    eps_r = 1e-4
-    eps_t = 1e-4
-    for r0, r1, n_seg, tile_hy, rgba, is_rim in rings:
-        rm = 0.5 * (r0 + r1)
-        dtheta = 2.0 * math.pi / n_seg
-        for i in range(n_seg):
-            tm = (i + 0.5) * dtheta
-            p_mid = dish_point(rm, tm)
-            p_in = dish_point(r0, tm)
-            p_out = dish_point(r1, tm)
-            p_prev = dish_point(rm, tm - 0.5 * dtheta)
-            p_next = dish_point(rm, tm + 0.5 * dtheta)
-
-            # Analytical local tangents via central differences
-            vr = dish_point(rm + eps_r, tm) - dish_point(rm - eps_r, tm)
-            vt = dish_point(rm, tm + eps_t) - dish_point(rm, tm - eps_t)
-            ex = vr / max(float(np.linalg.norm(vr)), 1e-9)
-            ez = vt - np.dot(vt, ex) * ex
-            ez /= max(float(np.linalg.norm(ez)), 1e-9)
-            ey = np.cross(ez, ex)
-            ey /= max(float(np.linalg.norm(ey)), 1e-9)
-            R = np.column_stack([ex, ey, ez])
-
-            # Slight radial overlap (~1 mm); tight circumferential trim on outer rim for clean smooth silhouette
-            half_rad = 0.5 * float(np.linalg.norm(p_out - p_in)) + 0.0008
-            half_tan = 0.5 * float(np.linalg.norm(p_next - p_prev)) + (0.0001 if is_rim else 0.0008)
-            emit_tile(p_mid, (half_rad, tile_hy, half_tan), R, rgba)
+    # 3 concentric rings of 28 flush trapezoidal wedges each
+    for k in range(len(r_levels) - 1):
+        rgba = ring_rgbas[k]
+        for j in range(n_seg):
+            jn = (j + 1) % n_seg
+            wedge_verts = [
+                p_in_grid[k][j],
+                p_in_grid[k + 1][j],
+                p_in_grid[k + 1][jn],
+                p_in_grid[k][jn],
+                p_out_grid[k][j],
+                p_out_grid[k + 1][j],
+                p_out_grid[k + 1][jn],
+                p_out_grid[k][jn],
+            ]
+            emit_convex_mesh(wedge_verts, rgba)
 
     # Spoon tip site at leading front edge (-Z)
     ET.SubElement(
@@ -399,7 +426,7 @@ def _add_tapered_spoon_geoms(spoon_body: ET.Element) -> None:
     )
 
 
-def _add_differential_wrist_and_spoon(worldbody: ET.Element, cfg: TierAConfig) -> None:
+def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Element, cfg: TierAConfig) -> None:
     """Add `arm_target` mocap marker + floating 2-DOF bevel differential wrist + tapered spoon."""
     wx, wy, wz = cfg.init_wrist_pos
 
@@ -618,7 +645,7 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, cfg: TierAConfig) -
         "inertial",
         {"pos": "0 0 -0.115", "mass": "0.085", "diaginertia": "0.00030 0.00030 0.00004"},
     )
-    _add_tapered_spoon_geoms(spoon)
+    _add_tapered_spoon_geoms(spoon, asset_el)
 
 
 def _add_food_particles(worldbody: ET.Element, preset: FoodPreset, n_particles: int, seed: int) -> None:
@@ -793,7 +820,7 @@ def build_tier_a_xml(cfg: TierAConfig | None = None) -> str:
 
     _add_hotel_pan(worldbody)
     _add_serving_bowl(worldbody)
-    _add_differential_wrist_and_spoon(worldbody, cfg)
+    _add_differential_wrist_and_spoon(worldbody, asset, cfg)
     _add_food_particles(worldbody, preset, cfg.n_particles, cfg.seed)
 
     # Compliant 6-DOF mocap-to-wrist_base weld

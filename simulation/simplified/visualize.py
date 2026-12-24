@@ -47,7 +47,7 @@ def render_component_sheet(
         ("cam_iso", "1. Overview (Isometric) — Full Workspace & Settled Food"),
         ("cam_side", "2. Side Profile (+X → -X) — Pan, Bowl & Vertical Stack-Up"),
         ("cam_wrist", "3. Close-Up: Mocap Weld & 2-DOF Bevel Differential Wrist"),
-        ("cam_spoon", "4. Close-Up: Concave Spoon Depression (15 mm) & 1.6 mm Rim"),
+        ("cam_spoon", "4. Close-Up: Smooth Concave Dish (15 mm) & 1.4 mm Rim"),
     ]
 
     vopt = mujoco.MjvOption()
@@ -101,7 +101,7 @@ def render_component_sheet(
         ((240, 122, 31), "Pitch_YZ Carrier (+X Hinge)"),
         ((51, 189, 87), "Twist_Z Output Rotor (+Z Hinge)"),
         ((235, 41, 41), "6-Axis F/T Sensor (Spoon Neck)"),
-        ((232, 237, 244), "Stainless Spoon (15 mm Dish, 1.6 mm Rim)"),
+        ((232, 237, 244), "Stainless Spoon (15 mm, 1.4 mm Rim)"),
         ((184, 191, 201), "GN 1/6 Pan & Ø150 Ceramic Bowl"),
     ]
     cols = 4

@@ -647,50 +647,20 @@ def _add_table_bowl_geoms(
         )
 
 
-def _rotmat_to_quat(R: np.ndarray) -> tuple[float, float, float, float]:
-    """Convert a 3x3 right-handed rotation matrix into a unit quaternion (w, x, y, z)."""
-    tr = float(R[0, 0] + R[1, 1] + R[2, 2])
-    if tr > 0.0:
-        s = 2.0 * math.sqrt(tr + 1.0)
-        w = 0.25 * s
-        x = (float(R[2, 1]) - float(R[1, 2])) / s
-        y = (float(R[0, 2]) - float(R[2, 0])) / s
-        z = (float(R[1, 0]) - float(R[0, 1])) / s
-    elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
-        s = 2.0 * math.sqrt(1.0 + float(R[0, 0]) - float(R[1, 1]) - float(R[2, 2]))
-        w = (float(R[2, 1]) - float(R[1, 2])) / s
-        x = 0.25 * s
-        y = (float(R[0, 1]) + float(R[1, 0])) / s
-        z = (float(R[0, 2]) + float(R[2, 0])) / s
-    elif R[1, 1] > R[2, 2]:
-        s = 2.0 * math.sqrt(1.0 + float(R[1, 1]) - float(R[0, 0]) - float(R[2, 2]))
-        w = (float(R[0, 2]) - float(R[2, 0])) / s
-        x = (float(R[0, 1]) + float(R[1, 0])) / s
-        y = 0.25 * s
-        z = (float(R[1, 2]) + float(R[2, 1])) / s
-    else:
-        s = 2.0 * math.sqrt(1.0 + float(R[2, 2]) - float(R[0, 0]) - float(R[1, 1]))
-        w = (float(R[1, 0]) - float(R[0, 1])) / s
-        x = (float(R[0, 2]) + float(R[2, 0])) / s
-        y = (float(R[1, 2]) + float(R[2, 1])) / s
-        z = 0.25 * s
-    norm = math.sqrt(w * w + x * x + y * y + z * z)
-    return (w / norm, x / norm, y / norm, z / norm)
-
-
 def _add_serving_spoon_geoms(
     parent_el: ET.Element,
+    asset_el: ET.Element,
     handle_feat: dict[str, Any] | None,
     bowl_spec: dict[str, float] | None,
     params_si: dict[str, float],
     link_origin: np.ndarray,
     rgba: tuple[float, float, float, float],
 ) -> None:
-    """Emit collision handle (`spoon_handle_col`) and smooth concave dish (`spoon_cup_*`) geoms.
+    """Emit collision handle (`spoon_handle_col`) and smooth concave dish (`spoon_cup_*`) meshes.
 
-    Models a stamped stainless-steel serving spoon with a smooth concave depression and
-    thin (~1.6 mm) flared edges all 360° around (no vertical side walls), enabling low-force
-    slicing from both the front (-Y) and either side (±X).
+    Models a stamped stainless-steel serving spoon using vertex-sharing inline `<mesh>`
+    convex wedges with a smooth concave depression and thin (~1.4 mm) flared edges all 360°
+    around (zero vertical walls, zero jagged box corners).
     """
     if handle_feat is not None:
         hmin, hmax = _extract_feature_box_bounds_m(handle_feat, params_si)
@@ -727,10 +697,9 @@ def _add_serving_spoon_geoms(
 
     rx = float(r_out)
     ry = 0.5 * abs(y2_w - y1_w) + float(r_out)
-    body_hz = 0.0011  # 2.2 mm thin stainless-steel body
-    rim_hz = 0.0008   # 1.6 mm thin flared slicing rim all 360° around
-    z_rim_mid = (z_rim_top - oz) - rim_hz
-    z_center_mid = (z_bot - oz) + body_hz
+    half_thicks = [0.0011, 0.0010, 0.0009, 0.0007]  # tapers smoothly from 2.2 mm belly to 1.4 mm rim
+    z_rim_mid = (z_rim_top - oz) - half_thicks[-1]
+    z_center_mid = (z_bot - oz) + half_thicks[0]
     depth = max(z_rim_mid - z_center_mid, 0.010)
 
     def dish_point(r: float, theta: float) -> np.ndarray:
@@ -738,16 +707,26 @@ def _add_serving_spoon_geoms(
         taper = 1.0 - 0.12 * math.sin(theta)
         px = cx + r * rx * taper * math.cos(theta)
         py = cy + r * ry * math.sin(theta)
-        # Smooth stamped-spoon concavity: clear bowl depression in center, flaring smoothly to thin edge
         rc = max(0.0, min(1.0, r))
         prof = 0.55 * (1.0 - rc * rc) + 0.45 * 0.5 * (1.0 + math.cos(math.pi * rc))
         pz = z_rim_mid - depth * prof
         return np.array([px, py, pz], dtype=np.float64)
 
-    # Tiles: (pos, size, quat_or_None, visual_rgba)
-    cup_tiles: list[
-        tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float, float] | None, str]
-    ] = []
+    def dish_normal(r: float, theta: float) -> np.ndarray:
+        """Unit surface normal pointing toward +Z (upward / concave interior)."""
+        if r < 1e-4:
+            return np.array([0.0, 0.0, 1.0], dtype=np.float64)
+        eps = 1e-4
+        vr = dish_point(min(1.0, r + eps), theta) - dish_point(max(0.0, r - eps), theta)
+        vt = dish_point(r, theta + eps) - dish_point(r, theta - eps)
+        n = np.cross(vr, vt)
+        norm = float(np.linalg.norm(n))
+        if norm < 1e-12:
+            return np.array([0.0, 0.0, 1.0], dtype=np.float64)
+        n /= norm
+        if n[2] < 0.0:
+            n = -n
+        return n
 
     base_r, base_g, base_b, base_a = rgba
 
@@ -759,69 +738,53 @@ def _add_serving_spoon_geoms(
             f"{base_a:.3f}"
         )
 
-    # 1. Center oval depression floor plate (r in [0, 0.31])
-    cup_tiles.append(
-        (
-            (cx, cy, z_rim_mid - depth * 0.97),
-            (0.31 * rx, 0.31 * ry, body_hz),
-            None,
-            shaded_rgba(0.80),
+    n_seg = 28
+    r_levels = [0.28, 0.54, 0.78, 1.00]
+    ring_rgbas = [shaded_rgba(0.88), shaded_rgba(0.95), shaded_rgba(1.04)]
+    thetas = [2.0 * math.pi * i / n_seg for i in range(n_seg)]
+
+    # Precompute shared top (concave) & bottom (convex) vertices at every (ring, theta)
+    p_top_grid: list[list[np.ndarray]] = []
+    p_bot_grid: list[list[np.ndarray]] = []
+    for r_val, ht in zip(r_levels, half_thicks):
+        row_top: list[np.ndarray] = []
+        row_bot: list[np.ndarray] = []
+        for th in thetas:
+            p = dish_point(r_val, th)
+            n = dish_normal(r_val, th)
+            row_top.append(p + ht * n)
+            row_bot.append(p - ht * n)
+        p_top_grid.append(row_top)
+        p_bot_grid.append(row_bot)
+
+    tile_idx = 0
+
+    def emit_convex_wedge(verts: list[np.ndarray], tile_rgba: str) -> None:
+        nonlocal tile_idx
+        arr = np.asarray(verts, dtype=np.float64)
+        centroid = arr.mean(axis=0)
+        rel = arr - centroid
+        mesh_name = f"spoon_cup_mesh_{tile_idx:02d}"
+        ET.SubElement(
+            asset_el,
+            "mesh",
+            {
+                "name": mesh_name,
+                "vertex": " ".join(f"{v:.5f}" for v in rel.reshape(-1)),
+            },
         )
-    )
-
-    # 2. Three concentric rings of thin surface-tangent plates (zero vertical side walls)
-    rings = [
-        (0.24, 0.54, 16, body_hz, shaded_rgba(0.88), False),
-        (0.50, 0.78, 24, 0.0010, shaded_rgba(0.95), False),
-        (0.74, 1.00, 32, rim_hz, shaded_rgba(1.04), True),
-    ]
-    eps_r = 1e-4
-    eps_t = 1e-4
-    for r0, r1, n_seg, tile_hz, tile_rgba, is_rim in rings:
-        rm = 0.5 * (r0 + r1)
-        dtheta = 2.0 * math.pi / n_seg
-        for i in range(n_seg):
-            tm = (i + 0.5) * dtheta
-            p_mid = dish_point(rm, tm)
-            p_in = dish_point(r0, tm)
-            p_out = dish_point(r1, tm)
-            p_prev = dish_point(rm, tm - 0.5 * dtheta)
-            p_next = dish_point(rm, tm + 0.5 * dtheta)
-
-            vr = dish_point(rm + eps_r, tm) - dish_point(rm - eps_r, tm)
-            vt = dish_point(rm, tm + eps_t) - dish_point(rm, tm - eps_t)
-            ex = _normalize(vr)
-            ey = _normalize(vt - np.dot(vt, ex) * ex)
-            ez = _normalize(np.cross(ex, ey))
-            R = np.column_stack([ex, ey, ez])
-
-            half_rad = 0.5 * float(np.linalg.norm(p_out - p_in)) + 0.0008
-            half_tan = 0.5 * float(np.linalg.norm(p_next - p_prev)) + (0.0001 if is_rim else 0.0008)
-            cup_tiles.append(
-                (
-                    (float(p_mid[0]), float(p_mid[1]), float(p_mid[2])),
-                    (half_rad, half_tan, tile_hz),
-                    _rotmat_to_quat(R),
-                    tile_rgba,
-                )
-            )
-
-    for idx, (pos, size, quat, tile_rgba) in enumerate(cup_tiles):
         base_attrs: dict[str, str] = {
-            "type": "box",
-            "pos": _format_vec(pos),
-            "size": _format_vec(size),
+            "type": "mesh",
+            "mesh": mesh_name,
+            "pos": _format_vec(centroid),
         }
-        if quat is not None:
-            base_attrs["quat"] = f"{quat[0]:.5f} {quat[1]:.5f} {quat[2]:.5f} {quat[3]:.5f}"
-
         # Visual copy
         ET.SubElement(
             parent_el,
             "geom",
             {
                 **base_attrs,
-                "name": f"vis_spoon_cup_{idx:02d}",
+                "name": f"vis_spoon_cup_{tile_idx:02d}",
                 "rgba": tile_rgba,
                 "group": "0",
                 "contype": "0",
@@ -834,7 +797,7 @@ def _add_serving_spoon_geoms(
             "geom",
             {
                 **base_attrs,
-                "name": f"spoon_cup_{idx:02d}",
+                "name": f"spoon_cup_{tile_idx:02d}",
                 "group": "3",
                 "contype": "1",
                 "conaffinity": "1",
@@ -843,6 +806,32 @@ def _add_serving_spoon_geoms(
                 "solimp": "0.9 0.95 0.001",
             },
         )
+        tile_idx += 1
+
+    # 1. Center oval bowl disk sharing exact vertices with ring 0
+    center_verts = list(p_top_grid[0]) + list(p_bot_grid[0])
+    apex = dish_point(0.0, 0.0)
+    apex_n = dish_normal(0.0, 0.0)
+    center_verts.append(apex + half_thicks[0] * apex_n)
+    center_verts.append(apex - half_thicks[0] * apex_n)
+    emit_convex_wedge(center_verts, shaded_rgba(0.80))
+
+    # 2. Three concentric rings of 28 flush trapezoidal wedges (zero jagged corners)
+    for k in range(len(r_levels) - 1):
+        tile_rgba = ring_rgbas[k]
+        for j in range(n_seg):
+            jn = (j + 1) % n_seg
+            wedge_verts = [
+                p_top_grid[k][j],
+                p_top_grid[k + 1][j],
+                p_top_grid[k + 1][jn],
+                p_top_grid[k][jn],
+                p_bot_grid[k][j],
+                p_bot_grid[k + 1][j],
+                p_bot_grid[k + 1][jn],
+                p_bot_grid[k][jn],
+            ]
+            emit_convex_wedge(wedge_verts, tile_rgba)
 
 
 def build_mjcf(mitcad_path: Path, out_xml: Path) -> Path:
@@ -1063,6 +1052,7 @@ def build_mjcf(mitcad_path: Path, out_xml: Path) -> Path:
         if comp_name == "Spoon_Assembly":
             _add_serving_spoon_geoms(
                 body_el,
+                asset,
                 features_by_name.get("Serving_Spoon"),
                 spoon_bowl_spec,
                 params_si,
