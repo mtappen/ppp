@@ -248,3 +248,12 @@ __marimo__/
 simulation/data/
 simulation/runs/
 simulation/assets/
+
+# Exported 3D print meshes & slicer artifacts (regenerate from .mitcad CAD files)
+*.stl
+*.STL
+*.3mf
+*.3MF
+*.gcode
+*.bgcode
+
