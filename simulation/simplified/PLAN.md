@@ -16,7 +16,7 @@ Isolate **minimal-force food scooping** (entry angle, front vs. side slicing, fl
 ### Architecture
 - **Floating arm stand-in (`mocap` + `weld`):** An invisible `arm_target` mocap body coupled to `wrist_base` via a tunable soft 6-DOF spring-damper (`<weld solref="..."/>`), giving smooth compliant X/Y/Z positioning with zero IK.
 - **2-DOF Bevel Differential Wrist:** `wrist_pitch` (`Pitch_YZ`, `+X` hinge, `±105°`) and `wrist_roll` (`Twist_Z`, `+Z` hinge, continuous) coupled via MuJoCo's native `<tendon><fixed>` differential (`diff_L = pitch + roll`, `diff_R = pitch - roll`) and actuated by `motor_L` and `motor_R` with realistic torque caps (`forcerange`), producing the true diamond-shaped differential torque envelope ($|\tau_{\text{pitch}}| + |\tau_{\text{roll}}| \le 2\tau_{\max}$).
-- **Stainless-Steel Serving Spoon:** Smooth 15 mm concave oval-teardrop depression (`66 × 90 mm`) with a gooseneck handle and thin `1.6 mm` flared edges all 360° around (no vertical side walls), supporting both front (`-Y`) and side (`±X`) slicing.
+- **Stainless-Steel Serving Spoon:** Smooth 15 mm concave oval-teardrop depression (`66 × 90 mm`) built from vertex-sharing inline convex `<mesh>` wedges with a gooseneck handle and thin `1.4 mm` flared edges all 360° around (zero vertical walls, zero jagged corners), supporting both front (`-Y`) and side (`±X`) slicing.
 - **Workspace & Cohesive Food:** GN 1/6 hotel pan (`176 × 162 × 75 mm`), Ø150 mm serving bowl, and cohesive granular food via `scoop_sim.cohesion.CohesiveDEMKernel` and `simulation/configs/food_presets.yaml` (`dry_beans`, `cooked_black_beans`, `sticky_black_beans`, `cooked_jasmine_rice`).
 - **Direct Force/Torque Sensing:**
   - 6-axis `<force>` + `<torque>` sensor (`spoon_ft_site`) at the spoon neck.
@@ -32,7 +32,7 @@ Isolate **minimal-force food scooping** (entry angle, front vs. side slicing, fl
 
 ### Step 2 — Minimal Tier A Scene & Component Visualization (`Done`)
 - [x] Implement [scene.py](scene.py) (`TierAConfig`, `TierAEnv`, `build_tier_a_xml`) and [visualize.py](visualize.py).
-- [x] Model thin-edged concave stainless serving spoon (`15 mm` depression, `1.6 mm` flared rim all 360° around) and also backport the spoon geometry to `simulation/tools/mit_cad_to_mjcf.py`.
+- [x] Model thin-edged smooth concave stainless serving spoon (`15 mm` depression, flush convex `<mesh>` wedges tapering to `1.4 mm` rim all 360° around) and backport the spoon geometry to `simulation/tools/mit_cad_to_mjcf.py`.
 - [x] Verify physics settling, differential hold torques, neck F/T readout, and multi-angle 4-panel component visualization (`simulation/runs/tier_a_components.png`).
 
 ### Step 3 — Baseline Scoop → Lift → Pour & Force Telemetry (`Next`)
