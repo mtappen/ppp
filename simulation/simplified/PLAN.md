@@ -1,0 +1,79 @@
+# Simplified Scooping & Grasping Simulation Plan (Tier A → B → C)
+
+## Purpose
+Learn two core manipulation capabilities for **Pedro One** cleanly and quickly in MuJoCo, without fighting 6-DOF arm IK coupling or heavy agentic evaluation infrastructure up front:
+1. **Scooping food with minimal force** (Tier A — this folder)
+2. **Grabbing and holding a spoon securely** under realistic scooping loads (Tier B)
+3. **Integrating onto the full 6-DOF `pedro_one` gantry-arm** (Tier C)
+
+---
+
+## Tier A: Floating Differential-Wrist Scooping Sandbox (`simulation/simplified/`)
+
+### Goal
+Isolate **minimal-force food scooping** (entry angle, front vs. side slicing, floor clearance, compliance, pouring) and measure the **peak force/torque wrench `(F_max, τ_max)`** at the spoon neck — completely decoupled from 6-DOF arm IK bugs, handle collisions, and gripper slip.
+
+### Architecture
+- **Floating arm stand-in (`mocap` + `weld`):** An invisible `arm_target` mocap body coupled to `wrist_base` via a tunable soft 6-DOF spring-damper (`<weld solref="..."/>`), giving smooth compliant X/Y/Z positioning with zero IK.
+- **2-DOF Bevel Differential Wrist:** `wrist_pitch` (`Pitch_YZ`, `+X` hinge, `±105°`) and `wrist_roll` (`Twist_Z`, `+Z` hinge, continuous) coupled via MuJoCo's native `<tendon><fixed>` differential (`diff_L = pitch + roll`, `diff_R = pitch - roll`) and actuated by `motor_L` and `motor_R` with realistic torque caps (`forcerange`), producing the true diamond-shaped differential torque envelope ($|\tau_{\text{pitch}}| + |\tau_{\text{roll}}| \le 2\tau_{\max}$).
+- **Stainless-Steel Serving Spoon:** Smooth 15 mm concave oval-teardrop depression (`66 × 90 mm`) with a gooseneck handle and thin `1.6 mm` flared edges all 360° around (no vertical side walls), supporting both front (`-Y`) and side (`±X`) slicing.
+- **Workspace & Cohesive Food:** GN 1/6 hotel pan (`176 × 162 × 75 mm`), Ø150 mm serving bowl, and cohesive granular food via `scoop_sim.cohesion.CohesiveDEMKernel` and `simulation/configs/food_presets.yaml` (`dry_beans`, `cooked_black_beans`, `sticky_black_beans`, `cooked_jasmine_rice`).
+- **Direct Force/Torque Sensing:**
+  - 6-axis `<force>` + `<torque>` sensor (`spoon_ft_site`) at the spoon neck.
+  - Separated per-step logging of `spoon ↔ food` force, `spoon ↔ pan` contact force, and `motor_L`/`motor_R` torques.
+
+---
+
+## Execution Steps & Status
+
+### Step 1 — Local Mac Setup (`Done`)
+- [x] Sync Python 3.13 virtual environment in `simulation/.venv` (`mujoco 4.1.0`, `numpy`, `scipy`, `pyyaml`, `pillow`, `imageio-ffmpeg`, `mjpython`).
+- [x] Verify macOS headless rendering (`cgl`) and interactive viewing (`mjpython` / `mujoco-studio --gfx web`).
+
+### Step 2 — Minimal Tier A Scene & Component Visualization (`Done`)
+- [x] Implement [scene.py](scene.py) (`TierAConfig`, `TierAEnv`, `build_tier_a_xml`) and [visualize.py](visualize.py).
+- [x] Model thin-edged concave stainless serving spoon (`15 mm` depression, `1.6 mm` flared rim all 360° around) and also backport the spoon geometry to `simulation/tools/mit_cad_to_mjcf.py`.
+- [x] Verify physics settling, differential hold torques, neck F/T readout, and multi-angle 4-panel component visualization (`simulation/runs/tier_a_components.png`).
+
+### Step 3 — Baseline Scoop → Lift → Pour & Force Telemetry (`Next`)
+- [ ] Implement a clean baseline trajectory runner (`simulation/simplified/baseline_scoop.py`) comparing:
+  - **Front scoop (`-Y`)** — pitch down, slice forward, curl up, lift, carry to bowl, axial `Twist_Z` pour.
+  - **Side scoop (`±X`)** — slight `Twist_Z` roll, lateral sweep under food bed, level, lift, pour.
+- [ ] Log full per-step time series & summary metrics:
+  - `in_bowl_g`, `on_spoon_g`, `spilled_g`
+  - Peak & RMS wrist neck force (`N`) and torque (`N·m`)
+  - Separated peak `spoon ↔ food` vs. `spoon ↔ pan` normal forces
+  - Peak `motor_L` / `motor_R` torque and `%` of torque ceiling
+- [ ] Support live replay in `mjpython` and headless MP4 / contact-sheet export.
+
+### Step 4 — Learn & Optimize Minimal-Force Scooping (`Pending`)
+- [ ] **Stiff vs. compliant comparison:** Sweep weld/wrist stiffness (`solref`, `motor_kp`) and add a 50–500 Hz force-feedback / admittance inner loop (e.g., yield upward in `Z` or ease pitch when neck force exceeds a target ceiling).
+- [ ] **Trajectory & policy optimization:** Sweep/optimize entry angle, slicing depth, sweep speed, and curl profile for **high bowl delivery at minimal peak force/torque** across food presets (`dry_beans` → `cooked_black_beans` → `sticky_black_beans` → `cooked_jasmine_rice`).
+- [ ] **Record Tier B/C handoff specs:** Capture the winning low-force trajectories and measured peak scooping wrench `(F_max, τ_max)`.
+
+---
+
+## Upcoming Tiers (After Tier A)
+
+- **Tier B — Floating Parallel-Jaw Spoon-Grasping Sandbox:** Actuated parallel jaws on a floating carrier + `<freejoint/>` spoon on a rest (zero food particles, 500+ FPS). Tune grasp approach, pad friction (`condim="4"/"6"`), clamping force, and jaw geometry (flat pads vs. V-groove/form-closure), and verify the grasp holds under Tier A's measured peak scooping wrench `(F_max, τ_max)`.
+- **Tier C — Full 6-DOF `pedro_one` Arm Integration:** Re-attach the full gantry + shoulder + differential wrist with realistic hardware torque limits (`forcerange`) and verify collision-free execution of the verified Tier A & Tier B maneuvers.
+
+---
+
+## Quick Commands (from repo root)
+
+```bash
+# Render 4-panel component inspection PNG + save MJCF XML
+PYTHONPATH=simulation simulation/.venv/bin/python -m simplified.visualize \
+  --out simulation/runs/tier_a_components.png \
+  --save-xml simulation/runs/tier_a_scene.xml
+
+# Open interactive 3D viewer (macOS)
+PYTHONPATH=simulation simulation/.venv/bin/mjpython -m simplified.visualize --viewer
+
+# Uncluttered robot-only inspection (0 beans, great with Left Panel -> Rendering -> Label -> Body)
+PYTHONPATH=simulation simulation/.venv/bin/mjpython -m simplified.visualize --viewer --n-particles 0
+
+# Open saved XML in MuJoCo Studio Web Viewer (browser)
+simulation/.venv/bin/mujoco-studio --gfx web --private simulation/runs/tier_a_scene.xml
+```
