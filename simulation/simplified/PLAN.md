@@ -35,21 +35,21 @@ Isolate **minimal-force food scooping** (entry angle, front vs. side slicing, fl
 - [x] Model thin-edged smooth concave stainless serving spoon (`15 mm` depression, flush convex `<mesh>` wedges tapering to `1.4 mm` rim all 360° around) and backport the spoon geometry to `simulation/tools/mit_cad_to_mjcf.py`.
 - [x] Verify physics settling, differential hold torques, neck F/T readout, and multi-angle 4-panel component visualization (`simulation/runs/tier_a_components.png`).
 
-### Step 3 — Food-Free 6-DOF Spoon-in-Pan Movement Manifold & Explorer (`Next`)
-- [ ] **Isolate intrinsic spoon-in-pan geometry (`n_particles = 0`, full 6-DOF `SE(3)`):**
+### Step 3 — Food-Free 6-DOF Spoon-in-Pan Movement Manifold & Explorer (`Done`)
+- [x] **Isolate intrinsic spoon-in-pan geometry (`n_particles = 0`, full 6-DOF `SE(3)`):**
   - Keep wrist-housing collisions disabled (robot-specific collisions and arm IK constraints are layered in later) and run without food particles for high-throughput kinematic collision checks in MuJoCo.
   - Sample diverse valid starting poses inside the GN 1/6 hotel pan (floor, walls, corners, varied `(x, y, z, roll, pitch, yaw)`).
-- [ ] **Reversible inside-out tree search (`simulation/simplified/manifold_search.py`):**
+- [x] **Reversible inside-out tree search (`simulation/simplified/manifold_search.py`):**
   - Run 6-DOF sampling-based tree search (e.g., RRT-Connect / bidirectional tree) from each interior pose to clear free space above the pan; without food, every valid exit path reverses directly into a valid entry path.
   - **Allow floor/wall sliding & unconstrained orientation:** Accept grazing/sliding contact with the pan floor and inner walls up to a tight penetration tolerance (`<= 0.5 mm`, with dense edge interpolation to prevent tunneling through `4 mm` walls), while keeping orientation unconstrained during search.
   - Passively log per-waypoint attributes (contact mode: free / floor-slide / wall-slide, minimum clearance, spoon cup-up tilt) and optionally run a fast dynamic replay pass for pan contact force sanity checks.
-- [ ] **Cluster & save the movement manifold:**
+- [x] **Cluster & save the movement manifold:**
   - Group successful trajectories into families of similar maneuvers (e.g., floor-slide lifts, wall/corner twist-outs, front/side extractions) and persist the dataset (`simulation/runs/spoon_manifold.*`) for downstream food-loaded scooping in Step 4.
-- [ ] **Browser manifold explorer with one-click MuJoCo launch (`simulation/simplified/explore_manifold.py` & `replay_manifold.py`):**
+- [x] **Browser manifold explorer with one-click MuJoCo launch (`simulation/simplified/explore_manifold.py` & `replay_manifold.py`):**
   - Serve a lightweight local Python web explorer (`http.server`) displaying 3D bundles of clustered trajectories inside the hotel pan with cluster/contact/tilt/region filters and a time scrubber.
   - Provide **"Open in MuJoCo"** buttons on every cluster and trajectory that spawn native `mjpython` showing the cluster's 3D trajectory ribbons (`viewer.user_scn`) overlaid on the hotel pan with live spoon replay.
 
-### Step 4 — Learn & Optimize Minimal-Force Scooping (`Pending`)
+### Step 4 — Learn & Optimize Minimal-Force Scooping (`Next`)
 - [ ] **Stiff vs. compliant comparison:** Sweep weld/wrist stiffness (`solref`, `motor_kp`) and add a 50–500 Hz force-feedback / admittance inner loop (e.g., yield upward in `Z` or ease pitch when neck force exceeds a target ceiling).
 - [ ] **Trajectory & policy optimization:** Sweep/optimize entry angle, slicing depth, sweep speed, and curl profile for **high bowl delivery at minimal peak force/torque** across food presets (`dry_beans` → `cooked_black_beans` → `sticky_black_beans` → `cooked_jasmine_rice`).
 - [ ] **Record Tier B/C handoff specs:** Capture the winning low-force trajectories and measured peak scooping wrench `(F_max, τ_max)`.
@@ -79,4 +79,16 @@ PYTHONPATH=simulation simulation/.venv/bin/mjpython -m simplified.visualize --vi
 
 # Open saved XML in MuJoCo Studio Web Viewer (browser)
 simulation/.venv/bin/mujoco-studio --gfx web --private simulation/runs/tier_a_scene.xml
+
+# Build & cluster a 6-DOF food-free spoon-in-pan movement manifold
+PYTHONPATH=simulation simulation/.venv/bin/python -m simplified.manifold_search \
+  --n-starts 80 --n-clusters 8 --verify-dynamics --out simulation/runs/spoon_manifold
+
+# Launch local browser manifold explorer (with one-click "Open in MuJoCo" buttons)
+PYTHONPATH=simulation simulation/.venv/bin/python -m simplified.explore_manifold \
+  --manifold simulation/runs/spoon_manifold --port 8765
+
+# Directly replay a trajectory cluster in native 3D MuJoCo (add --reverse for entry move)
+PYTHONPATH=simulation simulation/.venv/bin/mjpython -m simplified.replay_manifold \
+  --manifold simulation/runs/spoon_manifold --cluster 0
 ```
