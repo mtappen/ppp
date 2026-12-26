@@ -32,6 +32,7 @@ Isolate **minimal-force food scooping** (entry angle, front vs. side slicing, fl
 
 ### Step 2 — Minimal Tier A Scene & Component Visualization (`Done`)
 - [x] Implement [scene.py](scene.py) (`TierAConfig`, `TierAEnv`, `build_tier_a_xml`) and [visualize.py](visualize.py).
+- [x] Align wrist kinematics with `cad/pedro_one/studies/Gantry_Scoop_Motion_Study.json`: upper `arm_twist` (`+Z`, higher reflected inertia) above the differential housing, 2-DOF bevel differential (`wrist_pitch` `+X` & `wrist_yaw` `+Z`), and downward (`-Z`) claw gripping the spoon handle horizontally along `-Y` (perpendicular to the output shaft).
 - [x] Model thin-edged smooth concave stainless serving spoon (`15 mm` depression, flush convex `<mesh>` wedges tapering to `1.4 mm` rim all 360° around) and backport the spoon geometry to `simulation/tools/mit_cad_to_mjcf.py`.
 - [x] Verify physics settling, differential hold torques, neck F/T readout, and multi-angle 4-panel component visualization (`simulation/runs/tier_a_components.png`).
 
@@ -50,9 +51,14 @@ Isolate **minimal-force food scooping** (entry angle, front vs. side slicing, fl
   - Provide **"Open in MuJoCo"** buttons on every cluster and trajectory that spawn native `mjpython` showing the cluster's 3D trajectory ribbons (`viewer.user_scn`) overlaid on the hotel pan with live spoon replay.
 
 ### Step 4 — Learn & Optimize Minimal-Force Scooping (`Next`)
-- [ ] **Stiff vs. compliant comparison:** Sweep weld/wrist stiffness (`solref`, `motor_kp`) and add a 50–500 Hz force-feedback / admittance inner loop (e.g., yield upward in `Z` or ease pitch when neck force exceeds a target ceiling).
-- [ ] **Trajectory & policy optimization:** Sweep/optimize entry angle, slicing depth, sweep speed, and curl profile for **high bowl delivery at minimal peak force/torque** across food presets (`dry_beans` → `cooked_black_beans` → `sticky_black_beans` → `cooked_jasmine_rice`).
-- [ ] **Record Tier B/C handoff specs:** Capture the winning low-force trajectories and measured peak scooping wrench `(F_max, τ_max)`.
+- [ ] **Proprioceptive differential edge sensing (`wrist_pitch` + `wrist_yaw`):**
+  - Because the proximal arm/gantry has high reflected inertia, sense pan/food contact strictly through the two low-inertia differential axes (`motor_L`, `motor_R` → `diff_pitch_torque_nm`, `diff_yaw_torque_nm`) rather than arm joint torques or full 6-axis force/moment decoupling.
+  - Use `diff_pitch_torque_nm` (full spoon-length lever arm) to detect pan floor / vertical digging resistance and `diff_yaw_torque_nm` (full spoon-length lever arm, eliminating the lateral blind spot of a collinear twist mount) to detect side-wall / lateral sweeping contact.
+  - Keep a non-zero pitch or yaw incidence angle (`15°–30°`) during approach/scoop to avoid the remaining dead-on axial (`-Y`) blind spot.
+  - Use the simulated 6-axis `spoon_ft_site` sensor as ground truth only to calibrate and validate differential torque edge-detection thresholds.
+- [ ] **Stiff vs. compliant comparison & admittance loop:** Sweep weld/wrist stiffness (`solref`, `motor_kp`) and add a 50–500 Hz differential-torque admittance inner loop (yield upward in `Z` / ease pitch when `diff_pitch_torque_nm` exceeds threshold; yield laterally / ease yaw when `diff_yaw_torque_nm` exceeds threshold).
+- [ ] **Trajectory & policy optimization:** Sweep/optimize entry angle, slicing depth, sweep speed, curl profile, and `arm_twist` + `wrist_pitch` pour/dump motion for **high bowl delivery at minimal peak force/torque** across food presets (`dry_beans` → `cooked_black_beans` → `sticky_black_beans` → `cooked_jasmine_rice`).
+- [ ] **Record Tier B/C handoff specs:** Capture the winning low-force trajectories, differential torque edge-detection thresholds, and ground-truth peak scooping wrench `(F_max, τ_max)`.
 
 ---
 
