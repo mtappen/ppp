@@ -1,21 +1,24 @@
-"""Minimal MuJoCo scene & environment for Tier A: floating 2-DOF differential wrist + tapered spoon.
+"""Minimal MuJoCo scene & environment for Tier A: floating arm-twist + 2-DOF pitch/yaw differential wrist.
 
-Architecture:
-  - `arm_target` (mocap body): invisible target frame standing in for the gantry + shoulder.
-  - `wrist_base` (<freejoint/>, welded to `arm_target` via compliant <weld>):
+Architecture (matching `cad/pedro_one/studies/Gantry_Scoop_Motion_Study.json`):
+  - `arm_target` (mocap body): target frame standing in for the gantry + shoulder XYZ.
+  - `arm_mount` (<freejoint/>, welded to `arm_target` via compliant <weld>): upper arm tube collar.
+  - `wrist_base` (`arm_twist` hinge around +Z, ±180°, above the differential):
     Pedro One differential wrist housing (`UTopPlate` + yoke + dual NEMA 17 / SERVO42C).
-  - `wrist_pitch_link` (`Pitch_YZ` hinge around +X, ±105°): differential bevel carrier.
-  - `wrist_roll_link` (`Twist_Z` hinge around +Z, continuous): differential output rotor (`Output_Base`).
-  - `spoon` (child body of `wrist_roll_link`): 6-axis F/T sensor at neck + tapered concave spoon.
-  - True bevel differential actuation via `<tendon><fixed>` (`diff_L = pitch + roll`,
-    `diff_R = pitch - roll`) driven by `motor_L` and `motor_R`.
+  - `wrist_pitch_link` (`wrist_pitch` hinge around +X, ±105°): differential bevel carrier (spoon pitch).
+  - `wrist_yaw_link` (`wrist_yaw` hinge around +Z, continuous): differential bevel output shaft + claw
+    extending straight down (`-Z`) from the output plate (`Output_Base`) to grip the spoon handle.
+  - `spoon` (child body of `wrist_yaw_link`, mounted horizontally along `-Y`, perpendicular to the `+Z`
+    output shaft): 6-axis F/T sensor at neck + smooth thin-edged concave stainless serving spoon.
+  - True bevel differential actuation via `<tendon><fixed>` (`diff_L = pitch + yaw`,
+    `diff_R = pitch - yaw`) driven by `motor_L` and `motor_R`.
   - GN 1/6 hotel pan, Ø150 mm serving bowl, and cohesive granular food via `scoop_sim.cohesion`.
 
 Coordinate convention (table top at z = 0):
-  +X : right (Pitch_YZ axis)
-  -Y : forward toward hotel pan (spoon cup faces -Y when Pitch_YZ = -90°)
+  +X : right (`wrist_pitch` axis)
+  -Y : forward toward hotel pan (spoon handle points horizontally along `-Y` at home pose)
   +Y : rear toward serving bowl
-  +Z : up
+  +Z : up (`arm_twist` and `wrist_yaw` axes; spoon concave dish opens straight up `+Z` at home pose)
 """
 
 from __future__ import annotations
@@ -72,18 +75,25 @@ class TierAConfig:
     food_preset: str = "cooked_black_beans"
     n_particles: int = 160
     seed: int = 42
-    # Compliant mocap-to-wrist_base weld spring-damper (timeconst_s, dampratio)
+    # Compliant mocap-to-arm_mount weld spring-damper (timeconst_s, dampratio)
     weld_solref: tuple[float, float] = (0.015, 1.0)
-    # Differential motor actuator parameters (output-side per bevel motor)
+    # Arm twist actuator above the wrist (higher reflected inertia than differential axes)
+    arm_twist_kp: float = 40.0
+    arm_twist_kv: float = 4.0
+    arm_twist_torque_nm: float = 4.0
+    arm_twist_armature: float = 0.015
+    arm_twist_damping: float = 0.12
+    # Differential motor actuator parameters (output-side per bevel motor; low reflected inertia)
     motor_kp: float = 25.0
     motor_kv: float = 2.5
     motor_torque_nm: float = 2.0
     joint_armature: float = 0.002
     joint_damping: float = 0.05
-    # Initial wrist_base world pose
-    init_wrist_pos: tuple[float, float, float] = (0.0, -0.160, 0.165)
-    init_pitch_rad: float = math.radians(-78.0)
-    init_roll_rad: float = 0.0
+    # Initial wrist pivot world pose & joint angles (home = 0° => spoon horizontal along -Y, dish up +Z)
+    init_wrist_pos: tuple[float, float, float] = (0.0, -0.140, 0.215)
+    init_arm_twist_rad: float = 0.0
+    init_pitch_rad: float = math.radians(10.0)
+    init_yaw_rad: float = 0.0
     timestep: float = 0.002
 
 
@@ -427,10 +437,10 @@ def _add_tapered_spoon_geoms(spoon_body: ET.Element, asset_el: ET.Element) -> No
 
 
 def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Element, cfg: TierAConfig) -> None:
-    """Add `arm_target` mocap marker + floating 2-DOF bevel differential wrist + tapered spoon."""
+    """Add `arm_target` mocap + `arm_twist` (+Z above wrist) + 2-DOF pitch/yaw differential + claw + horizontal spoon."""
     wx, wy, wz = cfg.init_wrist_pos
 
-    # 1. Mocap target body (invisible physics, translucent cyan visual triad marker)
+    # 1. Mocap target body (invisible physics, translucent cyan visual triad marker above arm_twist)
     mocap = ET.SubElement(
         worldbody,
         "body",
@@ -442,18 +452,18 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Elemen
         {
             "name": "vis_mocap_hub",
             "type": "sphere",
-            "pos": "0 0 0.071",
+            "pos": "0 0 0.098",
             "size": "0.011",
             "rgba": "0.10 0.88 0.95 0.55",
             "contype": "0",
             "conaffinity": "0",
         },
     )
-    # RGB coordinate triad at Wrist_Top_Mount (+71 mm) showing mocap target pose
+    # RGB coordinate triad at top of arm_mount showing mocap target pose
     for axis_name, pos, size, rgba in (
-        ("vis_mocap_x", (0.025, 0.0, 0.071), (0.025, 0.0025, 0.0025), "0.95 0.25 0.25 0.75"),
-        ("vis_mocap_y", (0.0, 0.025, 0.071), (0.0025, 0.025, 0.0025), "0.25 0.95 0.35 0.75"),
-        ("vis_mocap_z", (0.0, 0.0, 0.096), (0.0025, 0.0025, 0.025), "0.20 0.75 1.00 0.75"),
+        ("vis_mocap_x", (0.025, 0.0, 0.098), (0.025, 0.0025, 0.0025), "0.95 0.25 0.25 0.75"),
+        ("vis_mocap_y", (0.0, 0.025, 0.098), (0.0025, 0.025, 0.0025), "0.25 0.95 0.35 0.75"),
+        ("vis_mocap_z", (0.0, 0.0, 0.123), (0.0025, 0.0025, 0.025), "0.20 0.75 1.00 0.75"),
     ):
         ET.SubElement(
             mocap,
@@ -469,15 +479,68 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Elemen
             },
         )
 
-    # 2. Floating wrist housing (`wrist_base`), welded to `arm_target`
+    # 2. Floating upper arm collar (`arm_mount`), welded to `arm_target`
+    # Stands in for the lower end of the 30 mm aluminum arm tube above Arm_Twist.
+    arm_mount = ET.SubElement(
+        worldbody,
+        "body",
+        {"name": "arm_mount", "pos": _fmt((wx, wy, wz))},
+    )
+    ET.SubElement(arm_mount, "freejoint", {"name": "wrist_base_free"})
+    ET.SubElement(
+        arm_mount,
+        "inertial",
+        {"pos": "0 0 0.086", "mass": "0.35", "diaginertia": "0.0005 0.0005 0.0004"},
+    )
+    # Upper arm tube stub (aluminum_anodized) + Arm_Twist collar (filament_purple)
+    ET.SubElement(
+        arm_mount,
+        "geom",
+        {
+            "name": "vis_arm_tube_stub",
+            "type": "cylinder",
+            "pos": "0 0 0.088",
+            "size": "0.015 0.012",
+            "rgba": "0.74 0.77 0.81 1.0",
+            "contype": "0",
+            "conaffinity": "0",
+        },
+    )
+    ET.SubElement(
+        arm_mount,
+        "geom",
+        {
+            "name": "vis_arm_twist_collar",
+            "type": "cylinder",
+            "pos": "0 0 0.075",
+            "size": "0.022 0.005",
+            "rgba": "0.56 0.30 0.78 1.0",
+            "contype": "0",
+            "conaffinity": "0",
+        },
+    )
+
+    # 3. DOF 0 (above wrist): `wrist_base` rotated by `arm_twist` (+Z, ±180°, per DESIGN_SPEC.md)
     # Dimensions follow cad/pedro_one/DESIGN_SPEC.md:
     #   UTopPlate: 119x50x6 mm at z = +71 mm; dual pancake NEMA 17 + SERVO42C; pivot at z = 0
     wrist_base = ET.SubElement(
-        worldbody,
+        arm_mount,
         "body",
-        {"name": "wrist_base", "pos": _fmt((wx, wy, wz))},
+        {"name": "wrist_base", "pos": "0 0 0"},
     )
-    ET.SubElement(wrist_base, "freejoint", {"name": "wrist_base_free"})
+    ET.SubElement(
+        wrist_base,
+        "joint",
+        {
+            "name": "arm_twist",
+            "type": "hinge",
+            "pos": "0 0 0.071",
+            "axis": "0 0 1",
+            "range": f"{math.radians(-180.0):.5f} {math.radians(180.0):.5f}",
+            "armature": f"{cfg.arm_twist_armature:.5f}",
+            "damping": f"{cfg.arm_twist_damping:.5f}",
+        },
+    )
     ET.SubElement(
         wrist_base,
         "inertial",
@@ -556,7 +619,8 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Elemen
         },
     )
 
-    # 3. DOF 1: `wrist_pitch_link` (Pitch_YZ around +X, ±105° per DESIGN_SPEC.md)
+    # 4. Differential DOF 1: `wrist_pitch_link` (Pitch around +X, ±105° per DESIGN_SPEC.md)
+    # Tilts the horizontal (-Y) spoon up/down in the Y-Z plane.
     pitch_link = ET.SubElement(wrist_base, "body", {"name": "wrist_pitch_link", "pos": "0 0 0"})
     ET.SubElement(
         pitch_link,
@@ -590,18 +654,20 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Elemen
         },
     )
 
-    # 4. DOF 2: `wrist_roll_link` (Twist_Z around +Z, continuous bevel output rotor)
-    roll_link = ET.SubElement(pitch_link, "body", {"name": "wrist_roll_link", "pos": "0 0 -0.035"})
+    # 5. Differential DOF 2: `wrist_yaw_link` (bevel output shaft around +Z, continuous)
+    # Because the claw extends down (-Z) and grips the spoon horizontally along -Y,
+    # rotating the +Z output shaft sweeps the spoon side-to-side (Yaw)!
+    yaw_link = ET.SubElement(pitch_link, "body", {"name": "wrist_yaw_link", "pos": "0 0 -0.035"})
     ET.SubElement(
-        roll_link,
+        yaw_link,
         "inertial",
-        {"pos": "0 0 -0.003", "mass": "0.05", "diaginertia": "0.00004 0.00004 0.00006"},
+        {"pos": "0 0 -0.022", "mass": "0.09", "diaginertia": "0.00007 0.00007 0.00008"},
     )
     ET.SubElement(
-        roll_link,
+        yaw_link,
         "joint",
         {
-            "name": "wrist_roll",
+            "name": "wrist_yaw",
             "type": "hinge",
             "axis": "0 0 1",
             "range": f"{math.radians(-360.0):.5f} {math.radians(360.0):.5f}",
@@ -611,7 +677,7 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Elemen
     )
     # Green Output_Base rotor flange (60x60x6 mm at z = -38 mm below wrist pivot, filament_green)
     ET.SubElement(
-        roll_link,
+        yaw_link,
         "geom",
         {
             "name": "vis_output_rotor",
@@ -623,9 +689,9 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Elemen
             "conaffinity": "0",
         },
     )
-    # Small directional index tab on rotor so Twist_Z rotation is visually obvious
+    # Directional index tab on rotor facing -Y (forward along spoon)
     ET.SubElement(
-        roll_link,
+        yaw_link,
         "geom",
         {
             "name": "vis_output_index_tab",
@@ -637,13 +703,75 @@ def _add_differential_wrist_and_spoon(worldbody: ET.Element, asset_el: ET.Elemen
             "conaffinity": "0",
         },
     )
+    # Claw coupler + palm bar + parallel jaws extending straight down (-Z) from Output_Base
+    # (matches Gantry_Scoop_Motion_Study.json ClawCoupler / ClawPalmBar / ClawJawLeft / ClawJawRight)
+    ET.SubElement(
+        yaw_link,
+        "geom",
+        {
+            "name": "vis_claw_coupler",
+            "type": "cylinder",
+            "pos": "0 0 -0.011",
+            "size": "0.015 0.005",
+            "rgba": "0.35 0.38 0.43 1.0",
+            "contype": "0",
+            "conaffinity": "0",
+        },
+    )
+    ET.SubElement(
+        yaw_link,
+        "geom",
+        {
+            "name": "vis_claw_palm_bar",
+            "type": "box",
+            "pos": "0 0 -0.022",
+            "size": "0.032 0.012 0.008",
+            "rgba": "0.35 0.38 0.43 1.0",
+            "contype": "0",
+            "conaffinity": "0",
+        },
+    )
+    for side, jx in (("l", -0.013), ("r", 0.013)):
+        ET.SubElement(
+            yaw_link,
+            "geom",
+            {
+                "name": f"vis_claw_jaw_{side}",
+                "type": "box",
+                "pos": _fmt((jx, 0.0, -0.044)),
+                "size": "0.0045 0.011 0.016",
+                "rgba": "0.46 0.50 0.56 1.0",
+                "contype": "0",
+                "conaffinity": "0",
+            },
+        )
 
-    # 5. Child body `spoon` mounted to Wrist_Output_Mount (z = -0.003 in roll_link = -38 mm below pivot)
-    spoon = ET.SubElement(roll_link, "body", {"name": "spoon", "pos": "0 0 -0.003"})
+    # 6. Child body `spoon` clamped in claw jaws at z = -0.050 in yaw_link (-85 mm below wrist pivot)
+    # Rotated -90° around +X so the spoon's local -Z handle extends horizontally along -Y
+    # (perpendicular to the +Z output shaft) and its local -Y dish opening faces straight up (+Z).
+    spoon = ET.SubElement(
+        yaw_link,
+        "body",
+        {"name": "spoon", "pos": "0 0 -0.050", "euler": f"{-0.5 * math.pi:.7f} 0 0"},
+    )
     ET.SubElement(
         spoon,
         "inertial",
         {"pos": "0 0 -0.115", "mass": "0.085", "diaginertia": "0.00030 0.00030 0.00004"},
+    )
+    # Non-colliding visual clamp tang seated cleanly between the claw jaws
+    ET.SubElement(
+        spoon,
+        "geom",
+        {
+            "name": "vis_spoon_clamp_tang",
+            "type": "box",
+            "pos": "0 -0.003 -0.002",
+            "size": "0.0082 0.0030 0.016",
+            "rgba": "0.80 0.84 0.88 1.0",
+            "contype": "0",
+            "conaffinity": "0",
+        },
     )
     _add_tapered_spoon_geoms(spoon, asset_el)
 
@@ -800,10 +928,10 @@ def build_tier_a_xml(cfg: TierAConfig | None = None) -> str:
     # Inspection cameras (computed from exact look-at targets)
     wx, wy, wz = cfg.init_wrist_pos
     cam_specs = [
-        ("cam_iso", (0.44, 0.06, 0.34), (0.0, -0.22, 0.10), "42"),
-        ("cam_side", (0.50, -0.22, 0.13), (0.0, -0.22, 0.11), "38"),
-        ("cam_wrist", (wx + 0.19, wy - 0.14, wz + 0.06), (wx, wy - 0.02, wz + 0.015), "40"),
-        ("cam_spoon", (0.14, -0.25, 0.22), (0.0, -0.35, 0.10), "36"),
+        ("cam_iso", (0.44, 0.06, 0.36), (0.0, -0.22, 0.12), "42"),
+        ("cam_side", (0.52, -0.22, 0.15), (0.0, -0.22, 0.13), "38"),
+        ("cam_wrist", (wx + 0.21, wy - 0.14, wz + 0.07), (wx, wy - 0.02, wz + 0.005), "42"),
+        ("cam_spoon", (0.14, -0.22, 0.22), (0.0, -0.32, 0.09), "36"),
     ]
     for cam_name, cpos, ctgt, fovy in cam_specs:
         ET.SubElement(
@@ -823,7 +951,7 @@ def build_tier_a_xml(cfg: TierAConfig | None = None) -> str:
     _add_differential_wrist_and_spoon(worldbody, asset, cfg)
     _add_food_particles(worldbody, preset, cfg.n_particles, cfg.seed)
 
-    # Compliant 6-DOF mocap-to-wrist_base weld
+    # Compliant 6-DOF mocap-to-arm_mount weld
     equality = ET.SubElement(root, "equality")
     ET.SubElement(
         equality,
@@ -831,25 +959,37 @@ def build_tier_a_xml(cfg: TierAConfig | None = None) -> str:
         {
             "name": "arm_weld",
             "body1": "arm_target",
-            "body2": "wrist_base",
+            "body2": "arm_mount",
             "solref": f"{cfg.weld_solref[0]:.4f} {cfg.weld_solref[1]:.3f}",
             "solimp": "0.90 0.95 0.001",
         },
     )
 
     # True 1:1 bevel differential coupling via fixed tendons
-    # diff_L = pitch + roll, diff_R = pitch - roll
-    # => tau_pitch = f_L + f_R, tau_roll = f_L - f_R (diamond torque envelope)
+    # diff_L = pitch + yaw, diff_R = pitch - yaw
+    # => tau_pitch = f_L + f_R, tau_yaw = f_L - f_R (diamond torque envelope)
     tendon = ET.SubElement(root, "tendon")
     diff_l = ET.SubElement(tendon, "fixed", {"name": "diff_L"})
     ET.SubElement(diff_l, "joint", {"joint": "wrist_pitch", "coef": "1.0"})
-    ET.SubElement(diff_l, "joint", {"joint": "wrist_roll", "coef": "1.0"})
+    ET.SubElement(diff_l, "joint", {"joint": "wrist_yaw", "coef": "1.0"})
 
     diff_r = ET.SubElement(tendon, "fixed", {"name": "diff_R"})
     ET.SubElement(diff_r, "joint", {"joint": "wrist_pitch", "coef": "1.0"})
-    ET.SubElement(diff_r, "joint", {"joint": "wrist_roll", "coef": "-1.0"})
+    ET.SubElement(diff_r, "joint", {"joint": "wrist_yaw", "coef": "-1.0"})
 
     actuator = ET.SubElement(root, "actuator")
+    twist_tmax = float(cfg.arm_twist_torque_nm)
+    ET.SubElement(
+        actuator,
+        "position",
+        {
+            "name": "motor_arm_twist",
+            "joint": "arm_twist",
+            "kp": f"{cfg.arm_twist_kp:.3f}",
+            "kv": f"{cfg.arm_twist_kv:.3f}",
+            "forcerange": f"{-twist_tmax:.3f} {twist_tmax:.3f}",
+        },
+    )
     tmax = float(cfg.motor_torque_nm)
     for act_name, t_name in (("motor_L", "diff_L"), ("motor_R", "diff_R")):
         ET.SubElement(
@@ -886,13 +1026,16 @@ class TierAEnv:
 
         # Resolve key IDs once
         self.mocap_id = int(self.model.body_mocapid[mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, "arm_target")])
+        self.arm_twist_jid = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "arm_twist"))
         self.pitch_jid = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "wrist_pitch"))
-        self.roll_jid = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "wrist_roll"))
+        self.yaw_jid = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "wrist_yaw"))
+        self.arm_twist_qadr = int(self.model.jnt_qposadr[self.arm_twist_jid])
         self.pitch_qadr = int(self.model.jnt_qposadr[self.pitch_jid])
-        self.roll_qadr = int(self.model.jnt_qposadr[self.roll_jid])
+        self.yaw_qadr = int(self.model.jnt_qposadr[self.yaw_jid])
         self.wrist_free_jid = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, "wrist_base_free"))
         self.wrist_qadr = int(self.model.jnt_qposadr[self.wrist_free_jid])
 
+        self.act_twist_id = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_ACTUATOR, "motor_arm_twist"))
         self.act_l_id = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_ACTUATOR, "motor_L"))
         self.act_r_id = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_ACTUATOR, "motor_R"))
         self.force_sid = int(mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, "spoon_force"))
@@ -922,13 +1065,19 @@ class TierAEnv:
         mujoco.mj_resetData(self.model, self.data)
         self.cohesion.reset()
 
-        # Place wrist_base & mocap target at initial pose, with initial pitch/roll
+        # Place arm_mount & mocap target at initial pose, with initial arm_twist / pitch / yaw
         wx, wy, wz = self.cfg.init_wrist_pos
         self.data.qpos[self.wrist_qadr : self.wrist_qadr + 3] = (wx, wy, wz)
         self.data.qpos[self.wrist_qadr + 3 : self.wrist_qadr + 7] = (1.0, 0.0, 0.0, 0.0)
+        self.data.qpos[self.arm_twist_qadr] = self.cfg.init_arm_twist_rad
         self.data.qpos[self.pitch_qadr] = self.cfg.init_pitch_rad
-        self.data.qpos[self.roll_qadr] = self.cfg.init_roll_rad
-        self.set_target((wx, wy, wz), pitch_rad=self.cfg.init_pitch_rad, roll_rad=self.cfg.init_roll_rad)
+        self.data.qpos[self.yaw_qadr] = self.cfg.init_yaw_rad
+        self.set_target(
+            (wx, wy, wz),
+            pitch_rad=self.cfg.init_pitch_rad,
+            yaw_rad=self.cfg.init_yaw_rad,
+            arm_twist_rad=self.cfg.init_arm_twist_rad,
+        )
         mujoco.mj_forward(self.model, self.data)
 
         if settle_s > 0.0 and self.cfg.n_particles > 0:
@@ -939,15 +1088,17 @@ class TierAEnv:
         self,
         arm_pos: tuple[float, float, float] | np.ndarray,
         pitch_rad: float,
-        roll_rad: float = 0.0,
+        yaw_rad: float = 0.0,
+        arm_twist_rad: float = 0.0,
         arm_quat: tuple[float, float, float, float] = (1.0, 0.0, 0.0, 0.0),
     ) -> None:
-        """Command floating wrist target pose and differential (pitch, roll) angles."""
+        """Command floating wrist target pose, upper arm_twist (+Z), and differential (pitch, yaw) angles."""
         self.data.mocap_pos[self.mocap_id] = arm_pos
         self.data.mocap_quat[self.mocap_id] = arm_quat
-        # Differential motor targets: diff_L = pitch + roll, diff_R = pitch - roll
-        self.data.ctrl[self.act_l_id] = float(pitch_rad + roll_rad)
-        self.data.ctrl[self.act_r_id] = float(pitch_rad - roll_rad)
+        self.data.ctrl[self.act_twist_id] = float(arm_twist_rad)
+        # Differential motor targets: diff_L = pitch + yaw, diff_R = pitch - yaw
+        self.data.ctrl[self.act_l_id] = float(pitch_rad + yaw_rad)
+        self.data.ctrl[self.act_r_id] = float(pitch_rad - yaw_rad)
 
     def step(self, n_substeps: int = 1) -> None:
         """Advance physics by `n_substeps` with cohesive granular DEM forces active."""
@@ -996,12 +1147,14 @@ class TierAEnv:
                 n_spill += 1
 
         mg_g = self.preset.mass_kg * 1000.0
+        tau_twist = float(self.data.actuator_force[self.act_twist_id])
         tau_l = float(self.data.actuator_force[self.act_l_id])
         tau_r = float(self.data.actuator_force[self.act_r_id])
         return {
             "t_s": float(self.data.time),
+            "arm_twist_deg": math.degrees(float(self.data.qpos[self.arm_twist_qadr])),
             "pitch_deg": math.degrees(float(self.data.qpos[self.pitch_qadr])),
-            "roll_deg": math.degrees(float(self.data.qpos[self.roll_qadr])),
+            "yaw_deg": math.degrees(float(self.data.qpos[self.yaw_qadr])),
             "spoon_tip_m": self.data.site_xpos[self.tip_site_id].copy(),
             "wrist_force_n": f_vec,
             "wrist_force_mag_n": float(np.linalg.norm(f_vec)),
@@ -1009,10 +1162,11 @@ class TierAEnv:
             "wrist_torque_mag_nm": float(np.linalg.norm(t_vec)),
             "spoon_food_force_n": food_fn_sum,
             "spoon_pan_force_n": pan_fn_max,
+            "motor_arm_twist_nm": tau_twist,
             "motor_L_nm": tau_l,
             "motor_R_nm": tau_r,
             "diff_pitch_torque_nm": tau_l + tau_r,
-            "diff_roll_torque_nm": tau_l - tau_r,
+            "diff_yaw_torque_nm": tau_l - tau_r,
             "in_pan_g": n_pan * mg_g,
             "on_spoon_g": n_spoon * mg_g,
             "in_bowl_g": n_bowl * mg_g,

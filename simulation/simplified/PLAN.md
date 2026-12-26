@@ -14,13 +14,13 @@ Learn two core manipulation capabilities for **Pedro One** cleanly and quickly i
 Isolate **minimal-force food scooping** (entry angle, front vs. side slicing, floor clearance, compliance, pouring) and measure the **peak force/torque wrench `(F_max, τ_max)`** at the spoon neck — completely decoupled from 6-DOF arm IK bugs, handle collisions, and gripper slip.
 
 ### Architecture
-- **Floating arm stand-in (`mocap` + `weld`):** An invisible `arm_target` mocap body coupled to `wrist_base` via a tunable soft 6-DOF spring-damper (`<weld solref="..."/>`), giving smooth compliant X/Y/Z positioning with zero IK.
-- **2-DOF Bevel Differential Wrist:** `wrist_pitch` (`Pitch_YZ`, `+X` hinge, `±105°`) and `wrist_roll` (`Twist_Z`, `+Z` hinge, continuous) coupled via MuJoCo's native `<tendon><fixed>` differential (`diff_L = pitch + roll`, `diff_R = pitch - roll`) and actuated by `motor_L` and `motor_R` with realistic torque caps (`forcerange`), producing the true diamond-shaped differential torque envelope ($|\tau_{\text{pitch}}| + |\tau_{\text{roll}}| \le 2\tau_{\max}$).
+- **Floating arm stand-in (`mocap` + `weld`) + upper `arm_twist`:** An invisible `arm_target` mocap body coupled to `arm_mount` via a tunable soft 6-DOF spring-damper (`<weld solref="..."/>`), with an explicit `arm_twist` (`+Z` hinge, `±180°`, higher reflected inertia) mounted above the differential wrist housing just like `Gantry_Scoop_Motion_Study.json`.
+- **2-DOF Pitch/Yaw Bevel Differential Wrist + Claw:** `wrist_pitch` (`+X` hinge, `±105°`) and `wrist_yaw` (`+Z` differential output shaft, continuous) coupled via MuJoCo's native `<tendon><fixed>` differential (`diff_L = pitch + yaw`, `diff_R = pitch - yaw`) and actuated by `motor_L` and `motor_R` with realistic torque caps (`forcerange`), producing the true diamond-shaped differential torque envelope ($|\tau_{\text{pitch}}| + |\tau_{\text{yaw}}| \le 2\tau_{\max}$). A parallel claw extends straight down (`-Z`) from `Output_Base` and grips the spoon handle horizontally along `-Y` (perpendicular to the `+Z` output shaft), so the two low-inertia differential axes act as **Pitch** (vertical contact) and **Yaw** (lateral contact) with full spoon-length lever arm.
 - **Stainless-Steel Serving Spoon:** Smooth 15 mm concave oval-teardrop depression (`66 × 90 mm`) built from vertex-sharing inline convex `<mesh>` wedges with a gooseneck handle and thin `1.4 mm` flared edges all 360° around (zero vertical walls, zero jagged corners), supporting both front (`-Y`) and side (`±X`) slicing.
 - **Workspace & Cohesive Food:** GN 1/6 hotel pan (`176 × 162 × 75 mm`), Ø150 mm serving bowl, and cohesive granular food via `scoop_sim.cohesion.CohesiveDEMKernel` and `simulation/configs/food_presets.yaml` (`dry_beans`, `cooked_black_beans`, `sticky_black_beans`, `cooked_jasmine_rice`).
 - **Direct Force/Torque Sensing:**
-  - 6-axis `<force>` + `<torque>` sensor (`spoon_ft_site`) at the spoon neck.
-  - Separated per-step logging of `spoon ↔ food` force, `spoon ↔ pan` contact force, and `motor_L`/`motor_R` torques.
+  - Low-inertia differential motor torques (`motor_L`, `motor_R` → `diff_pitch_torque_nm`, `diff_yaw_torque_nm`) for proprioceptive pan-floor and side-wall edge detection without fighting arm reflected inertia.
+  - 6-axis `<force>` + `<torque>` sensor (`spoon_ft_site`) at the spoon neck plus separated per-step logging of `spoon ↔ food` and `spoon ↔ pan` contact forces for ground-truth validation.
 
 ---
 

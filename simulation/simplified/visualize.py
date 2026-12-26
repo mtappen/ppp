@@ -45,9 +45,9 @@ def render_component_sheet(
     """Render a 2x2 multi-angle labeled inspection sheet of all Tier A components."""
     cameras = [
         ("cam_iso", "1. Overview (Isometric) — Full Workspace & Settled Food"),
-        ("cam_side", "2. Side Profile (+X → -X) — Pan, Bowl & Vertical Stack-Up"),
-        ("cam_wrist", "3. Close-Up: Mocap Weld & 2-DOF Bevel Differential Wrist"),
-        ("cam_spoon", "4. Close-Up: Smooth Concave Dish (15 mm) & 1.4 mm Rim"),
+        ("cam_side", "2. Side Profile (+X → -X) — Arm Twist, Pitch/Yaw Diff & Claw"),
+        ("cam_wrist", "3. Close-Up: Arm Twist (+Z) & 2-DOF Pitch/Yaw Differential"),
+        ("cam_spoon", "4. Close-Up: Horizontal (-Y) Smooth Concave Spoon (1.4 mm Rim)"),
     ]
 
     vopt = mujoco.MjvOption()
@@ -78,7 +78,8 @@ def render_component_sheet(
     t = env.read_telemetry()
     header_txt = (
         f"Tier A Component Inspection  |  Food: {env.cfg.food_preset} ({env.cfg.n_particles} pcs, "
-        f"{t['in_pan_g']:.1f}g in pan)  |  Pitch={t['pitch_deg']:.1f}°  Roll={t['roll_deg']:.1f}°"
+        f"{t['in_pan_g']:.1f}g in pan)  |  ArmTwist={t['arm_twist_deg']:.1f}°  "
+        f"Pitch={t['pitch_deg']:.1f}°  Yaw={t['yaw_deg']:.1f}°"
     )
     draw.text((pad, 13), header_txt, fill=(238, 244, 250), font=f_header)
 
@@ -96,12 +97,12 @@ def render_component_sheet(
     draw.rectangle([pad, leg_y, total_w - pad, total_h - pad], fill=(26, 31, 40), outline=(58, 68, 82))
     legend_items = [
         ((26, 224, 242), "arm_target (Mocap + Soft Weld)"),
+        ((143, 77, 199), "arm_twist (+Z Above Wrist)"),
         ((46, 107, 209), "wrist_base (UTopPlate + Yoke)"),
-        ((61, 64, 71), "Dual NEMA 17 + SERVO42C"),
-        ((240, 122, 31), "Pitch_YZ Carrier (+X Hinge)"),
-        ((51, 189, 87), "Twist_Z Output Rotor (+Z Hinge)"),
+        ((240, 122, 31), "wrist_pitch (+X Diff Carrier)"),
+        ((51, 189, 87), "wrist_yaw (+Z Diff Output + Claw)"),
         ((235, 41, 41), "6-Axis F/T Sensor (Spoon Neck)"),
-        ((232, 237, 244), "Stainless Spoon (15 mm, 1.4 mm Rim)"),
+        ((232, 237, 244), "Horizontal (-Y) Stainless Spoon"),
         ((184, 191, 201), "GN 1/6 Pan & Ø150 Ceramic Bowl"),
     ]
     cols = 4
@@ -153,17 +154,19 @@ def main() -> int:
         cfg = TierAConfig(
             food_preset=args.food,
             n_particles=args.n_particles,
-            init_wrist_pos=(0.0, -0.220, 0.250),
+            init_wrist_pos=(0.0, -0.140, 0.220),
+            init_arm_twist_rad=0.0,
             init_pitch_rad=0.0,
-            init_roll_rad=0.0,
+            init_yaw_rad=0.0,
         )
     else:
         cfg = TierAConfig(
             food_preset=args.food,
             n_particles=args.n_particles,
-            init_wrist_pos=(0.0, -0.155, 0.155),
-            init_pitch_rad=math.radians(-78.0),
-            init_roll_rad=0.0,
+            init_wrist_pos=(0.0, -0.140, 0.215),
+            init_arm_twist_rad=0.0,
+            init_pitch_rad=math.radians(10.0),
+            init_yaw_rad=0.0,
         )
 
     env = TierAEnv(cfg)
@@ -174,9 +177,10 @@ def main() -> int:
     telem = env.read_telemetry()
     print(
         f"Scene ready | food={cfg.food_preset} ({telem['in_pan_g']:.1f}g in pan, {telem['spilled_g']:.1f}g spill) | "
-        f"pitch={telem['pitch_deg']:.1f}deg roll={telem['roll_deg']:.1f}deg | "
+        f"arm_twist={telem['arm_twist_deg']:.1f}deg pitch={telem['pitch_deg']:.1f}deg yaw={telem['yaw_deg']:.1f}deg | "
         f"wrist_F={telem['wrist_force_mag_n']:.2f}N wrist_T={telem['wrist_torque_mag_nm']:.3f}N*m | "
-        f"motor_L={telem['motor_L_nm']:.3f}N*m motor_R={telem['motor_R_nm']:.3f}N*m"
+        f"motor_L={telem['motor_L_nm']:.3f}N*m motor_R={telem['motor_R_nm']:.3f}N*m "
+        f"(pitch={telem['diff_pitch_torque_nm']:.3f}, yaw={telem['diff_yaw_torque_nm']:.3f})"
     )
 
     if args.viewer:
